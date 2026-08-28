@@ -1,0 +1,4 @@
+{
+  "extends": "@agrisense/tsconfig/react.json",
+  "include": ["src"]
+}

@@ -1,0 +1,13 @@
+.git
+.github
+**/node_modules
+**/dist
+**/coverage
+**/.turbo
+**/.vite
+**/.venv
+**/__pycache__
+**/.pytest_cache
+.env
+apps/ai-service/datasets/*
+!apps/ai-service/datasets/README.md
