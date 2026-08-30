@@ -1,22 +1,43 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { APP_GUARD } from '@nestjs/core';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import appConfig from './config/app.config';
+import authConfig from './config/auth.config';
 import corsConfig from './config/cors.config';
 import databaseConfig from './config/database.config';
 import redisConfig from './config/redis.config';
 import { PrismaModule } from './database/prisma/prisma.module';
 import { HealthModule } from './modules/health/health.module';
+import { AuditModule } from './modules/audit/audit.module';
+import { AuthModule } from './modules/auth/auth.module';
+import { JwtAuthGuard } from './modules/auth/guards/jwt-auth.guard';
+import { OrganizationsModule } from './modules/organizations/organizations.module';
+import { PermissionGuard } from './modules/rbac/guards/permission.guard';
+import { RbacModule } from './modules/rbac/rbac.module';
+import { UsersModule } from './modules/users/users.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
       cache: true,
-      load: [appConfig, corsConfig, databaseConfig, redisConfig],
+      load: [appConfig, authConfig, corsConfig, databaseConfig, redisConfig],
       validate: validateEnvironment,
     }),
     PrismaModule,
+    ThrottlerModule.forRoot([{ ttl: 60_000, limit: 120 }]),
+    AuditModule,
+    RbacModule,
+    AuthModule,
+    UsersModule,
+    OrganizationsModule,
     HealthModule,
+  ],
+  providers: [
+    { provide: APP_GUARD, useClass: ThrottlerGuard },
+    { provide: APP_GUARD, useClass: JwtAuthGuard },
+    { provide: APP_GUARD, useClass: PermissionGuard },
   ],
 })
 export class AppModule {}

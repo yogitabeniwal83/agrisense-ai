@@ -3,9 +3,9 @@
 ## Overview
 
 AgriSense AI is an AI-powered smart agriculture SaaS platform. This repository is the production-
-oriented foundation for three web portals, the core business API, and a separate AI service. Prompt
-001 intentionally includes infrastructure, health endpoints, shared packages, tests, and developer
-tooling—not business features.
+oriented foundation for three web portals, the core business API, and a separate AI service. The
+farmer portal now includes secure authentication, user profiles, farmer organizations, team
+invitations, multi-tenant isolation, and database-backed RBAC.
 
 ## Architecture
 
@@ -130,17 +130,20 @@ The local database URL defaults to:
 postgresql://postgres:postgres@localhost:5432/agrisense
 ```
 
-Start PostgreSQL, then generate the client and create a named migration after adding a real model.
+Start PostgreSQL, apply the checked-in authentication migration, then seed the RBAC catalog.
 
 ## Prisma
 
 ```bash
 pnpm prisma:generate
-pnpm prisma:migrate -- --name describe_your_change
+pnpm prisma:migrate
+pnpm prisma:seed
 pnpm prisma:studio
 ```
 
-Prompt 001 deliberately contains no business tables, so there is no initial migration yet.
+Set `SEED_SUPER_ADMIN_EMAIL` and `SEED_SUPER_ADMIN_PASSWORD` only when an initial platform
+administrator is intentionally required. The normal farmer registration flow never creates a super
+administrator.
 
 ## Testing
 
@@ -149,8 +152,9 @@ pnpm test
 cd apps/ai-service && pytest
 ```
 
-The portal suites verify their initialized home experiences. The NestJS suite exercises
-`GET /api/v1/health`; Pytest exercises `GET /health`.
+The suites cover the protected farmer portal, token security primitives, the NestJS health endpoint,
+and the FastAPI health endpoint. Authentication API behavior is also designed for database-backed
+integration testing against an isolated PostgreSQL database.
 
 ## Linting
 
@@ -176,6 +180,11 @@ pnpm build
 | NestJS health   | http://localhost:4000/api/v1/health |
 | Swagger         | http://localhost:4000/api/docs      |
 | FastAPI health  | http://localhost:8000/health        |
+
+The farmer portal opens at `/login`; registration creates the user's farmer organization and signs
+them in. Authentication and tenant rules are documented in [`docs/api/authentication.md`](docs/api/authentication.md),
+[`docs/security/authentication-security.md`](docs/security/authentication-security.md),
+[`docs/security/rbac.md`](docs/security/rbac.md), and [`docs/security/multi-tenancy.md`](docs/security/multi-tenancy.md).
 
 ## Troubleshooting
 

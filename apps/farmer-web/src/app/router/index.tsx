@@ -1,8 +1,14 @@
-import { createBrowserRouter } from 'react-router-dom';
+import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { AppLayout } from '../../components/layout/AppLayout';
-import { HealthPage } from '../../pages/HealthPage';
-import { HomePage } from '../../pages/HomePage';
+import { AuthLayout } from '../../components/layout/AuthLayout';
+import { ProtectedRoute } from '../../features/auth/ProtectedRoute';
+import { DashboardPage } from '../../pages/DashboardPage';
+import { LoginPage } from '../../pages/LoginPage';
 import { NotFoundPage } from '../../pages/NotFoundPage';
+import { OrganizationPage } from '../../pages/OrganizationPage';
+import { ProfilePage } from '../../pages/ProfilePage';
+import { RegisterPage } from '../../pages/RegisterPage';
+import { TeamPage } from '../../pages/TeamPage';
 
 export const futureRoutes = [
   '/login',
@@ -27,12 +33,26 @@ export const futureRoutes = [
 
 export const router = createBrowserRouter([
   {
-    path: '/',
-    element: <AppLayout />,
+    element: <AuthLayout />,
     children: [
-      { index: true, element: <HomePage /> },
-      { path: 'health', element: <HealthPage /> },
-      { path: '*', element: <NotFoundPage /> },
+      { path: '/login', element: <LoginPage /> },
+      { path: '/register', element: <RegisterPage /> },
     ],
   },
+  {
+    element: <ProtectedRoute />,
+    children: [
+      {
+        element: <AppLayout />,
+        children: [
+          { path: '/', element: <Navigate to="/dashboard" replace /> },
+          { path: '/dashboard', element: <DashboardPage /> },
+          { path: '/profile', element: <ProfilePage /> },
+          { path: '/organization', element: <OrganizationPage /> },
+          { path: '/team', element: <TeamPage /> },
+        ],
+      },
+    ],
+  },
+  { path: '*', element: <NotFoundPage /> },
 ]);

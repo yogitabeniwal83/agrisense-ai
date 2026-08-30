@@ -18,6 +18,7 @@
     "format:check": "prettier --check .",
     "prisma:generate": "pnpm --filter @agrisense/api prisma:generate",
     "prisma:migrate": "pnpm --filter @agrisense/api prisma:migrate",
+    "prisma:seed": "pnpm --filter @agrisense/api prisma:seed",
     "prisma:studio": "pnpm --filter @agrisense/api prisma:studio"
   },
   "devDependencies": {
