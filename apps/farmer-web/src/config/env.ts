@@ -1,4 +1,4 @@
-const defaultApiUrl = 'http://localhost:4000/api/v1';
+const defaultApiUrl = 'http://localhost:4100/api/v1';
 
 export const env = {
   appName: import.meta.env.VITE_APP_NAME ?? 'AgriSense AI',

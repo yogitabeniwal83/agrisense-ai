@@ -6,6 +6,8 @@ AgriSense AI is an AI-powered smart agriculture SaaS platform. This repository i
 oriented foundation for three web portals, the core business API, and a separate AI service. The
 farmer portal now includes secure authentication, user profiles, farmer organizations, team
 invitations, multi-tenant isolation, and database-backed RBAC.
+It also supports farmer profiles, tenant-scoped farms and fields, exact area allocation, and a live
+farmer dashboard.
 
 ## Architecture
 
@@ -131,6 +133,7 @@ postgresql://postgres:postgres@localhost:5432/agrisense
 ```
 
 Start PostgreSQL, apply the checked-in authentication migration, then seed the RBAC catalog.
+The farm-domain migration preserves existing authentication and organization data.
 
 ## Prisma
 
@@ -139,6 +142,12 @@ pnpm prisma:generate
 pnpm prisma:migrate
 pnpm prisma:seed
 pnpm prisma:studio
+```
+
+Optional demo data is separate from the production RBAC seed:
+
+```bash
+DEVELOPMENT_SEED_USER_EMAIL=farmer@example.com pnpm prisma:seed:development
 ```
 
 Set `SEED_SUPER_ADMIN_EMAIL` and `SEED_SUPER_ADMIN_PASSWORD` only when an initial platform
@@ -177,14 +186,19 @@ pnpm build
 | Farmer Portal   | http://localhost:3000               |
 | Business Portal | http://localhost:3001               |
 | Admin Portal    | http://localhost:3002               |
-| NestJS health   | http://localhost:4000/api/v1/health |
-| Swagger         | http://localhost:4000/api/docs      |
+| NestJS health   | http://localhost:4100/api/v1/health |
+| Swagger         | http://localhost:4100/api/docs      |
 | FastAPI health  | http://localhost:8000/health        |
 
 The farmer portal opens at `/login`; registration creates the user's farmer organization and signs
 them in. Authentication and tenant rules are documented in [`docs/api/authentication.md`](docs/api/authentication.md),
 [`docs/security/authentication-security.md`](docs/security/authentication-security.md),
 [`docs/security/rbac.md`](docs/security/rbac.md), and [`docs/security/multi-tenancy.md`](docs/security/multi-tenancy.md).
+
+Farm management is available at `/farms`, `/farms/new`, `/farms/:farmId`, and
+`/farms/:farmId/edit`. Field management is available at `/fields`, `/fields/:fieldId`, and the
+nested create route `/farms/:farmId/fields/new`. API details are in
+[`docs/api/farms.md`](docs/api/farms.md) and [`docs/api/fields.md`](docs/api/fields.md).
 
 ## Troubleshooting
 

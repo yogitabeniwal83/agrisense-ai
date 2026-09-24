@@ -9,6 +9,12 @@ import { OrganizationPage } from '../../pages/OrganizationPage';
 import { ProfilePage } from '../../pages/ProfilePage';
 import { RegisterPage } from '../../pages/RegisterPage';
 import { TeamPage } from '../../pages/TeamPage';
+import { FarmsPage } from '../../features/farms/FarmsPage';
+import { FarmFormPage } from '../../features/farms/FarmFormPage';
+import { FarmDetailPage } from '../../features/farms/FarmDetailPage';
+import { FieldsPage } from '../../features/fields/FieldsPage';
+import { FieldFormPage } from '../../features/fields/FieldFormPage';
+import { FieldDetailPage } from '../../features/fields/FieldDetailPage';
 
 export const futureRoutes = [
   '/login',
@@ -47,6 +53,14 @@ export const router = createBrowserRouter([
         children: [
           { path: '/', element: <Navigate to="/dashboard" replace /> },
           { path: '/dashboard', element: <DashboardPage /> },
+          { path: '/farms', element: <FarmsPage /> },
+          { path: '/farms/new', element: <FarmFormPage /> },
+          { path: '/farms/:farmId', element: <FarmDetailPage /> },
+          { path: '/farms/:farmId/edit', element: <FarmFormPage /> },
+          { path: '/farms/:farmId/fields/new', element: <FieldFormPage /> },
+          { path: '/fields', element: <FieldsPage /> },
+          { path: '/fields/:fieldId', element: <FieldDetailPage /> },
+          { path: '/fields/:fieldId/edit', element: <FieldFormPage /> },
           { path: '/profile', element: <ProfilePage /> },
           { path: '/organization', element: <OrganizationPage /> },
           { path: '/team', element: <TeamPage /> },

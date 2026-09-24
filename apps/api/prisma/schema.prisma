@@ -41,6 +41,61 @@ enum InvitationStatus {
   REVOKED
 }
 
+enum PreferredLanguage {
+  ENGLISH
+  HINDI
+}
+
+enum FarmType {
+  OWNED
+  LEASED
+  MANAGED
+  OTHER
+}
+
+enum FarmStatus {
+  ACTIVE
+  INACTIVE
+  ARCHIVED
+}
+
+enum FieldStatus {
+  ACTIVE
+  INACTIVE
+  ARCHIVED
+}
+
+enum AreaUnit {
+  ACRE
+  HECTARE
+}
+
+enum SoilType {
+  ALLUVIAL
+  BLACK
+  RED
+  LATERITE
+  SANDY
+  CLAY
+  LOAM
+  SILT
+  OTHER
+  UNKNOWN
+}
+
+enum IrrigationSource {
+  CANAL
+  TUBE_WELL
+  BOREWELL
+  WELL
+  RIVER
+  POND
+  RAIN_FED
+  DRIP
+  SPRINKLER
+  OTHER
+}
+
 model User {
   id                   String                   @id @default(uuid()) @db.Uuid
   email                String?                  @unique @db.VarChar(320)
@@ -60,6 +115,9 @@ model User {
   refreshTokens        RefreshToken[]
   sentInvitations      OrganizationInvitation[] @relation("InvitationInviter")
   auditLogs            AuditLog[]               @relation("AuditActor")
+  farmerProfile        FarmerProfile?
+  createdFarms         Farm[]                   @relation("FarmCreator")
+  createdFields        Field[]                  @relation("FieldCreator")
 
   @@index([status, deletedAt])
   @@map("users")
@@ -78,10 +136,102 @@ model Organization {
   memberships     OrganizationMember[]
   invitations     OrganizationInvitation[]
   auditLogs       AuditLog[]
+  farms           Farm[]
+  fields          Field[]
 
   @@index([createdByUserId])
   @@index([type, status, deletedAt])
   @@map("organizations")
+}
+
+model FarmerProfile {
+  id                String            @id @default(uuid()) @db.Uuid
+  userId            String            @unique @db.Uuid
+  preferredLanguage PreferredLanguage @default(ENGLISH)
+  dateOfBirth       DateTime?         @db.Date
+  experienceYears   Int?
+  primaryOccupation String?           @db.VarChar(120)
+  educationLevel    String?           @db.VarChar(120)
+  addressLine1      String?           @db.VarChar(200)
+  addressLine2      String?           @db.VarChar(200)
+  village           String?           @db.VarChar(120)
+  city              String?           @db.VarChar(120)
+  district          String?           @db.VarChar(120)
+  state             String?           @db.VarChar(120)
+  postalCode        String?           @db.VarChar(20)
+  country           String            @default("India") @db.VarChar(120)
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+  deletedAt         DateTime?
+  user              User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([deletedAt])
+  @@map("farmer_profiles")
+}
+
+model Farm {
+  id                String             @id @default(uuid()) @db.Uuid
+  organizationId    String             @db.Uuid
+  name              String             @db.VarChar(120)
+  code              String?            @db.VarChar(40)
+  description       String?            @db.VarChar(1000)
+  farmType          FarmType           @default(OWNED)
+  totalArea         Decimal            @db.Decimal(14, 4)
+  areaUnit          AreaUnit
+  addressLine1      String?            @db.VarChar(200)
+  addressLine2      String?            @db.VarChar(200)
+  village           String?            @db.VarChar(120)
+  city              String?            @db.VarChar(120)
+  district          String?            @db.VarChar(120)
+  state             String             @db.VarChar(120)
+  postalCode        String?            @db.VarChar(20)
+  country           String             @default("India") @db.VarChar(120)
+  latitude          Decimal?           @db.Decimal(10, 7)
+  longitude         Decimal?           @db.Decimal(10, 7)
+  irrigationSources IrrigationSource[] @default([])
+  soilType          SoilType?
+  status            FarmStatus         @default(ACTIVE)
+  createdByUserId   String             @db.Uuid
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  deletedAt         DateTime?
+  organization      Organization       @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  createdBy         User               @relation("FarmCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  fields            Field[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId, status, deletedAt])
+  @@index([organizationId, name])
+  @@index([createdAt])
+  @@map("farms")
+}
+
+model Field {
+  id              String       @id @default(uuid()) @db.Uuid
+  organizationId  String       @db.Uuid
+  farmId          String       @db.Uuid
+  name            String       @db.VarChar(120)
+  code            String?      @db.VarChar(40)
+  description     String?      @db.VarChar(1000)
+  area            Decimal      @db.Decimal(14, 4)
+  areaUnit        AreaUnit
+  soilType        SoilType?
+  latitude        Decimal?     @db.Decimal(10, 7)
+  longitude       Decimal?     @db.Decimal(10, 7)
+  status          FieldStatus  @default(ACTIVE)
+  createdByUserId String       @db.Uuid
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  deletedAt       DateTime?
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  farm            Farm         @relation(fields: [farmId], references: [id], onDelete: Restrict)
+  createdBy       User         @relation("FieldCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+
+  @@unique([farmId, code])
+  @@index([organizationId, status, deletedAt])
+  @@index([farmId, status, deletedAt])
+  @@index([createdAt])
+  @@map("fields")
 }
 
 model OrganizationMember {

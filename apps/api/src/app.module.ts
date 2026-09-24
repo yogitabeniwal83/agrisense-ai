@@ -16,6 +16,10 @@ import { OrganizationsModule } from './modules/organizations/organizations.modul
 import { PermissionGuard } from './modules/rbac/guards/permission.guard';
 import { RbacModule } from './modules/rbac/rbac.module';
 import { UsersModule } from './modules/users/users.module';
+import { FarmersModule } from './modules/farmers/farmers.module';
+import { FarmsModule } from './modules/farms/farms.module';
+import { FieldsModule } from './modules/fields/fields.module';
+import { DashboardModule } from './modules/dashboard/dashboard.module';
 
 @Module({
   imports: [
@@ -32,6 +36,10 @@ import { UsersModule } from './modules/users/users.module';
     AuthModule,
     UsersModule,
     OrganizationsModule,
+    FarmersModule,
+    FarmsModule,
+    FieldsModule,
+    DashboardModule,
     HealthModule,
   ],
   providers: [

@@ -7,6 +7,8 @@ import {
   UserRound,
   Users,
   X,
+  Map,
+  MapPinned,
 } from 'lucide-react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { queryClient } from '../../lib/query-client';
@@ -16,6 +18,8 @@ import { useAppStore } from '../../store/app-store';
 
 const navigation = [
   { to: '/dashboard', label: 'Overview', icon: LayoutDashboard },
+  { to: '/farms', label: 'Farms', icon: Map },
+  { to: '/fields', label: 'Fields', icon: MapPinned },
   { to: '/organization', label: 'Organization', icon: Building2 },
   { to: '/team', label: 'Team', icon: Users },
   { to: '/profile', label: 'My profile', icon: UserRound },
