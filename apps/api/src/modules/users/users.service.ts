@@ -31,12 +31,27 @@ export class UsersService {
             status: true,
             joinedAt: true,
             organization: { select: { id: true, name: true, type: true, status: true } },
-            roles: { select: { role: { select: { code: true, name: true } } } },
+            roles: {
+              select: {
+                role: {
+                  select: {
+                    code: true,
+                    name: true,
+                  },
+                },
+              },
+            },
           },
         },
       },
     });
-    return { ...user, authorization: { roles: context.roles, permissions: context.permissions } };
+    return {
+      ...user,
+      authorization: {
+        roles: context.roles,
+        permissions: context.permissions,
+      },
+    };
   }
 
   async updateMe(context: AuthContext, dto: UpdateProfileDto) {

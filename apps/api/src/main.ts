@@ -22,7 +22,10 @@ async function bootstrap() {
   );
 
   const allowedOrigins = config.get<string[]>('cors.origins', []);
-  app.enableCors({ origin: allowedOrigins, credentials: true });
+  app.enableCors({
+    origin: allowedOrigins,
+    credentials: true,
+  });
 
   const swaggerConfig = new DocumentBuilder()
     .setTitle('AgriSense AI API')
