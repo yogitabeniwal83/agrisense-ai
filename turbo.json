@@ -14,6 +14,15 @@
     },
     "test": {
       "dependsOn": ["^build"],
+      "env": [
+        "AUTH_COOKIE_SAME_SITE",
+        "AUTH_COOKIE_SECURE",
+        "CORS_ORIGINS",
+        "DATABASE_URL",
+        "JWT_ACCESS_SECRET",
+        "JWT_REFRESH_SECRET",
+        "NODE_ENV"
+      ],
       "outputs": ["coverage/**"]
     }
   }
