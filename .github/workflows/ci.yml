@@ -58,6 +58,9 @@ jobs:
       - name: Apply Prisma migrations
         run: pnpm --filter @agrisense/api prisma:deploy
 
+      - name: Seed RBAC data
+        run: pnpm --filter @agrisense/api prisma:seed
+
       - name: Lint
         run: pnpm lint
 
