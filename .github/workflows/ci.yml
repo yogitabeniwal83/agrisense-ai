@@ -12,6 +12,28 @@ jobs:
   node:
     name: Node.js applications
     runs-on: ubuntu-latest
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgresql://agrisense_ci:agrisense_ci_password@localhost:5432/agrisense_ci?schema=public
+      JWT_ACCESS_SECRET: ci-test-access-secret-at-least-32-characters
+      JWT_REFRESH_SECRET: ci-test-refresh-secret-at-least-32-characters
+      AUTH_COOKIE_SECURE: 'false'
+      AUTH_COOKIE_SAME_SITE: lax
+      CORS_ORIGINS: http://localhost:3000
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: agrisense_ci
+          POSTGRES_USER: agrisense_ci
+          POSTGRES_PASSWORD: agrisense_ci_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U agrisense_ci -d agrisense_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -32,6 +54,9 @@ jobs:
 
       - name: Generate Prisma client
         run: pnpm prisma:generate
+
+      - name: Apply Prisma migrations
+        run: pnpm --filter @agrisense/api prisma:deploy
 
       - name: Lint
         run: pnpm lint
