@@ -15,6 +15,8 @@ interface MemberPage {
   pagination: { total: number };
 }
 
+type CreatedInvitation = Invitation & { invitationToken: string; emailSent: boolean };
+
 export function TeamPage() {
   const canInvite = usePermission('member.invite');
   const { data, isLoading } = useQuery({
@@ -40,7 +42,12 @@ export function TeamPage() {
   });
   const invite = useMutation({
     mutationFn: async (input: InvitationInput) =>
-      (await apiClient.post('/organizations/current/invitations', input)).data,
+      (
+        await apiClient.post<ApiResponse<CreatedInvitation>>(
+          '/organizations/current/invitations',
+          input,
+        )
+      ).data.data,
     onSuccess: () => {
       reset();
       void queryClient.invalidateQueries({ queryKey: ['invitations'] });
@@ -84,8 +91,9 @@ export function TeamPage() {
             <ApiError error={invite.error} />
             {invite.isSuccess && (
               <p className="text-sm text-emerald-700">
-                Invitation created. Copy its token from the API response while email delivery is
-                being integrated.
+                {invite.data.emailSent
+                  ? 'Invitation created and email sent.'
+                  : 'Invitation created, but email delivery failed. Check SMTP configuration and try inviting again.'}
               </p>
             )}
           </div>

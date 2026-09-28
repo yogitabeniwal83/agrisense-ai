@@ -9,6 +9,7 @@ import { OrganizationPage } from '../../pages/OrganizationPage';
 import { ProfilePage } from '../../pages/ProfilePage';
 import { RegisterPage } from '../../pages/RegisterPage';
 import { TeamPage } from '../../pages/TeamPage';
+import { AcceptInvitationPage } from '../../pages/AcceptInvitationPage';
 import { FarmsPage } from '../../features/farms/FarmsPage';
 import { FarmFormPage } from '../../features/farms/FarmFormPage';
 import { FarmDetailPage } from '../../features/farms/FarmDetailPage';
@@ -19,6 +20,7 @@ import { FieldDetailPage } from '../../features/fields/FieldDetailPage';
 export const futureRoutes = [
   '/login',
   '/register',
+  '/accept-invitation',
   '/dashboard',
   '/farms',
   '/farms/:farmId',
@@ -43,6 +45,7 @@ export const router = createBrowserRouter([
     children: [
       { path: '/login', element: <LoginPage /> },
       { path: '/register', element: <RegisterPage /> },
+      { path: '/accept-invitation', element: <AcceptInvitationPage /> },
     ],
   },
   {

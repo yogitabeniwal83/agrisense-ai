@@ -6,6 +6,7 @@ import appConfig from './config/app.config';
 import authConfig from './config/auth.config';
 import corsConfig from './config/cors.config';
 import databaseConfig from './config/database.config';
+import emailConfig from './config/email.config';
 import redisConfig from './config/redis.config';
 import { PrismaModule } from './database/prisma/prisma.module';
 import { HealthModule } from './modules/health/health.module';
@@ -26,7 +27,7 @@ import { DashboardModule } from './modules/dashboard/dashboard.module';
     ConfigModule.forRoot({
       isGlobal: true,
       cache: true,
-      load: [appConfig, authConfig, corsConfig, databaseConfig, redisConfig],
+      load: [appConfig, authConfig, corsConfig, databaseConfig, emailConfig, redisConfig],
       validate: validateEnvironment,
     }),
     PrismaModule,
@@ -56,5 +57,10 @@ function validateEnvironment(config: Record<string, unknown>) {
     throw new Error('API_PORT must be a valid TCP port');
   }
 
-  return { ...config, API_PORT: port };
+  const smtpPort = Number(config.SMTP_PORT ?? 587);
+  if (!Number.isInteger(smtpPort) || smtpPort < 1 || smtpPort > 65_535) {
+    throw new Error('SMTP_PORT must be a valid TCP port');
+  }
+
+  return { ...config, API_PORT: port, SMTP_PORT: smtpPort };
 }

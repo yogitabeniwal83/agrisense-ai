@@ -22,7 +22,8 @@ apiClient.interceptors.response.use(
   async (error) => {
     const original = error.config as typeof error.config & { _retry?: boolean };
     const isAuthEndpoint =
-      typeof original?.url === 'string' && /\/auth\/(login|register|refresh)/.test(original.url);
+      typeof original?.url === 'string' &&
+      /\/auth\/(login|register|refresh|accept-invitation)/.test(original.url);
     if (error.response?.status !== 401 || !original || original._retry || isAuthEndpoint)
       return Promise.reject(error);
     original._retry = true;

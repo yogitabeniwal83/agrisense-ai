@@ -1,10 +1,11 @@
-import { HttpStatus, Injectable } from '@nestjs/common';
+import { HttpStatus, Injectable, Logger } from '@nestjs/common';
 import { InvitationStatus, MembershipStatus } from '@prisma/client';
 import type { AuthContext } from '../../common/interfaces/auth-context.interface';
 import { ApiException } from '../../common/exceptions/api.exception';
 import { PrismaService } from '../../database/prisma/prisma.service';
 import { AuditService } from '../audit/audit.service';
 import { TokenService } from '../auth/token.service';
+import { EmailService } from '../email/email.service';
 import { FARMER_ASSIGNABLE_ROLES, ROLE_CODES } from '../rbac/constants/rbac.constants';
 import type {
   CreateInvitationDto,
@@ -15,10 +16,13 @@ import type {
 
 @Injectable()
 export class OrganizationsService {
+  private readonly logger = new Logger(OrganizationsService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly tokens: TokenService,
     private readonly audit: AuditService,
+    private readonly email: EmailService,
   ) {}
 
   getCurrent(context: AuthContext) {
@@ -161,6 +165,8 @@ export class OrganizationsService {
         status: true,
         expiresAt: true,
         role: { select: { code: true, name: true } },
+        organization: { select: { name: true } },
+        invitedBy: { select: { firstName: true, lastName: true } },
       },
     });
     await this.audit.record({
@@ -171,7 +177,31 @@ export class OrganizationsService {
       organizationId: context.organizationId,
       metadata: { email: dto.email, roleCode: dto.roleCode },
     });
-    return { ...invitation, invitationToken: token.token };
+    let emailSent = true;
+    try {
+      await this.email.sendOrganizationInvitation({
+        to: invitation.email,
+        organizationName: invitation.organization.name,
+        inviterName: `${invitation.invitedBy.firstName} ${invitation.invitedBy.lastName}`.trim(),
+        roleName: invitation.role.name,
+        token: token.token,
+        expiresAt: invitation.expiresAt,
+      });
+    } catch (error) {
+      emailSent = false;
+      this.logger.error(
+        `Invitation ${invitation.id} was created but email delivery to ${invitation.email} failed${emailErrorContext(error)}`,
+      );
+    }
+    return {
+      id: invitation.id,
+      email: invitation.email,
+      status: invitation.status,
+      expiresAt: invitation.expiresAt,
+      role: invitation.role,
+      invitationToken: token.token,
+      emailSent,
+    };
   }
 
   async revokeInvitation(context: AuthContext, invitationId: string) {
@@ -277,4 +307,15 @@ export class OrganizationsService {
       throw new ApiException('Member not found', 'MEMBER_NOT_FOUND', HttpStatus.NOT_FOUND);
     return member;
   }
+}
+
+function emailErrorContext(error: unknown) {
+  if (typeof error !== 'object' || !error) return '';
+  const details = error as { code?: unknown; command?: unknown; responseCode?: unknown };
+  const values = [
+    typeof details.code === 'string' ? `code=${details.code}` : null,
+    typeof details.command === 'string' ? `command=${details.command}` : null,
+    typeof details.responseCode === 'number' ? `status=${details.responseCode}` : null,
+  ].filter(Boolean);
+  return values.length ? ` (${values.join(', ')})` : '';
 }

@@ -32,12 +32,18 @@ export const invitationSchema = z.object({
   email: z.email('Enter a valid email'),
   roleCode: z.enum(['ORGANIZATION_ADMIN', 'FARM_MANAGER', 'FARM_STAFF']),
 });
+export const acceptInvitationSchema = z.object({
+  firstName: z.string().trim().min(1, 'First name is required').max(100),
+  lastName: z.string().trim().min(1, 'Last name is required').max(100),
+  password: passwordSchema,
+});
 
 export type LoginInput = z.infer<typeof loginSchema>;
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type ProfileInput = z.infer<typeof profileSchema>;
 export type OrganizationInput = z.infer<typeof organizationSchema>;
 export type InvitationInput = z.infer<typeof invitationSchema>;
+export type AcceptInvitationInput = z.infer<typeof acceptInvitationSchema>;
 
 const optionalText = (max: number) => z.string().trim().max(max).optional().or(z.literal(''));
 const positiveDecimal = z

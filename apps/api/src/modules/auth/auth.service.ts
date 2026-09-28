@@ -293,17 +293,25 @@ export class AuthService {
           include: { organization: true },
         })
       : null;
-    if (
-      !invitation ||
-      !this.tokens.verifyOpaqueToken(dto.token, invitation.tokenHash) ||
-      invitation.status !== InvitationStatus.PENDING ||
-      invitation.expiresAt <= new Date()
-    ) {
+    if (!invitation || !this.tokens.verifyOpaqueToken(dto.token, invitation.tokenHash)) {
+      throw new ApiException('Invitation is invalid', 'INVITATION_INVALID', HttpStatus.BAD_REQUEST);
+    }
+    if (invitation.status === InvitationStatus.ACCEPTED) {
       throw new ApiException(
-        'Invitation is invalid or expired',
+        'Invitation has already been accepted',
+        'INVITATION_ALREADY_USED',
+        HttpStatus.CONFLICT,
+      );
+    }
+    if (invitation.status !== InvitationStatus.PENDING) {
+      throw new ApiException(
+        'Invitation is no longer available',
         'INVITATION_INVALID',
         HttpStatus.BAD_REQUEST,
       );
+    }
+    if (invitation.expiresAt <= new Date()) {
+      throw new ApiException('Invitation has expired', 'INVITATION_EXPIRED', HttpStatus.GONE);
     }
     const existing = await this.prisma.user.findUnique({ where: { email: invitation.email } });
     if (
@@ -337,6 +345,7 @@ export class AuthService {
             status: UserStatus.ACTIVE,
           },
         }));
+
       const member = await tx.organizationMember.upsert({
         where: {
           organizationId_userId: { organizationId: invitation.organizationId, userId: user.id },
