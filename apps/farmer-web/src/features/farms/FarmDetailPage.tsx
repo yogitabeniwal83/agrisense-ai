@@ -13,12 +13,14 @@ import {
   StatusBadge,
 } from '../agriculture/components';
 import { useArchiveFarm, useFarm } from './hooks';
+import { useCropCycles } from '../crops/hooks';
 
 export function FarmDetailPage() {
   const { farmId = '' } = useParams();
   const navigate = useNavigate();
   const { data: farm, isLoading, isError } = useFarm(farmId);
   const { data: fields } = useFields({}, farmId);
+  const { data: currentCrops } = useCropCycles({ farmId, status: 'ACTIVE', limit: 20 });
   const [archiveFarmOpen, setArchiveFarmOpen] = useState(false);
   const [archiveFieldId, setArchiveFieldId] = useState<string>();
   const archiveFarm = useArchiveFarm();
@@ -92,6 +94,40 @@ export function FarmDetailPage() {
             <Row label="Fields" value={String(farm.fieldCount)} />
           </dl>
         </div>
+      </section>
+      <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-lg font-semibold">Current crops</h2>
+            <p className="mt-1 text-sm text-slate-500">Active growing cycles across this farm.</p>
+          </div>
+          <Link to="/crops" className="text-sm font-semibold text-emerald-700">
+            View all crops
+          </Link>
+        </div>
+        {currentCrops?.items.length ? (
+          <div className="mt-4 grid gap-3 md:grid-cols-2">
+            {currentCrops.items.map((cycle) => (
+              <Link
+                key={cycle.id}
+                to={`/crops/${cycle.id}`}
+                className="rounded-xl border border-slate-200 p-4"
+              >
+                <div className="flex justify-between gap-3">
+                  <div>
+                    <p className="font-semibold">{cycle.name}</p>
+                    <p className="mt-1 text-sm text-slate-500">
+                      {cycle.crop.name} · {cycle.field.name}
+                    </p>
+                  </div>
+                  <StatusBadge status={cycle.status} />
+                </div>
+              </Link>
+            ))}
+          </div>
+        ) : (
+          <p className="mt-4 text-sm text-slate-500">No crops are currently active on this farm.</p>
+        )}
       </section>
       <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
         <div className="flex items-center justify-between gap-3">

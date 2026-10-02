@@ -61,6 +61,10 @@ scripts/              # Cross-workspace automation
 .github/workflows/    # Continuous integration
 ```
 
+## Crop lifecycle
+
+The farmer portal and NestJS API support global crop/variety reference data, tenant-scoped crop cycles, field-area allocation, lifecycle stage history, manual activities, harvest/failure completion, and crop-aware dashboard totals. See [crop lifecycle architecture](docs/architecture/crop-lifecycle.md) and [crop cycle APIs](docs/api/crop-cycles.md).
+
 ## Prerequisites
 
 - Node.js 20 or newer (Node.js 22 recommended)

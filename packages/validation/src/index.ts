@@ -187,3 +187,104 @@ export type CreateFieldInput = z.infer<typeof createFieldSchema>;
 export type UpdateFieldInput = z.infer<typeof updateFieldSchema>;
 export type FarmFilters = z.infer<typeof farmFiltersSchema>;
 export type FieldFilters = z.infer<typeof fieldFiltersSchema>;
+
+export const cropSeasonSchema = z.enum(['RABI', 'KHARIF', 'ZAID', 'PERENNIAL', 'OTHER']);
+export const cropCycleStatusSchema = z.enum([
+  'PLANNED',
+  'ACTIVE',
+  'HARVESTED',
+  'FAILED',
+  'CANCELLED',
+  'ARCHIVED',
+]);
+export const cropActivityTypeSchema = z.enum([
+  'LAND_PREPARATION',
+  'SOWING',
+  'TRANSPLANTING',
+  'IRRIGATION',
+  'FERTILIZER',
+  'PESTICIDE',
+  'HERBICIDE',
+  'WEEDING',
+  'INSPECTION',
+  'HARVEST',
+  'OTHER',
+]);
+const dateSchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use YYYY-MM-DD');
+
+export const createCropCycleSchema = z
+  .object({
+    farmId: z.string().uuid('Select a farm'),
+    fieldId: z.string().uuid('Select a field'),
+    cropId: z.string().uuid('Select a crop'),
+    cropVarietyId: z.string().uuid().optional().or(z.literal('')),
+    name: z.string().trim().min(2, 'Cycle name is required').max(160),
+    season: cropSeasonSchema,
+    seasonYear: z.string().trim().min(4).max(20),
+    sowingDate: dateSchema,
+    expectedHarvestDate: dateSchema.optional().or(z.literal('')),
+    cultivationArea: positiveDecimal,
+    areaUnit: areaUnitSchema,
+    expectedYield: positiveDecimal.optional().or(z.literal('')),
+    expectedYieldUnit: optionalText(40),
+    notes: optionalText(2000),
+  })
+  .superRefine((value, context) => {
+    if (value.expectedHarvestDate && value.expectedHarvestDate < value.sowingDate)
+      context.addIssue({
+        code: 'custom',
+        path: ['expectedHarvestDate'],
+        message: 'Expected harvest must be on or after sowing',
+      });
+    if (value.expectedYield && !value.expectedYieldUnit)
+      context.addIssue({
+        code: 'custom',
+        path: ['expectedYieldUnit'],
+        message: 'Yield unit is required when expected yield is provided',
+      });
+  });
+
+export const harvestCropCycleSchema = z.object({
+  actualHarvestDate: dateSchema,
+  actualYield: positiveDecimal.optional().or(z.literal('')),
+  actualYieldUnit: optionalText(40),
+  notes: optionalText(2000),
+});
+export const failCropCycleSchema = z.object({
+  reason: z.string().trim().min(2).max(1000),
+  date: dateSchema,
+  notes: optionalText(2000),
+});
+export const changeCropStageSchema = z.object({
+  stageDefinitionId: z.string().uuid(),
+  startedAt: dateSchema,
+  notes: optionalText(1000),
+});
+export const createCropActivitySchema = z.object({
+  type: cropActivityTypeSchema,
+  title: z.string().trim().min(2).max(160),
+  description: optionalText(2000),
+  activityDate: dateSchema,
+  quantity: positiveDecimal.optional().or(z.literal('')),
+  unit: optionalText(40),
+  cost: positiveDecimal.optional().or(z.literal('')),
+  currency: z.string().trim().length(3).default('INR'),
+});
+export const cropCycleFiltersSchema = z.object({
+  page: z.number().int().min(1).default(1),
+  limit: z.number().int().min(1).max(100).default(20),
+  search: z.string().optional(),
+  farmId: z.string().uuid().optional(),
+  fieldId: z.string().uuid().optional(),
+  cropId: z.string().uuid().optional(),
+  status: cropCycleStatusSchema.optional(),
+  season: cropSeasonSchema.optional(),
+  seasonYear: z.string().optional(),
+});
+
+export type CreateCropCycleInput = z.infer<typeof createCropCycleSchema>;
+export type HarvestCropCycleInput = z.infer<typeof harvestCropCycleSchema>;
+export type FailCropCycleInput = z.infer<typeof failCropCycleSchema>;
+export type ChangeCropStageInput = z.infer<typeof changeCropStageSchema>;
+export type CreateCropActivityInput = z.infer<typeof createCropActivitySchema>;
+export type CropCycleFilters = z.infer<typeof cropCycleFiltersSchema>;

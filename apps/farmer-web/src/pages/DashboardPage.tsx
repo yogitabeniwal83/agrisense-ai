@@ -35,9 +35,15 @@ export function DashboardPage() {
       icon: Sprout,
     },
     {
-      label: 'Allocated area',
-      value: <AreaDisplay value={data.fields.allocatedAreaAcres} unit="ACRE" />,
-      note: 'Active fields',
+      label: 'Active crops',
+      value: String(data.crops.active),
+      note: `${data.crops.planned} planned`,
+      icon: Sprout,
+    },
+    {
+      label: 'Cultivated area',
+      value: <AreaDisplay value={data.crops.cultivatedAreaAcres} unit="ACRE" />,
+      note: `${data.crops.harvested} harvested`,
       icon: MapPinned,
     },
   ];
@@ -62,6 +68,31 @@ export function DashboardPage() {
           </Link>
         )}
       </div>
+      {data.recentCrops.length > 0 && (
+        <section className="mt-7 rounded-2xl border border-slate-200 bg-white p-6">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-semibold">Recent crop cycles</h2>
+            <Link to="/crops" className="text-sm font-semibold text-emerald-700">
+              View crops
+            </Link>
+          </div>
+          <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+            {data.recentCrops.map((cycle) => (
+              <Link
+                key={cycle.id}
+                to={`/crops/${cycle.id}`}
+                className="rounded-xl border border-slate-200 p-4"
+              >
+                <p className="font-semibold">{cycle.name}</p>
+                <p className="mt-1 text-sm text-slate-500">
+                  {cycle.crop.name} · {cycle.field.name}
+                </p>
+                <p className="mt-2 text-xs font-semibold text-emerald-700">{cycle.status}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
       <div className="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map(({ label, value, note, icon: Icon }) => (
           <article key={label} className="rounded-2xl border border-slate-200 bg-white p-6">

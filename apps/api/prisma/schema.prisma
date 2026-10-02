@@ -96,6 +96,55 @@ enum IrrigationSource {
   OTHER
 }
 
+enum CropStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum CropCategory {
+  CEREAL
+  PULSE
+  OILSEED
+  VEGETABLE
+  FRUIT
+  FIBER
+  SUGARCANE
+  SPICE
+  FODDER
+  OTHER
+}
+
+enum CropSeason {
+  RABI
+  KHARIF
+  ZAID
+  PERENNIAL
+  OTHER
+}
+
+enum CropCycleStatus {
+  PLANNED
+  ACTIVE
+  HARVESTED
+  FAILED
+  CANCELLED
+  ARCHIVED
+}
+
+enum CropActivityType {
+  LAND_PREPARATION
+  SOWING
+  TRANSPLANTING
+  IRRIGATION
+  FERTILIZER
+  PESTICIDE
+  HERBICIDE
+  WEEDING
+  INSPECTION
+  HARVEST
+  OTHER
+}
+
 model User {
   id                   String                   @id @default(uuid()) @db.Uuid
   email                String?                  @unique @db.VarChar(320)
@@ -118,6 +167,9 @@ model User {
   farmerProfile        FarmerProfile?
   createdFarms         Farm[]                   @relation("FarmCreator")
   createdFields        Field[]                  @relation("FieldCreator")
+  createdCropCycles    CropCycle[]              @relation("CropCycleCreator")
+  recordedCropStages   CropCycleStage[]         @relation("CropStageRecorder")
+  recordedActivities   CropActivity[]           @relation("CropActivityRecorder")
 
   @@index([status, deletedAt])
   @@map("users")
@@ -138,6 +190,9 @@ model Organization {
   auditLogs       AuditLog[]
   farms           Farm[]
   fields          Field[]
+  cropCycles      CropCycle[]
+  cropCycleStages CropCycleStage[]
+  cropActivities  CropActivity[]
 
   @@index([createdByUserId])
   @@index([type, status, deletedAt])
@@ -198,6 +253,7 @@ model Farm {
   organization      Organization       @relation(fields: [organizationId], references: [id], onDelete: Restrict)
   createdBy         User               @relation("FarmCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
   fields            Field[]
+  cropCycles        CropCycle[]
 
   @@unique([organizationId, code])
   @@index([organizationId, status, deletedAt])
@@ -226,12 +282,169 @@ model Field {
   organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
   farm            Farm         @relation(fields: [farmId], references: [id], onDelete: Restrict)
   createdBy       User         @relation("FieldCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  cropCycles      CropCycle[]
 
   @@unique([farmId, code])
   @@index([organizationId, status, deletedAt])
   @@index([farmId, status, deletedAt])
   @@index([createdAt])
   @@map("fields")
+}
+
+model Crop {
+  id                 String                @id @default(uuid()) @db.Uuid
+  code               String                @unique @db.VarChar(60)
+  name               String                @db.VarChar(120)
+  scientificName     String?               @db.VarChar(180)
+  category           CropCategory
+  description        String?               @db.VarChar(1000)
+  defaultGrowingDays Int?
+  status             CropStatus            @default(ACTIVE)
+  createdAt          DateTime              @default(now())
+  updatedAt          DateTime              @updatedAt
+  deletedAt          DateTime?
+  varieties          CropVariety[]
+  stageDefinitions   CropStageDefinition[]
+  cropCycles         CropCycle[]
+
+  @@index([status, deletedAt])
+  @@index([category, name])
+  @@map("crops")
+}
+
+model CropVariety {
+  id           String      @id @default(uuid()) @db.Uuid
+  cropId       String      @db.Uuid
+  code         String      @db.VarChar(60)
+  name         String      @db.VarChar(120)
+  description  String?     @db.VarChar(1000)
+  maturityDays Int?
+  status       CropStatus  @default(ACTIVE)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  deletedAt    DateTime?
+  crop         Crop        @relation(fields: [cropId], references: [id], onDelete: Restrict)
+  cropCycles   CropCycle[]
+
+  @@unique([cropId, code])
+  @@index([cropId, status, deletedAt])
+  @@map("crop_varieties")
+}
+
+model CropStageDefinition {
+  id              String           @id @default(uuid()) @db.Uuid
+  cropId          String           @db.Uuid
+  code            String           @db.VarChar(60)
+  name            String           @db.VarChar(120)
+  description     String?          @db.VarChar(1000)
+  sequence        Int
+  typicalStartDay Int?
+  typicalEndDay   Int?
+  isHarvestStage  Boolean          @default(false)
+  status          CropStatus       @default(ACTIVE)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  crop            Crop             @relation(fields: [cropId], references: [id], onDelete: Restrict)
+  currentCycles   CropCycle[]      @relation("CurrentCropStage")
+  cycleStages     CropCycleStage[] @relation("CropCycleStageDefinition")
+
+  @@unique([cropId, sequence])
+  @@unique([cropId, code])
+  @@index([cropId, status, sequence])
+  @@map("crop_stage_definitions")
+}
+
+model CropCycle {
+  id                       String               @id @default(uuid()) @db.Uuid
+  organizationId           String               @db.Uuid
+  farmId                   String               @db.Uuid
+  fieldId                  String               @db.Uuid
+  cropId                   String               @db.Uuid
+  cropVarietyId            String?              @db.Uuid
+  name                     String               @db.VarChar(160)
+  season                   CropSeason
+  seasonYear               String               @db.VarChar(20)
+  sowingDate               DateTime             @db.Date
+  expectedHarvestDate      DateTime?            @db.Date
+  actualHarvestDate        DateTime?            @db.Date
+  currentStageDefinitionId String?              @db.Uuid
+  status                   CropCycleStatus      @default(PLANNED)
+  cultivationArea          Decimal              @db.Decimal(14, 4)
+  areaUnit                 AreaUnit
+  expectedYield            Decimal?             @db.Decimal(14, 4)
+  expectedYieldUnit        String?              @db.VarChar(40)
+  actualYield              Decimal?             @db.Decimal(14, 4)
+  actualYieldUnit          String?              @db.VarChar(40)
+  failureReason            String?              @db.VarChar(1000)
+  failureNotes             String?              @db.VarChar(2000)
+  failedAt                 DateTime?            @db.Date
+  notes                    String?              @db.VarChar(2000)
+  createdByUserId          String               @db.Uuid
+  createdAt                DateTime             @default(now())
+  updatedAt                DateTime             @updatedAt
+  deletedAt                DateTime?
+  organization             Organization         @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  farm                     Farm                 @relation(fields: [farmId], references: [id], onDelete: Restrict)
+  field                    Field                @relation(fields: [fieldId], references: [id], onDelete: Restrict)
+  crop                     Crop                 @relation(fields: [cropId], references: [id], onDelete: Restrict)
+  cropVariety              CropVariety?         @relation(fields: [cropVarietyId], references: [id], onDelete: Restrict)
+  currentStageDefinition   CropStageDefinition? @relation("CurrentCropStage", fields: [currentStageDefinitionId], references: [id], onDelete: Restrict)
+  createdBy                User                 @relation("CropCycleCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  stageHistory             CropCycleStage[]
+  activities               CropActivity[]
+
+  @@index([organizationId, status, deletedAt])
+  @@index([farmId, status, deletedAt])
+  @@index([fieldId, sowingDate, expectedHarvestDate])
+  @@index([cropId, status])
+  @@index([season, seasonYear])
+  @@map("crop_cycles")
+}
+
+model CropCycleStage {
+  id                String              @id @default(uuid()) @db.Uuid
+  organizationId    String              @db.Uuid
+  cropCycleId       String              @db.Uuid
+  stageDefinitionId String              @db.Uuid
+  startedAt         DateTime
+  endedAt           DateTime?
+  notes             String?             @db.VarChar(1000)
+  recordedByUserId  String              @db.Uuid
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  organization      Organization        @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  cropCycle         CropCycle           @relation(fields: [cropCycleId], references: [id], onDelete: Cascade)
+  stageDefinition   CropStageDefinition @relation("CropCycleStageDefinition", fields: [stageDefinitionId], references: [id], onDelete: Restrict)
+  recordedBy        User                @relation("CropStageRecorder", fields: [recordedByUserId], references: [id], onDelete: Restrict)
+
+  @@index([organizationId, cropCycleId, startedAt])
+  @@index([cropCycleId, endedAt])
+  @@map("crop_cycle_stages")
+}
+
+model CropActivity {
+  id               String           @id @default(uuid()) @db.Uuid
+  organizationId   String           @db.Uuid
+  cropCycleId      String           @db.Uuid
+  type             CropActivityType
+  title            String           @db.VarChar(160)
+  description      String?          @db.VarChar(2000)
+  activityDate     DateTime         @db.Date
+  quantity         Decimal?         @db.Decimal(14, 4)
+  unit             String?          @db.VarChar(40)
+  cost             Decimal?         @db.Decimal(14, 2)
+  currency         String?          @db.VarChar(3)
+  recordedByUserId String           @db.Uuid
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  deletedAt        DateTime?
+  organization     Organization     @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  cropCycle        CropCycle        @relation(fields: [cropCycleId], references: [id], onDelete: Cascade)
+  recordedBy       User             @relation("CropActivityRecorder", fields: [recordedByUserId], references: [id], onDelete: Restrict)
+
+  @@index([organizationId, cropCycleId, activityDate])
+  @@index([cropCycleId, type, deletedAt])
+  @@map("crop_activities")
 }
 
 model OrganizationMember {

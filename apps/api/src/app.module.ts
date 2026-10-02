@@ -21,6 +21,10 @@ import { FarmersModule } from './modules/farmers/farmers.module';
 import { FarmsModule } from './modules/farms/farms.module';
 import { FieldsModule } from './modules/fields/fields.module';
 import { DashboardModule } from './modules/dashboard/dashboard.module';
+import { CropMasterModule } from './modules/crop-master/crop-master.module';
+import { CropCyclesModule } from './modules/crop-cycles/crop-cycles.module';
+import { CropStagesModule } from './modules/crop-stages/crop-stages.module';
+import { CropActivitiesModule } from './modules/crop-activities/crop-activities.module';
 
 @Module({
   imports: [
@@ -41,6 +45,10 @@ import { DashboardModule } from './modules/dashboard/dashboard.module';
     FarmsModule,
     FieldsModule,
     DashboardModule,
+    CropMasterModule,
+    CropCyclesModule,
+    CropStagesModule,
+    CropActivitiesModule,
     HealthModule,
   ],
   providers: [

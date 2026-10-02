@@ -1,10 +1,17 @@
-import { OrganizationType, PrismaClient, UserStatus } from '@prisma/client';
+import {
+  CropCategory,
+  CropStatus,
+  OrganizationType,
+  PrismaClient,
+  UserStatus,
+} from '@prisma/client';
 import * as argon2 from 'argon2';
 import {
   PERMISSION_DEFINITIONS,
   ROLE_CODES,
   ROLE_DEFINITIONS,
 } from '../src/modules/rbac/constants/rbac.constants';
+import { CROP_STAGE_SEEDS, validateCropStageSeeds } from './seed-data/crop-stage-definitions';
 
 const prisma = new PrismaClient();
 
@@ -86,10 +93,85 @@ async function seedOptionalSuperAdmin() {
   });
 }
 
+async function seedCropMaster() {
+  const crops = [
+    ['WHEAT', 'Wheat', CropCategory.CEREAL, 'Triticum aestivum'],
+    ['RICE', 'Rice', CropCategory.CEREAL, 'Oryza sativa'],
+    ['MUSTARD', 'Mustard', CropCategory.OILSEED, 'Brassica juncea'],
+    ['MAIZE', 'Maize', CropCategory.CEREAL, 'Zea mays'],
+    ['COTTON', 'Cotton', CropCategory.FIBER, 'Gossypium'],
+    ['SUGARCANE', 'Sugarcane', CropCategory.SUGARCANE, 'Saccharum officinarum'],
+    ['POTATO', 'Potato', CropCategory.VEGETABLE, 'Solanum tuberosum'],
+    ['TOMATO', 'Tomato', CropCategory.VEGETABLE, 'Solanum lycopersicum'],
+    ['ONION', 'Onion', CropCategory.VEGETABLE, 'Allium cepa'],
+    ['SOYBEAN', 'Soybean', CropCategory.OILSEED, 'Glycine max'],
+  ] as const;
+  const ids = new Map<string, string>();
+  for (const [code, name, category, scientificName] of crops) {
+    const crop = await prisma.crop.upsert({
+      where: { code },
+      update: { name, category, scientificName, status: CropStatus.ACTIVE, deletedAt: null },
+      create: { code, name, category, scientificName },
+    });
+    ids.set(code, crop.id);
+  }
+
+  const varieties = [
+    ['WHEAT', 'HD-2967', 'HD 2967'],
+    ['WHEAT', 'PBW-343', 'PBW 343'],
+    ['RICE', 'PUSA-1121', 'Pusa Basmati 1121'],
+    ['RICE', 'IR-64', 'IR 64'],
+    ['MUSTARD', 'PUSA-BOLD', 'Pusa Bold'],
+    ['MAIZE', 'HQPM-1', 'HQPM 1'],
+    ['COTTON', 'RCH-2', 'RCH 2'],
+    ['SUGARCANE', 'CO-0238', 'Co 0238'],
+    ['POTATO', 'KUFRI-JYOTI', 'Kufri Jyoti'],
+    ['TOMATO', 'PUSA-RUBY', 'Pusa Ruby'],
+    ['ONION', 'AGRIFOUND-DARK-RED', 'Agrifound Dark Red'],
+    ['SOYBEAN', 'JS-335', 'JS 335'],
+  ] as const;
+  for (const [cropCode, code, name] of varieties) {
+    const cropId = ids.get(cropCode)!;
+    await prisma.cropVariety.upsert({
+      where: { cropId_code: { cropId, code } },
+      update: { name, status: CropStatus.ACTIVE, deletedAt: null },
+      create: { cropId, code, name },
+    });
+  }
+
+  validateCropStageSeeds();
+  for (const [cropCode, stages] of Object.entries(CROP_STAGE_SEEDS)) {
+    const cropId = ids.get(cropCode)!;
+    for (const [index, stage] of stages.entries()) {
+      await prisma.cropStageDefinition.upsert({
+        where: { cropId_code: { cropId, code: stage.code } },
+        update: {
+          name: stage.name,
+          sequence: index + 1,
+          typicalStartDay: stage.typicalStartDay,
+          typicalEndDay: stage.typicalEndDay,
+          isHarvestStage: stage.isHarvestStage ?? false,
+          status: CropStatus.ACTIVE,
+        },
+        create: {
+          cropId,
+          code: stage.code,
+          name: stage.name,
+          sequence: index + 1,
+          typicalStartDay: stage.typicalStartDay,
+          typicalEndDay: stage.typicalEndDay,
+          isHarvestStage: stage.isHarvestStage ?? false,
+        },
+      });
+    }
+  }
+}
+
 async function main() {
   await seedRbac();
+  await seedCropMaster();
   await seedOptionalSuperAdmin();
-  console.log('RBAC seed completed.');
+  console.log('RBAC and crop master seed completed.');
 }
 
 main()

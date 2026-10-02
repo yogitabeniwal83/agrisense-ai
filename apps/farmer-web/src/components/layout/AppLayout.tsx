@@ -20,6 +20,7 @@ const navigation = [
   { to: '/dashboard', label: 'Overview', icon: LayoutDashboard },
   { to: '/farms', label: 'Farms', icon: Map },
   { to: '/fields', label: 'Fields', icon: MapPinned },
+  { to: '/crops', label: 'Crops', icon: Sprout },
   { to: '/organization', label: 'Organization', icon: Building2 },
   { to: '/team', label: 'Team', icon: Users },
   { to: '/profile', label: 'My profile', icon: UserRound },

@@ -14,9 +14,13 @@ export class DashboardController {
   @Get('farmer-summary')
   @ApiOperation({
     summary: 'Get the tenant-scoped farmer dashboard summary',
-    description: 'Requires farm.read and field.read',
+    description: 'Requires farm.read, field.read, and crop_cycle.read permissions',
   })
-  @RequirePermissions(PERMISSION_CODES.FARM_READ, PERMISSION_CODES.FIELD_READ)
+  @RequirePermissions(
+    PERMISSION_CODES.FARM_READ,
+    PERMISSION_CODES.FIELD_READ,
+    PERMISSION_CODES.CROP_CYCLE_READ,
+  )
   async summary(@CurrentAuth() context: AuthContext) {
     return { success: true, data: await this.dashboard.farmerSummary(context) };
   }

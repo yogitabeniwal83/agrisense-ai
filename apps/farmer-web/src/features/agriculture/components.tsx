@@ -1,4 +1,4 @@
-import type { AreaUnit, FarmStatus, FieldStatus } from '@agrisense/types';
+import type { AreaUnit, CropCycleStatus, FarmStatus, FieldStatus } from '@agrisense/types';
 import type { ReactNode } from 'react';
 import { AlertTriangle, Inbox, X } from 'lucide-react';
 
@@ -39,13 +39,15 @@ export function AreaDisplay({
     </span>
   );
 }
-export function StatusBadge({ status }: { status: FarmStatus | FieldStatus }) {
+export function StatusBadge({ status }: { status: FarmStatus | FieldStatus | CropCycleStatus }) {
   const tone =
     status === 'ACTIVE'
       ? 'bg-emerald-100 text-emerald-800'
-      : status === 'INACTIVE'
+      : status === 'INACTIVE' || status === 'PLANNED'
         ? 'bg-amber-100 text-amber-800'
-        : 'bg-slate-200 text-slate-700';
+        : status === 'FAILED' || status === 'CANCELLED'
+          ? 'bg-rose-100 text-rose-800'
+          : 'bg-slate-200 text-slate-700';
   return (
     <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${tone}`}>
       {status}

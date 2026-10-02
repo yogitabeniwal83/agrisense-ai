@@ -19,12 +19,21 @@ export function decimalString(value: Prisma.Decimal.Value) {
 export function sumAreaGroups(
   groups: Array<{
     areaUnit: AreaUnit;
-    _sum?: { area?: Prisma.Decimal | null; totalArea?: Prisma.Decimal | null } | null;
+    _sum?: {
+      area?: Prisma.Decimal | null;
+      totalArea?: Prisma.Decimal | null;
+      cultivationArea?: Prisma.Decimal | null;
+    } | null;
   }>,
 ) {
   return groups.reduce(
     (sum, group) =>
-      sum.add(toAcres(group._sum?.area ?? group._sum?.totalArea ?? 0, group.areaUnit)),
+      sum.add(
+        toAcres(
+          group._sum?.area ?? group._sum?.totalArea ?? group._sum?.cultivationArea ?? 0,
+          group.areaUnit,
+        ),
+      ),
     new Prisma.Decimal(0),
   );
 }

@@ -16,6 +16,9 @@ import { FarmDetailPage } from '../../features/farms/FarmDetailPage';
 import { FieldsPage } from '../../features/fields/FieldsPage';
 import { FieldFormPage } from '../../features/fields/FieldFormPage';
 import { FieldDetailPage } from '../../features/fields/FieldDetailPage';
+import { CropsPage } from '../../features/crops/CropsPage';
+import { CropFormPage } from '../../features/crops/CropFormPage';
+import { CropDetailPage } from '../../features/crops/CropDetailPage';
 
 export const futureRoutes = [
   '/login',
@@ -64,6 +67,9 @@ export const router = createBrowserRouter([
           { path: '/fields', element: <FieldsPage /> },
           { path: '/fields/:fieldId', element: <FieldDetailPage /> },
           { path: '/fields/:fieldId/edit', element: <FieldFormPage /> },
+          { path: '/crops', element: <CropsPage /> },
+          { path: '/crops/new', element: <CropFormPage /> },
+          { path: '/crops/:cropCycleId', element: <CropDetailPage /> },
           { path: '/profile', element: <ProfilePage /> },
           { path: '/organization', element: <OrganizationPage /> },
           { path: '/team', element: <TeamPage /> },

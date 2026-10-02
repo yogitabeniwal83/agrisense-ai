@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
-import { Edit3, Trash2 } from 'lucide-react';
+import { Edit3, Plus, Trash2 } from 'lucide-react';
 import {
   AreaDisplay,
   ConfirmDialog,
@@ -10,15 +10,18 @@ import {
 } from '../agriculture/components';
 import { usePermission } from '../auth/use-profile';
 import { useArchiveField, useField } from './hooks';
+import { useCropCycles } from '../crops/hooks';
 
 export function FieldDetailPage() {
   const { fieldId = '' } = useParams();
   const { data: field, isLoading, isError } = useField(fieldId);
+  const { data: crops } = useCropCycles({ fieldId, limit: 100 });
   const [confirm, setConfirm] = useState(false);
   const archive = useArchiveField();
   const navigate = useNavigate();
   const canUpdate = usePermission('field.update'),
-    canDelete = usePermission('field.delete');
+    canDelete = usePermission('field.delete'),
+    canCreateCrop = usePermission('crop_cycle.create');
   if (isLoading) return <LoadingState label="Loading field…" />;
   if (isError || !field) return <Navigate to="/fields" replace />;
   return (
@@ -74,11 +77,63 @@ export function FieldDetailPage() {
             />
           </dl>
         </div>
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-6">
-          <h2 className="text-lg font-semibold">Crop lifecycle</h2>
-          <p className="mt-3 text-sm text-slate-500">
-            Crop records will be available in Prompt 004. No placeholder crop data is shown.
-          </p>
+        <div className="rounded-2xl border border-slate-200 bg-white p-6">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-semibold">Current crops</h2>
+            {canCreateCrop && (
+              <Link
+                to="/crops/new"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700"
+              >
+                <Plus size={15} /> Add crop
+              </Link>
+            )}
+          </div>
+          <div className="mt-4 space-y-3">
+            {crops?.items
+              .filter((cycle) => ['ACTIVE', 'PLANNED'].includes(cycle.status))
+              .map((cycle) => (
+                <Link
+                  key={cycle.id}
+                  to={`/crops/${cycle.id}`}
+                  className="flex items-center justify-between rounded-xl border border-slate-200 p-3"
+                >
+                  <div>
+                    <p className="font-semibold">{cycle.name}</p>
+                    <p className="text-sm text-slate-500">{cycle.crop.name}</p>
+                  </div>
+                  <StatusBadge status={cycle.status} />
+                </Link>
+              ))}
+            {!crops?.items.some((cycle) => ['ACTIVE', 'PLANNED'].includes(cycle.status)) && (
+              <p className="text-sm text-slate-500">No current crop allocation.</p>
+            )}
+          </div>
+        </div>
+      </section>
+      <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
+        <h2 className="text-lg font-semibold">Crop history</h2>
+        <div className="mt-4 divide-y divide-slate-100">
+          {crops?.items
+            .filter((cycle) => ['HARVESTED', 'FAILED', 'CANCELLED'].includes(cycle.status))
+            .map((cycle) => (
+              <Link
+                key={cycle.id}
+                to={`/crops/${cycle.id}`}
+                className="flex items-center justify-between py-3"
+              >
+                <div>
+                  <p className="font-semibold">{cycle.name}</p>
+                  <p className="text-sm text-slate-500">
+                    {cycle.season} {cycle.seasonYear}
+                  </p>
+                </div>
+                <StatusBadge status={cycle.status} />
+              </Link>
+            ))}
+          {!crops?.items.some((cycle) =>
+            ['HARVESTED', 'FAILED', 'CANCELLED'].includes(cycle.status),
+          ) && <p className="text-sm text-slate-500">No completed crop cycles yet.</p>}
         </div>
       </section>
       <ConfirmDialog

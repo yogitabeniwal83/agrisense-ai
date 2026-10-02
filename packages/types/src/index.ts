@@ -172,5 +172,157 @@ export interface FarmerDashboard {
   organization: { id: string; name: string };
   farms: { total: number; active: number; totalAreaAcres: string };
   fields: { total: number; active: number; allocatedAreaAcres: string };
+  crops: {
+    active: number;
+    planned: number;
+    harvested: number;
+    failed: number;
+    cancelled: number;
+    cultivatedAreaAcres: string;
+  };
   recentFarms: Farm[];
+  recentCrops: DashboardRecentCrop[];
+}
+
+export interface DashboardRecentCrop {
+  id: string;
+  name: string;
+  status: CropCycleStatus;
+  season: CropSeason;
+  seasonYear: string;
+  sowingDate: string;
+  expectedHarvestDate: string | null;
+  actualHarvestDate: string | null;
+  cultivationArea: string;
+  areaUnit: AreaUnit;
+  updatedAt: string;
+  crop: { id: string; name: string };
+  field: { id: string; name: string };
+  farm: { id: string; name: string };
+  currentStageDefinition: { id: string; name: string; sequence: number } | null;
+}
+
+export type CropCategory =
+  | 'CEREAL'
+  | 'PULSE'
+  | 'OILSEED'
+  | 'VEGETABLE'
+  | 'FRUIT'
+  | 'FIBER'
+  | 'SUGARCANE'
+  | 'SPICE'
+  | 'FODDER'
+  | 'OTHER';
+export type CropStatus = 'ACTIVE' | 'INACTIVE';
+export type CropSeason = 'RABI' | 'KHARIF' | 'ZAID' | 'PERENNIAL' | 'OTHER';
+export type CropCycleStatus =
+  'PLANNED' | 'ACTIVE' | 'HARVESTED' | 'FAILED' | 'CANCELLED' | 'ARCHIVED';
+export type CropActivityType =
+  | 'LAND_PREPARATION'
+  | 'SOWING'
+  | 'TRANSPLANTING'
+  | 'IRRIGATION'
+  | 'FERTILIZER'
+  | 'PESTICIDE'
+  | 'HERBICIDE'
+  | 'WEEDING'
+  | 'INSPECTION'
+  | 'HARVEST'
+  | 'OTHER';
+
+export interface Crop {
+  id: string;
+  code: string;
+  name: string;
+  scientificName: string | null;
+  category: CropCategory;
+  description: string | null;
+  defaultGrowingDays: number | null;
+  status: CropStatus;
+  _count?: { varieties: number; stageDefinitions: number };
+}
+
+export interface CropVariety {
+  id: string;
+  cropId: string;
+  code: string;
+  name: string;
+  description: string | null;
+  maturityDays: number | null;
+  status: CropStatus;
+}
+
+export interface CropStageDefinition {
+  id: string;
+  cropId: string;
+  code: string;
+  name: string;
+  description: string | null;
+  sequence: number;
+  typicalStartDay: number | null;
+  typicalEndDay: number | null;
+  isHarvestStage: boolean;
+  status: CropStatus;
+}
+
+export interface CropCycle {
+  id: string;
+  organizationId: string;
+  farmId: string;
+  fieldId: string;
+  cropId: string;
+  cropVarietyId: string | null;
+  name: string;
+  season: CropSeason;
+  seasonYear: string;
+  sowingDate: string;
+  expectedHarvestDate: string | null;
+  actualHarvestDate: string | null;
+  currentStageDefinitionId: string | null;
+  status: CropCycleStatus;
+  cultivationArea: string;
+  areaUnit: AreaUnit;
+  expectedYield: string | null;
+  expectedYieldUnit: string | null;
+  actualYield: string | null;
+  actualYieldUnit: string | null;
+  failureReason: string | null;
+  failureNotes: string | null;
+  failedAt: string | null;
+  notes: string | null;
+  createdAt: string;
+  updatedAt: string;
+  farm: { id: string; name: string };
+  field: { id: string; name: string; area: string; areaUnit: AreaUnit };
+  crop: Pick<Crop, 'id' | 'code' | 'name' | 'category'>;
+  cropVariety: Pick<CropVariety, 'id' | 'code' | 'name'> | null;
+  currentStageDefinition: CropStageDefinition | null;
+  _count?: { stageHistory: number; activities: number };
+}
+
+export interface CropCycleStage {
+  id: string;
+  cropCycleId: string;
+  stageDefinitionId: string;
+  startedAt: string;
+  endedAt: string | null;
+  notes: string | null;
+  stageDefinition: CropStageDefinition;
+  recordedBy?: { id: string; firstName: string; lastName: string };
+}
+
+export interface CropActivity {
+  id: string;
+  cropCycleId: string;
+  type: CropActivityType;
+  title: string;
+  description: string | null;
+  activityDate: string;
+  quantity: string | null;
+  unit: string | null;
+  cost: string | null;
+  currency: string | null;
+  recordedBy?: { id: string; firstName: string; lastName: string };
+  createdAt: string;
+  updatedAt: string;
 }
