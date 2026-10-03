@@ -103,7 +103,7 @@ export function FieldsPage() {
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {data.items.map((field) => (
             <article key={field.id} className="rounded-2xl border border-slate-200 bg-white p-6">
-              <div className="flex justify-between gap-3">
+              <div className="flex items-start justify-between gap-3">
                 <div>
                   <h2 className="text-lg font-semibold">{field.name}</h2>
                   <Link
