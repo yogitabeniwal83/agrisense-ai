@@ -14,6 +14,7 @@ import {
 } from '../agriculture/components';
 import { useArchiveFarm, useFarm } from './hooks';
 import { useCropCycles } from '../crops/hooks';
+import { WeatherSummaryCard } from '../weather/WeatherSummaryCard';
 
 export function FarmDetailPage() {
   const { farmId = '' } = useParams();
@@ -95,6 +96,9 @@ export function FarmDetailPage() {
           </dl>
         </div>
       </section>
+      <div className="mt-6">
+        <WeatherSummaryCard farmId={farm.id} title="Farm weather" />
+      </div>
       <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
         <div className="flex items-center justify-between">
           <div>

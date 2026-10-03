@@ -8,6 +8,7 @@ import corsConfig from './config/cors.config';
 import databaseConfig from './config/database.config';
 import emailConfig from './config/email.config';
 import redisConfig from './config/redis.config';
+import weatherConfig from './config/weather.config';
 import { PrismaModule } from './database/prisma/prisma.module';
 import { HealthModule } from './modules/health/health.module';
 import { AuditModule } from './modules/audit/audit.module';
@@ -25,13 +26,22 @@ import { CropMasterModule } from './modules/crop-master/crop-master.module';
 import { CropCyclesModule } from './modules/crop-cycles/crop-cycles.module';
 import { CropStagesModule } from './modules/crop-stages/crop-stages.module';
 import { CropActivitiesModule } from './modules/crop-activities/crop-activities.module';
+import { WeatherModule } from './modules/weather/weather.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
       cache: true,
-      load: [appConfig, authConfig, corsConfig, databaseConfig, emailConfig, redisConfig],
+      load: [
+        appConfig,
+        authConfig,
+        corsConfig,
+        databaseConfig,
+        emailConfig,
+        redisConfig,
+        weatherConfig,
+      ],
       validate: validateEnvironment,
     }),
     PrismaModule,
@@ -49,6 +59,7 @@ import { CropActivitiesModule } from './modules/crop-activities/crop-activities.
     CropCyclesModule,
     CropStagesModule,
     CropActivitiesModule,
+    WeatherModule,
     HealthModule,
   ],
   providers: [

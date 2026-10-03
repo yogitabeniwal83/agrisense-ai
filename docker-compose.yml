@@ -56,6 +56,11 @@ services:
       DATABASE_URL: postgresql://postgres:postgres@postgres:5432/agrisense
       REDIS_HOST: redis
       REDIS_PORT: 6379
+      REDIS_ENABLED: 'true'
+      WEATHER_PROVIDER: open-meteo
+      WEATHER_PROVIDER_BASE_URL: https://api.open-meteo.com/v1
+      WEATHER_SYNC_ENABLED: 'true'
+      WEATHER_SYNC_INTERVAL_MINUTES: 30
       CORS_ORIGINS: http://localhost:3000,http://localhost:3001,http://localhost:3002
       AI_SERVICE_URL: http://ai-service:8000
     ports:

@@ -65,6 +65,15 @@ scripts/              # Cross-workspace automation
 
 The farmer portal and NestJS API support global crop/variety reference data, tenant-scoped crop cycles, field-area allocation, lifecycle stage history, manual activities, harvest/failure completion, and crop-aware dashboard totals. See [crop lifecycle architecture](docs/architecture/crop-lifecycle.md) and [crop cycle APIs](docs/api/crop-cycles.md).
 
+## Farm weather intelligence
+
+The farmer portal exposes current conditions, hourly and daily forecasts, threshold-based insights,
+and tenant-scoped weather alerts at `/weather`. The API uses farm or field coordinates, caches
+normalized provider data in Redis, persists historical snapshots, and can serve explicitly labelled
+stale data during provider outages. See the [weather API](docs/api/weather.md),
+[weather architecture](docs/architecture/weather-architecture.md), and
+[weather database model](docs/database/weather-intelligence.md).
+
 ## Prerequisites
 
 - Node.js 20 or newer (Node.js 22 recommended)

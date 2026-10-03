@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AreaDisplay, EmptyState, LoadingState } from '../features/agriculture/components';
 import { useFarmerDashboard } from '../features/dashboard/hooks';
 import { usePermission } from '../features/auth/use-profile';
+import { WeatherSummaryCard } from '../features/weather/WeatherSummaryCard';
 
 export function DashboardPage() {
   const { data, isLoading, isError } = useFarmerDashboard();
@@ -68,6 +69,14 @@ export function DashboardPage() {
           </Link>
         )}
       </div>
+      {data.recentFarms[0] && (
+        <div className="mt-7">
+          <WeatherSummaryCard
+            farmId={data.recentFarms[0].id}
+            title={`Weather · ${data.recentFarms[0].name}`}
+          />
+        </div>
+      )}
       {data.recentCrops.length > 0 && (
         <section className="mt-7 rounded-2xl border border-slate-200 bg-white p-6">
           <div className="flex items-center justify-between">

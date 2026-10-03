@@ -145,6 +145,41 @@ enum CropActivityType {
   OTHER
 }
 
+enum WeatherForecastKind {
+  HOURLY
+  DAILY
+}
+
+enum WeatherAlertType {
+  HEAVY_RAIN
+  HIGH_RAIN_PROBABILITY
+  HIGH_TEMPERATURE
+  LOW_TEMPERATURE
+  HIGH_WIND
+  HIGH_HUMIDITY
+  FROST_RISK
+  STORM
+  OTHER
+}
+
+enum WeatherAlertSeverity {
+  INFO
+  WATCH
+  WARNING
+  CRITICAL
+}
+
+enum WeatherAlertStatus {
+  ACTIVE
+  ACKNOWLEDGED
+  EXPIRED
+}
+
+enum WeatherAlertSource {
+  PROVIDER
+  AGRISENSE_RULE
+}
+
 model User {
   id                   String                   @id @default(uuid()) @db.Uuid
   email                String?                  @unique @db.VarChar(320)
@@ -170,6 +205,7 @@ model User {
   createdCropCycles    CropCycle[]              @relation("CropCycleCreator")
   recordedCropStages   CropCycleStage[]         @relation("CropStageRecorder")
   recordedActivities   CropActivity[]           @relation("CropActivityRecorder")
+  acknowledgedWeatherAlerts WeatherAlert[] @relation("WeatherAlertAcknowledgedBy")
 
   @@index([status, deletedAt])
   @@map("users")
@@ -193,6 +229,9 @@ model Organization {
   cropCycles      CropCycle[]
   cropCycleStages CropCycleStage[]
   cropActivities  CropActivity[]
+  weatherSnapshots         WeatherSnapshot[]
+  weatherForecastSnapshots WeatherForecastSnapshot[]
+  weatherAlerts            WeatherAlert[]
 
   @@index([createdByUserId])
   @@index([type, status, deletedAt])
@@ -254,6 +293,9 @@ model Farm {
   createdBy         User               @relation("FarmCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
   fields            Field[]
   cropCycles        CropCycle[]
+  weatherSnapshots         WeatherSnapshot[]
+  weatherForecastSnapshots WeatherForecastSnapshot[]
+  weatherAlerts            WeatherAlert[]
 
   @@unique([organizationId, code])
   @@index([organizationId, status, deletedAt])
@@ -283,6 +325,9 @@ model Field {
   farm            Farm         @relation(fields: [farmId], references: [id], onDelete: Restrict)
   createdBy       User         @relation("FieldCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
   cropCycles      CropCycle[]
+  weatherSnapshots         WeatherSnapshot[]
+  weatherForecastSnapshots WeatherForecastSnapshot[]
+  weatherAlerts            WeatherAlert[]
 
   @@unique([farmId, code])
   @@index([organizationId, status, deletedAt])
@@ -445,6 +490,95 @@ model CropActivity {
   @@index([organizationId, cropCycleId, activityDate])
   @@index([cropCycleId, type, deletedAt])
   @@map("crop_activities")
+}
+
+model WeatherSnapshot {
+  id              String       @id @default(uuid()) @db.Uuid
+  organizationId  String       @db.Uuid
+  farmId          String       @db.Uuid
+  fieldId         String?      @db.Uuid
+  provider        String       @db.VarChar(60)
+  latitude        Decimal      @db.Decimal(10, 7)
+  longitude       Decimal      @db.Decimal(10, 7)
+  observedAt      DateTime
+  temperatureC    Decimal      @db.Decimal(7, 2)
+  feelsLikeC      Decimal?     @db.Decimal(7, 2)
+  humidityPercent Decimal?     @db.Decimal(5, 2)
+  windSpeedKph    Decimal?     @db.Decimal(7, 2)
+  windGustKph     Decimal?     @db.Decimal(7, 2)
+  precipitationMm Decimal?     @db.Decimal(9, 2)
+  rainMm          Decimal?     @db.Decimal(9, 2)
+  pressureHpa     Decimal?     @db.Decimal(8, 2)
+  visibilityKm    Decimal?     @db.Decimal(8, 2)
+  conditionCode   String?      @db.VarChar(40)
+  conditionLabel  String?      @db.VarChar(120)
+  rawPayload      Json?
+  capturedAt      DateTime     @default(now())
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  farm            Farm         @relation(fields: [farmId], references: [id], onDelete: Cascade)
+  field           Field?       @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, farmId, observedAt])
+  @@index([organizationId, fieldId, observedAt])
+  @@index([capturedAt])
+  @@map("weather_snapshots")
+}
+
+model WeatherForecastSnapshot {
+  id             String              @id @default(uuid()) @db.Uuid
+  organizationId String              @db.Uuid
+  farmId         String              @db.Uuid
+  fieldId        String?             @db.Uuid
+  kind           WeatherForecastKind
+  provider       String              @db.VarChar(60)
+  latitude       Decimal             @db.Decimal(10, 7)
+  longitude      Decimal             @db.Decimal(10, 7)
+  forecastFrom   DateTime
+  forecastTo     DateTime
+  payload        Json
+  fetchedAt      DateTime            @default(now())
+  expiresAt      DateTime
+  organization   Organization        @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  farm           Farm                @relation(fields: [farmId], references: [id], onDelete: Cascade)
+  field          Field?              @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, farmId, kind, fetchedAt])
+  @@index([organizationId, fieldId, kind, fetchedAt])
+  @@index([expiresAt])
+  @@map("weather_forecast_snapshots")
+}
+
+model WeatherAlert {
+  id                   String               @id @default(uuid()) @db.Uuid
+  organizationId       String               @db.Uuid
+  farmId               String               @db.Uuid
+  fieldId              String?              @db.Uuid
+  source               WeatherAlertSource
+  provider             String?              @db.VarChar(60)
+  providerExternalId   String?              @db.VarChar(160)
+  fingerprint          String               @db.VarChar(240)
+  type                 WeatherAlertType
+  severity             WeatherAlertSeverity
+  status               WeatherAlertStatus   @default(ACTIVE)
+  title                String               @db.VarChar(180)
+  message              String               @db.VarChar(1000)
+  startsAt             DateTime
+  endsAt               DateTime?
+  acknowledgedAt       DateTime?
+  acknowledgedByUserId String?              @db.Uuid
+  createdAt            DateTime             @default(now())
+  updatedAt            DateTime             @updatedAt
+  organization         Organization         @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  farm                 Farm                 @relation(fields: [farmId], references: [id], onDelete: Cascade)
+  field                Field?               @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+  acknowledgedBy       User?                @relation("WeatherAlertAcknowledgedBy", fields: [acknowledgedByUserId], references: [id], onDelete: SetNull)
+
+  @@unique([organizationId, fingerprint])
+  @@index([organizationId, status, severity])
+  @@index([organizationId, farmId, status])
+  @@index([organizationId, fieldId, status])
+  @@index([endsAt])
+  @@map("weather_alerts")
 }
 
 model OrganizationMember {

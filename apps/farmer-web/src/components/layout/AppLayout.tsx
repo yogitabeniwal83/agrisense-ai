@@ -9,6 +9,7 @@ import {
   X,
   Map,
   MapPinned,
+  CloudSun,
 } from 'lucide-react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { queryClient } from '../../lib/query-client';
@@ -21,6 +22,7 @@ const navigation = [
   { to: '/farms', label: 'Farms', icon: Map },
   { to: '/fields', label: 'Fields', icon: MapPinned },
   { to: '/crops', label: 'Crops', icon: Sprout },
+  { to: '/weather', label: 'Weather', icon: CloudSun },
   { to: '/organization', label: 'Organization', icon: Building2 },
   { to: '/team', label: 'Team', icon: Users },
   { to: '/profile', label: 'My profile', icon: UserRound },
