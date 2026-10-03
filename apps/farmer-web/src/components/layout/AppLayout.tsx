@@ -17,7 +17,7 @@ import { useAuthStore } from '../../store/auth-store';
 import { useAppStore } from '../../store/app-store';
 
 const navigation = [
-  { to: '/dashboard', label: 'Overview', icon: LayoutDashboard },
+  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/farms', label: 'Farms', icon: Map },
   { to: '/fields', label: 'Fields', icon: MapPinned },
   { to: '/crops', label: 'Crops', icon: Sprout },
