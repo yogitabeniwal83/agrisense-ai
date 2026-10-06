@@ -9,6 +9,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { ApiError } from '../../components/common/FormField';
 import { EmptyState, LoadingState, PageHeader } from '../agriculture/components';
 import { usePermission } from '../auth/use-profile';
 import { useFarms } from '../farms/hooks';
@@ -35,7 +36,7 @@ export function WeatherPage() {
   const hourly = useHourlyWeather(farmId, fieldId || undefined, 24);
   const daily = useDailyWeather(farmId, fieldId || undefined, 7);
   const insights = useWeatherInsights(farmId, fieldId || undefined);
-  const alerts = useWeatherAlerts(farmId || undefined);
+  const alerts = useWeatherAlerts(farmId || undefined, fieldId || undefined);
   const acknowledge = useAcknowledgeWeatherAlert();
   const canAcknowledge = usePermission('weather_alert.acknowledge');
   const errorCode = weatherErrorCode(current.error);
@@ -181,6 +182,11 @@ export function WeatherPage() {
           <h2 className="flex items-center gap-2 text-lg font-semibold">
             <AlertTriangle className="text-amber-600" /> Weather alerts
           </h2>
+          {acknowledge.error && (
+            <div className="mt-4">
+              <ApiError error={acknowledge.error} />
+            </div>
+          )}
           <div className="mt-4 space-y-3">
             {alerts.data?.map((alert) => (
               <article
@@ -190,19 +196,28 @@ export function WeatherPage() {
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="font-semibold">{alert.title}</p>
+                    <p className="mt-1 text-xs font-medium uppercase tracking-wide text-slate-500">
+                      {alert.source === 'PROVIDER' ? 'Provider Alert' : 'AgriSense Alert'}
+                    </p>
                     <p className="mt-1 text-sm text-slate-600">{alert.message}</p>
                   </div>
                   <span className="rounded-full bg-white px-2.5 py-1 text-xs font-semibold">
                     {alert.severity}
                   </span>
                 </div>
-                {canAcknowledge && alert.status === 'ACTIVE' && (
+                {canAcknowledge && !alert.acknowledged && (
                   <button
                     onClick={() => acknowledge.mutate(alert.id)}
+                    disabled={acknowledge.isPending}
                     className="mt-3 text-sm font-semibold text-amber-800"
                   >
-                    Acknowledge
+                    {acknowledge.isPending && acknowledge.variables === alert.id
+                      ? 'Acknowledging…'
+                      : 'Acknowledge'}
                   </button>
+                )}
+                {alert.acknowledged && (
+                  <p className="mt-3 text-sm font-semibold text-emerald-700">✓ Acknowledged</p>
                 )}
               </article>
             ))}

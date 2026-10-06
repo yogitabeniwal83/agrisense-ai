@@ -416,6 +416,7 @@ export interface WeatherAlert {
   message: string;
   startsAt: string;
   endsAt: string | null;
+  acknowledged: boolean;
   acknowledgedAt: string | null;
   farm?: { id: string; name: string };
   field?: { id: string; name: string } | null;

@@ -108,6 +108,14 @@ export class WeatherService {
     return this.alertsService.list(context, query, { farmId });
   }
 
+  async fieldAlerts(context: AuthContext, fieldId: string, query: WeatherAlertQueryDto) {
+    const location = await this.resolveField(context.organizationId, fieldId);
+    return this.alertsService.list(context, query, {
+      farmId: location.farmId,
+      fieldId: location.fieldId,
+    });
+  }
+
   async farmHistory(context: AuthContext, farmId: string, query: WeatherHistoryQueryDto) {
     await this.resolveFarm(context.organizationId, farmId);
     return this.prisma.weatherSnapshot.findMany({
@@ -127,6 +135,13 @@ export class WeatherService {
 
   async refreshFarm(organizationId: string, farmId: string) {
     const location = await this.resolveFarm(organizationId, farmId);
+    const bundle = await this.fetchAndCache(location);
+    await this.persist(location, bundle);
+    return bundle;
+  }
+
+  async refreshField(organizationId: string, fieldId: string) {
+    const location = await this.resolveField(organizationId, fieldId);
     const bundle = await this.fetchAndCache(location);
     await this.persist(location, bundle);
     return bundle;

@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { WeatherPage } from './WeatherPage';
 
@@ -30,6 +30,7 @@ vi.mock('./hooks', () => ({
 
 describe('WeatherPage', () => {
   beforeEach(() => {
+    vi.clearAllMocks();
     mocks.farms.mockReturnValue({
       isLoading: false,
       data: { items: [{ id: 'farm-a', name: 'Green Farm' }] },
@@ -110,14 +111,22 @@ describe('WeatherPage', () => {
       data: [
         {
           id: 'alert-a',
+          source: 'AGRISENSE_RULE',
+          provider: 'test',
           title: 'High wind',
           message: 'Strong wind threshold reached.',
           severity: 'WARNING',
           status: 'ACTIVE',
+          acknowledged: false,
         },
       ],
     });
-    mocks.acknowledge.mockReturnValue({ mutate: vi.fn() });
+    mocks.acknowledge.mockReturnValue({
+      mutate: vi.fn(),
+      isPending: false,
+      variables: undefined,
+      error: null,
+    });
   });
 
   it('renders cached conditions, forecast, alerts, and deterministic insights', async () => {
@@ -128,6 +137,7 @@ describe('WeatherPage', () => {
     expect(screen.getByText('Mainly clear')).toBeInTheDocument();
     expect(screen.getByText('Daily forecast')).toBeInTheDocument();
     expect(screen.getByText('High wind')).toBeInTheDocument();
+    expect(screen.getByText('AgriSense Alert')).toBeInTheDocument();
     expect(screen.getByText('Rain expected')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Acknowledge' })).toBeInTheDocument();
   });
@@ -142,5 +152,138 @@ describe('WeatherPage', () => {
     expect(
       screen.getByText('Coordinates are never guessed.', { exact: false }),
     ).toBeInTheDocument();
+  });
+
+  it('keeps an active alert visible and submits the correct acknowledgement', () => {
+    const mutate = vi.fn();
+    mocks.acknowledge.mockReturnValue({
+      mutate,
+      isPending: false,
+      variables: undefined,
+      error: null,
+    });
+
+    render(<WeatherPage />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Acknowledge' }));
+
+    expect(mutate).toHaveBeenCalledWith('alert-a');
+    expect(screen.getByText('High wind')).toBeInTheDocument();
+  });
+
+  it('shows acknowledged alerts without another acknowledgement action', () => {
+    mocks.alerts.mockReturnValue({
+      data: [
+        {
+          id: 'alert-a',
+          source: 'AGRISENSE_RULE',
+          provider: 'test',
+          title: 'High wind',
+          message: 'Strong wind threshold reached.',
+          severity: 'WARNING',
+          status: 'ACTIVE',
+          acknowledged: true,
+          acknowledgedAt: '2026-10-04T10:00:00.000Z',
+        },
+      ],
+    });
+
+    render(<WeatherPage />);
+
+    expect(screen.getByText('High wind')).toBeInTheDocument();
+    expect(screen.getByText('✓ Acknowledged')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Acknowledge' })).not.toBeInTheDocument();
+  });
+
+  it('renders provider and AgriSense alerts with the correct source labels', () => {
+    mocks.alerts.mockReturnValue({
+      data: [
+        {
+          id: 'alert-rule',
+          source: 'AGRISENSE_RULE',
+          provider: 'open-meteo',
+          title: 'High rain probability alert',
+          message: 'Rain probability reaches the configured threshold.',
+          severity: 'WATCH',
+          status: 'ACTIVE',
+          acknowledged: false,
+        },
+        {
+          id: 'alert-provider',
+          source: 'PROVIDER',
+          provider: 'authoritative-provider',
+          title: 'Severe thunderstorm warning',
+          message: 'An external provider issued a warning.',
+          severity: 'WARNING',
+          status: 'ACTIVE',
+          acknowledged: false,
+        },
+      ],
+    });
+
+    render(<WeatherPage />);
+
+    expect(screen.getByText('High rain probability alert')).toBeInTheDocument();
+    expect(screen.getByText('Severe thunderstorm warning')).toBeInTheDocument();
+    expect(screen.getByText('AgriSense Alert')).toBeInTheDocument();
+    expect(screen.getByText('Provider Alert')).toBeInTheDocument();
+  });
+
+  it('keeps the alert and shows feedback when acknowledgement fails', () => {
+    mocks.acknowledge.mockReturnValue({
+      mutate: vi.fn(),
+      isPending: false,
+      variables: undefined,
+      error: {
+        response: { data: { message: 'Could not acknowledge this weather alert' } },
+      },
+    });
+
+    render(<WeatherPage />);
+
+    expect(screen.getByText('High wind')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Acknowledge' })).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveTextContent('Could not acknowledge this weather alert');
+  });
+
+  it('updates every location-aware weather query when the farm or field changes', async () => {
+    mocks.farms.mockReturnValue({
+      isLoading: false,
+      data: {
+        items: [
+          { id: 'farm-a', name: 'Green Farm' },
+          { id: 'farm-b', name: 'River Farm' },
+        ],
+      },
+    });
+    mocks.fields.mockImplementation((_filters: unknown, farmId?: string) => ({
+      data: {
+        items:
+          farmId === 'farm-b'
+            ? [{ id: 'field-b', name: 'East Field' }]
+            : [{ id: 'field-a', name: 'North Field' }],
+      },
+    }));
+
+    render(<WeatherPage />);
+
+    await waitFor(() => expect(mocks.current).toHaveBeenLastCalledWith('farm-a', undefined));
+    fireEvent.change(screen.getByLabelText('Farm'), { target: { value: 'farm-b' } });
+
+    await waitFor(() => expect(mocks.current).toHaveBeenLastCalledWith('farm-b', undefined));
+    expect(mocks.hourly).toHaveBeenLastCalledWith('farm-b', undefined, 24);
+    expect(mocks.daily).toHaveBeenLastCalledWith('farm-b', undefined, 7);
+    expect(mocks.insights).toHaveBeenLastCalledWith('farm-b', undefined);
+    expect(mocks.alerts).toHaveBeenLastCalledWith('farm-b', undefined);
+
+    fireEvent.change(screen.getByLabelText('Field (optional)'), {
+      target: { value: 'field-b' },
+    });
+
+    await waitFor(() => expect(mocks.current).toHaveBeenLastCalledWith('farm-b', 'field-b'));
+    expect(mocks.hourly).toHaveBeenLastCalledWith('farm-b', 'field-b', 24);
+    expect(mocks.daily).toHaveBeenLastCalledWith('farm-b', 'field-b', 7);
+    expect(mocks.insights).toHaveBeenLastCalledWith('farm-b', 'field-b');
+    expect(mocks.alerts).toHaveBeenLastCalledWith('farm-b', 'field-b');
   });
 });

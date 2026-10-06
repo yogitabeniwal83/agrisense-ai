@@ -9,8 +9,7 @@ import type {
   WeatherInsight,
   WeatherSnapshot,
 } from '@agrisense/types';
-import { useMutation, useQuery } from '@tanstack/react-query';
-import { queryClient } from '../../lib/query-client';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '../../services/api-client';
 
 export const weatherKeys = {
@@ -20,7 +19,8 @@ export const weatherKeys = {
   daily: (farmId: string, fieldId?: string) => ['weather', 'daily', farmId, fieldId] as const,
   summary: (farmId: string) => ['weather', 'summary', farmId] as const,
   insights: (farmId: string, fieldId?: string) => ['weather', 'insights', farmId, fieldId] as const,
-  alerts: (farmId?: string) => ['weather', 'alerts', farmId] as const,
+  alertLists: ['weather', 'alerts'] as const,
+  alerts: (farmId?: string, fieldId?: string) => ['weather', 'alerts', farmId, fieldId] as const,
   history: (farmId: string) => ['weather', 'history', farmId] as const,
 };
 
@@ -82,15 +82,13 @@ export function useWeatherInsights(farmId?: string, fieldId?: string) {
   });
 }
 
-export function useWeatherAlerts(farmId?: string) {
+export function useWeatherAlerts(farmId?: string, fieldId?: string) {
   return useQuery({
-    queryKey: weatherKeys.alerts(farmId),
+    queryKey: weatherKeys.alerts(farmId, fieldId),
+    enabled: Boolean(farmId),
     queryFn: async () =>
-      (
-        await apiClient.get<ApiResponse<WeatherAlert[]>>(
-          farmId ? `/weather/farms/${farmId}/alerts` : '/weather/alerts',
-        )
-      ).data.data,
+      (await apiClient.get<ApiResponse<WeatherAlert[]>>(target(farmId!, fieldId, 'alerts'))).data
+        .data,
   });
 }
 
@@ -118,6 +116,7 @@ export function useWeatherHistory(farmId?: string) {
 }
 
 export function useAcknowledgeWeatherAlert() {
+  const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (alertId: string) =>
       (
@@ -126,7 +125,13 @@ export function useAcknowledgeWeatherAlert() {
           {},
         )
       ).data.data,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: weatherKeys.all }),
+    onSuccess: (updated) => {
+      queryClient.setQueriesData<WeatherAlert[]>({ queryKey: weatherKeys.alertLists }, (alerts) =>
+        alerts?.map((alert) => (alert.id === updated.id ? { ...alert, ...updated } : alert)),
+      );
+      void queryClient.invalidateQueries({ queryKey: weatherKeys.alertLists });
+      void queryClient.invalidateQueries({ queryKey: weatherKeys.summary(updated.farmId) });
+    },
   });
 }
 

@@ -34,6 +34,27 @@ Alert queries and mutations always include the caller's organization ID. Acknowl
 user and timestamp and writes an audit event. Provider and AgriSense-rule alerts retain distinct
 sources. Repeated evaluations use stable fingerprints and upsert rather than creating duplicates.
 
+### Hybrid Weather Alerts
+
+AgriSense combines two independent alert sources in the existing alert endpoints:
+
+- **Provider Alerts** are authoritative warning/event objects supplied directly by a configured
+  external weather provider. They are persisted with `source: PROVIDER`, the provider name, and its
+  event ID when available.
+- **AgriSense Alerts** are derived from normalized current and forecast data using the configurable
+  agricultural thresholds in `weather.config.ts`. They are persisted with
+  `source: AGRISENSE_RULE`.
+
+The current Open-Meteo adapter uses `/v1/forecast`. That endpoint supplies forecast variables but
+does not supply authoritative alert/event objects, so the adapter intentionally returns
+`providerAlerts: []`. Forecast thresholds must remain AgriSense-rule alerts; they must not be
+presented as provider-issued warnings. The provider contract remains ready for a future adapter that
+can populate normalized `ProviderWeatherAlert` records from a real alert feed.
+
+Acknowledgement is independent of alert lifecycle and source. `WeatherAlert` remains active until
+the event ends or clears, while `WeatherAlertAcknowledgement` records acknowledgement for the current
+authenticated user only.
+
 ## Response freshness
 
 Weather envelopes include `provider`, `fetchedAt`, `location`, and `stale`. A fresh cache hit returns

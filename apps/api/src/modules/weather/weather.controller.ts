@@ -108,6 +108,16 @@ export class WeatherController {
     return this.ok(this.weather.fieldInsights(context, fieldId));
   }
 
+  @Get('fields/:fieldId/alerts')
+  @RequirePermissions(PERMISSION_CODES.WEATHER_ALERT_READ)
+  alertsForField(
+    @CurrentAuth() context: AuthContext,
+    @Param('fieldId') fieldId: string,
+    @Query() query: WeatherAlertQueryDto,
+  ) {
+    return this.ok(this.weather.fieldAlerts(context, fieldId, query));
+  }
+
   @Get('alerts')
   @RequirePermissions(PERMISSION_CODES.WEATHER_ALERT_READ)
   alerts(@CurrentAuth() context: AuthContext, @Query() query: WeatherAlertQueryDto) {

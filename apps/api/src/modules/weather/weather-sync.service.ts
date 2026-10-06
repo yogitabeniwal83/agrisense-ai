@@ -41,17 +41,41 @@ export class WeatherSyncService implements OnModuleInit, OnModuleDestroy {
         },
         select: { id: true, organizationId: true },
       });
-      const results = await Promise.allSettled(
-        farms.map((farm) => this.weather.refreshFarm(farm.organizationId, farm.id)),
-      );
+      const fields = await this.prisma.field.findMany({
+        where: {
+          deletedAt: null,
+          latitude: { not: null },
+          longitude: { not: null },
+          farm: {
+            is: {
+              status: FarmStatus.ACTIVE,
+              deletedAt: null,
+            },
+          },
+        },
+        select: { id: true, organizationId: true },
+      });
+      const locations = [
+        ...farms.map((farm) => ({
+          type: 'FARM' as const,
+          id: farm.id,
+          refresh: () => this.weather.refreshFarm(farm.organizationId, farm.id),
+        })),
+        ...fields.map((field) => ({
+          type: 'FIELD' as const,
+          id: field.id,
+          refresh: () => this.weather.refreshField(field.organizationId, field.id),
+        })),
+      ];
+      const results = await Promise.allSettled(locations.map((location) => location.refresh()));
       results.forEach((result, index) => {
         if (result.status === 'rejected')
           this.logger.warn(
-            `Weather sync failed for farm ${farms[index]?.id}: ${String(result.reason)}`,
+            `Weather sync failed for ${locations[index]?.type} ${locations[index]?.id}: ${String(result.reason)}`,
           );
       });
     } catch (error) {
-      this.logger.error(`Weather sync could not enumerate farms: ${String(error)}`);
+      this.logger.error(`Weather sync could not enumerate locations: ${String(error)}`);
     } finally {
       this.running = false;
     }

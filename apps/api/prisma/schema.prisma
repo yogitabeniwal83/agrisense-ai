@@ -206,6 +206,7 @@ model User {
   recordedCropStages   CropCycleStage[]         @relation("CropStageRecorder")
   recordedActivities   CropActivity[]           @relation("CropActivityRecorder")
   acknowledgedWeatherAlerts WeatherAlert[] @relation("WeatherAlertAcknowledgedBy")
+  weatherAlertAcknowledgements WeatherAlertAcknowledgement[]
 
   @@index([status, deletedAt])
   @@map("users")
@@ -572,6 +573,7 @@ model WeatherAlert {
   farm                 Farm                 @relation(fields: [farmId], references: [id], onDelete: Cascade)
   field                Field?               @relation(fields: [fieldId], references: [id], onDelete: Cascade)
   acknowledgedBy       User?                @relation("WeatherAlertAcknowledgedBy", fields: [acknowledgedByUserId], references: [id], onDelete: SetNull)
+  acknowledgements     WeatherAlertAcknowledgement[]
 
   @@unique([organizationId, fingerprint])
   @@index([organizationId, status, severity])
@@ -579,6 +581,21 @@ model WeatherAlert {
   @@index([organizationId, fieldId, status])
   @@index([endsAt])
   @@map("weather_alerts")
+}
+
+model WeatherAlertAcknowledgement {
+  id             String       @id @default(uuid()) @db.Uuid
+  weatherAlertId String       @db.Uuid
+  userId         String       @db.Uuid
+  acknowledgedAt DateTime     @default(now())
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  weatherAlert   WeatherAlert @relation(fields: [weatherAlertId], references: [id], onDelete: Cascade)
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([weatherAlertId, userId])
+  @@index([userId, acknowledgedAt])
+  @@map("weather_alert_acknowledgements")
 }
 
 model OrganizationMember {

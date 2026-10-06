@@ -49,6 +49,7 @@ describe('OpenMeteoProvider normalization', () => {
       expect.objectContaining({ precipitationProbabilityPercent: 80 }),
     );
     expect(bundle.daily[0]).toEqual(expect.objectContaining({ rainMm: 11 }));
+    expect(bundle.providerAlerts).toEqual([]);
   });
 
   it('rejects incomplete provider payloads', () => {
