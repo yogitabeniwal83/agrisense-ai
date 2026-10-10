@@ -74,6 +74,15 @@ stale data during provider outages. See the [weather API](docs/api/weather.md),
 [weather architecture](docs/architecture/weather-architecture.md), and
 [weather database model](docs/database/weather-intelligence.md).
 
+## Farm accounting
+
+Farm accounting is available at `/accounting` with tenant-scoped expense and income records,
+payment tracking, counterparties, receipt attachments, CSV export, and farm/crop profitability.
+Costs entered on crop activities are posted into the accounting ledger automatically and are not
+counted twice. See the [accounting API](docs/api/accounting.md),
+[report definitions](docs/api/accounting-reports.md), and
+[accounting domain architecture](docs/architecture/accounting-domain.md).
+
 ## Prerequisites
 
 - Node.js 20 or newer (Node.js 22 recommended)

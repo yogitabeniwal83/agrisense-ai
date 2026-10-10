@@ -145,6 +145,46 @@ enum CropActivityType {
   OTHER
 }
 
+enum FinancialTransactionType {
+  EXPENSE
+  INCOME
+}
+
+enum FinancialPaymentMethod {
+  CASH
+  UPI
+  BANK_TRANSFER
+  CHEQUE
+  CARD
+  CREDIT
+  OTHER
+}
+
+enum FinancialPaymentStatus {
+  UNPAID
+  PARTIALLY_PAID
+  PAID
+}
+
+enum FinancialTransactionSource {
+  MANUAL
+  CROP_ACTIVITY
+}
+
+enum CounterpartyType {
+  VENDOR
+  CUSTOMER
+  BOTH
+  OTHER
+}
+
+enum FinancialAttachmentType {
+  RECEIPT
+  INVOICE
+  BILL
+  OTHER
+}
+
 enum WeatherForecastKind {
   HOURLY
   DAILY
@@ -180,59 +220,77 @@ enum WeatherAlertSource {
   AGRISENSE_RULE
 }
 
+
+
+
+
+
+
+
 model User {
-  id                   String                   @id @default(uuid()) @db.Uuid
-  email                String?                  @unique @db.VarChar(320)
-  phone                String?                  @unique @db.VarChar(32)
-  firstName            String                   @db.VarChar(100)
-  lastName             String                   @db.VarChar(100)
-  passwordHash         String
-  status               UserStatus               @default(ACTIVE)
-  emailVerified        Boolean                  @default(false)
-  phoneVerified        Boolean                  @default(false)
-  lastLoginAt          DateTime?
-  createdAt            DateTime                 @default(now())
-  updatedAt            DateTime                 @updatedAt
-  deletedAt            DateTime?
-  memberships          OrganizationMember[]
-  createdOrganizations Organization[]           @relation("OrganizationCreator")
-  refreshTokens        RefreshToken[]
-  sentInvitations      OrganizationInvitation[] @relation("InvitationInviter")
-  auditLogs            AuditLog[]               @relation("AuditActor")
-  farmerProfile        FarmerProfile?
-  createdFarms         Farm[]                   @relation("FarmCreator")
-  createdFields        Field[]                  @relation("FieldCreator")
-  createdCropCycles    CropCycle[]              @relation("CropCycleCreator")
-  recordedCropStages   CropCycleStage[]         @relation("CropStageRecorder")
-  recordedActivities   CropActivity[]           @relation("CropActivityRecorder")
-  acknowledgedWeatherAlerts WeatherAlert[] @relation("WeatherAlertAcknowledgedBy")
+  id                           String                        @id @default(uuid()) @db.Uuid
+  email                        String?                       @unique @db.VarChar(320)
+  phone                        String?                       @unique @db.VarChar(32)
+  firstName                    String                        @db.VarChar(100)
+  lastName                     String                        @db.VarChar(100)
+  passwordHash                 String
+  status                       UserStatus                    @default(ACTIVE)
+  emailVerified                Boolean                       @default(false)
+  phoneVerified                Boolean                       @default(false)
+  lastLoginAt                  DateTime?
+  createdAt                    DateTime                      @default(now())
+  updatedAt                    DateTime                      @updatedAt
+  deletedAt                    DateTime?
+  memberships                  OrganizationMember[]
+  createdOrganizations         Organization[]                @relation("OrganizationCreator")
+  refreshTokens                RefreshToken[]
+  sentInvitations              OrganizationInvitation[]      @relation("InvitationInviter")
+  auditLogs                    AuditLog[]                    @relation("AuditActor")
+  farmerProfile                FarmerProfile?
+  createdFarms                 Farm[]                        @relation("FarmCreator")
+  createdFields                Field[]                       @relation("FieldCreator")
+  createdCropCycles            CropCycle[]                   @relation("CropCycleCreator")
+  recordedCropStages           CropCycleStage[]              @relation("CropStageRecorder")
+  recordedActivities           CropActivity[]                @relation("CropActivityRecorder")
+  acknowledgedWeatherAlerts    WeatherAlert[]                @relation("WeatherAlertAcknowledgedBy")
   weatherAlertAcknowledgements WeatherAlertAcknowledgement[]
+  createdFinancialTransactions FinancialTransaction[]        @relation("FinancialTransactionCreator")
+  updatedFinancialTransactions FinancialTransaction[]        @relation("FinancialTransactionUpdater")
+  createdExpenseCategories     ExpenseCategory[]             @relation("ExpenseCategoryCreator")
+  createdIncomeCategories      IncomeCategory[]              @relation("IncomeCategoryCreator")
+  createdCounterparties        Counterparty[]                @relation("CounterpartyCreator")
+  uploadedFinancialAttachments FinancialAttachment[]         @relation("FinancialAttachmentUploader")
 
   @@index([status, deletedAt])
   @@map("users")
 }
 
 model Organization {
-  id              String                   @id @default(uuid()) @db.Uuid
-  name            String                   @db.VarChar(200)
-  type            OrganizationType
-  status          OrganizationStatus       @default(ACTIVE)
-  createdByUserId String                   @db.Uuid
-  createdAt       DateTime                 @default(now())
-  updatedAt       DateTime                 @updatedAt
-  deletedAt       DateTime?
-  createdBy       User                     @relation("OrganizationCreator", fields: [createdByUserId], references: [id])
-  memberships     OrganizationMember[]
-  invitations     OrganizationInvitation[]
-  auditLogs       AuditLog[]
-  farms           Farm[]
-  fields          Field[]
-  cropCycles      CropCycle[]
-  cropCycleStages CropCycleStage[]
-  cropActivities  CropActivity[]
+  id                       String                    @id @default(uuid()) @db.Uuid
+  name                     String                    @db.VarChar(200)
+  type                     OrganizationType
+  status                   OrganizationStatus        @default(ACTIVE)
+  createdByUserId          String                    @db.Uuid
+  createdAt                DateTime                  @default(now())
+  updatedAt                DateTime                  @updatedAt
+  deletedAt                DateTime?
+  createdBy                User                      @relation("OrganizationCreator", fields: [createdByUserId], references: [id])
+  memberships              OrganizationMember[]
+  invitations              OrganizationInvitation[]
+  auditLogs                AuditLog[]
+  farms                    Farm[]
+  fields                   Field[]
+  cropCycles               CropCycle[]
+  cropCycleStages          CropCycleStage[]
+  cropActivities           CropActivity[]
   weatherSnapshots         WeatherSnapshot[]
   weatherForecastSnapshots WeatherForecastSnapshot[]
   weatherAlerts            WeatherAlert[]
+  expenseCategories        ExpenseCategory[]
+  incomeCategories         IncomeCategory[]
+  financialTransactions    FinancialTransaction[]
+  counterparties           Counterparty[]
+  financialAttachments     FinancialAttachment[]
 
   @@index([createdByUserId])
   @@index([type, status, deletedAt])
@@ -265,38 +323,39 @@ model FarmerProfile {
 }
 
 model Farm {
-  id                String             @id @default(uuid()) @db.Uuid
-  organizationId    String             @db.Uuid
-  name              String             @db.VarChar(120)
-  code              String?            @db.VarChar(40)
-  description       String?            @db.VarChar(1000)
-  farmType          FarmType           @default(OWNED)
-  totalArea         Decimal            @db.Decimal(14, 4)
-  areaUnit          AreaUnit
-  addressLine1      String?            @db.VarChar(200)
-  addressLine2      String?            @db.VarChar(200)
-  village           String?            @db.VarChar(120)
-  city              String?            @db.VarChar(120)
-  district          String?            @db.VarChar(120)
-  state             String             @db.VarChar(120)
-  postalCode        String?            @db.VarChar(20)
-  country           String             @default("India") @db.VarChar(120)
-  latitude          Decimal?           @db.Decimal(10, 7)
-  longitude         Decimal?           @db.Decimal(10, 7)
-  irrigationSources IrrigationSource[] @default([])
-  soilType          SoilType?
-  status            FarmStatus         @default(ACTIVE)
-  createdByUserId   String             @db.Uuid
-  createdAt         DateTime           @default(now())
-  updatedAt         DateTime           @updatedAt
-  deletedAt         DateTime?
-  organization      Organization       @relation(fields: [organizationId], references: [id], onDelete: Restrict)
-  createdBy         User               @relation("FarmCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
-  fields            Field[]
-  cropCycles        CropCycle[]
+  id                       String                    @id @default(uuid()) @db.Uuid
+  organizationId           String                    @db.Uuid
+  name                     String                    @db.VarChar(120)
+  code                     String?                   @db.VarChar(40)
+  description              String?                   @db.VarChar(1000)
+  farmType                 FarmType                  @default(OWNED)
+  totalArea                Decimal                   @db.Decimal(14, 4)
+  areaUnit                 AreaUnit
+  addressLine1             String?                   @db.VarChar(200)
+  addressLine2             String?                   @db.VarChar(200)
+  village                  String?                   @db.VarChar(120)
+  city                     String?                   @db.VarChar(120)
+  district                 String?                   @db.VarChar(120)
+  state                    String                    @db.VarChar(120)
+  postalCode               String?                   @db.VarChar(20)
+  country                  String                    @default("India") @db.VarChar(120)
+  latitude                 Decimal?                  @db.Decimal(10, 7)
+  longitude                Decimal?                  @db.Decimal(10, 7)
+  irrigationSources        IrrigationSource[]        @default([])
+  soilType                 SoilType?
+  status                   FarmStatus                @default(ACTIVE)
+  createdByUserId          String                    @db.Uuid
+  createdAt                DateTime                  @default(now())
+  updatedAt                DateTime                  @updatedAt
+  deletedAt                DateTime?
+  organization             Organization              @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  createdBy                User                      @relation("FarmCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  fields                   Field[]
+  cropCycles               CropCycle[]
   weatherSnapshots         WeatherSnapshot[]
   weatherForecastSnapshots WeatherForecastSnapshot[]
   weatherAlerts            WeatherAlert[]
+  financialTransactions    FinancialTransaction[]
 
   @@unique([organizationId, code])
   @@index([organizationId, status, deletedAt])
@@ -306,29 +365,30 @@ model Farm {
 }
 
 model Field {
-  id              String       @id @default(uuid()) @db.Uuid
-  organizationId  String       @db.Uuid
-  farmId          String       @db.Uuid
-  name            String       @db.VarChar(120)
-  code            String?      @db.VarChar(40)
-  description     String?      @db.VarChar(1000)
-  area            Decimal      @db.Decimal(14, 4)
-  areaUnit        AreaUnit
-  soilType        SoilType?
-  latitude        Decimal?     @db.Decimal(10, 7)
-  longitude       Decimal?     @db.Decimal(10, 7)
-  status          FieldStatus  @default(ACTIVE)
-  createdByUserId String       @db.Uuid
-  createdAt       DateTime     @default(now())
-  updatedAt       DateTime     @updatedAt
-  deletedAt       DateTime?
-  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
-  farm            Farm         @relation(fields: [farmId], references: [id], onDelete: Restrict)
-  createdBy       User         @relation("FieldCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
-  cropCycles      CropCycle[]
+  id                       String                    @id @default(uuid()) @db.Uuid
+  organizationId           String                    @db.Uuid
+  farmId                   String                    @db.Uuid
+  name                     String                    @db.VarChar(120)
+  code                     String?                   @db.VarChar(40)
+  description              String?                   @db.VarChar(1000)
+  area                     Decimal                   @db.Decimal(14, 4)
+  areaUnit                 AreaUnit
+  soilType                 SoilType?
+  latitude                 Decimal?                  @db.Decimal(10, 7)
+  longitude                Decimal?                  @db.Decimal(10, 7)
+  status                   FieldStatus               @default(ACTIVE)
+  createdByUserId          String                    @db.Uuid
+  createdAt                DateTime                  @default(now())
+  updatedAt                DateTime                  @updatedAt
+  deletedAt                DateTime?
+  organization             Organization              @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  farm                     Farm                      @relation(fields: [farmId], references: [id], onDelete: Restrict)
+  createdBy                User                      @relation("FieldCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  cropCycles               CropCycle[]
   weatherSnapshots         WeatherSnapshot[]
   weatherForecastSnapshots WeatherForecastSnapshot[]
   weatherAlerts            WeatherAlert[]
+  financialTransactions    FinancialTransaction[]
 
   @@unique([farmId, code])
   @@index([organizationId, status, deletedAt])
@@ -338,16 +398,16 @@ model Field {
 }
 
 model Crop {
-  id                 String                @id @default(uuid()) @db.Uuid
-  code               String                @unique @db.VarChar(60)
-  name               String                @db.VarChar(120)
-  scientificName     String?               @db.VarChar(180)
+  id                 String                   @id @default(uuid()) @db.Uuid
+  code               String                   @unique @db.VarChar(60)
+  name               String                   @db.VarChar(120)
+  scientificName     String?                  @db.VarChar(180)
   category           CropCategory
-  description        String?               @db.VarChar(1000)
+  description        String?                  @db.VarChar(1000)
   defaultGrowingDays Int?
-  status             CropStatus            @default(ACTIVE)
-  createdAt          DateTime              @default(now())
-  updatedAt          DateTime              @updatedAt
+  status             CropStatus               @default(ACTIVE)
+  createdAt          DateTime                 @default(now())
+  updatedAt          DateTime                 @updatedAt
   deletedAt          DateTime?
   varieties          CropVariety[]
   stageDefinitions   CropStageDefinition[]
@@ -401,43 +461,44 @@ model CropStageDefinition {
 }
 
 model CropCycle {
-  id                       String               @id @default(uuid()) @db.Uuid
-  organizationId           String               @db.Uuid
-  farmId                   String               @db.Uuid
-  fieldId                  String               @db.Uuid
-  cropId                   String               @db.Uuid
-  cropVarietyId            String?              @db.Uuid
-  name                     String               @db.VarChar(160)
+  id                       String                 @id @default(uuid()) @db.Uuid
+  organizationId           String                 @db.Uuid
+  farmId                   String                 @db.Uuid
+  fieldId                  String                 @db.Uuid
+  cropId                   String                 @db.Uuid
+  cropVarietyId            String?                @db.Uuid
+  name                     String                 @db.VarChar(160)
   season                   CropSeason
-  seasonYear               String               @db.VarChar(20)
-  sowingDate               DateTime             @db.Date
-  expectedHarvestDate      DateTime?            @db.Date
-  actualHarvestDate        DateTime?            @db.Date
-  currentStageDefinitionId String?              @db.Uuid
-  status                   CropCycleStatus      @default(PLANNED)
-  cultivationArea          Decimal              @db.Decimal(14, 4)
+  seasonYear               String                 @db.VarChar(20)
+  sowingDate               DateTime               @db.Date
+  expectedHarvestDate      DateTime?              @db.Date
+  actualHarvestDate        DateTime?              @db.Date
+  currentStageDefinitionId String?                @db.Uuid
+  status                   CropCycleStatus        @default(PLANNED)
+  cultivationArea          Decimal                @db.Decimal(14, 4)
   areaUnit                 AreaUnit
-  expectedYield            Decimal?             @db.Decimal(14, 4)
-  expectedYieldUnit        String?              @db.VarChar(40)
-  actualYield              Decimal?             @db.Decimal(14, 4)
-  actualYieldUnit          String?              @db.VarChar(40)
-  failureReason            String?              @db.VarChar(1000)
-  failureNotes             String?              @db.VarChar(2000)
-  failedAt                 DateTime?            @db.Date
-  notes                    String?              @db.VarChar(2000)
-  createdByUserId          String               @db.Uuid
-  createdAt                DateTime             @default(now())
-  updatedAt                DateTime             @updatedAt
+  expectedYield            Decimal?               @db.Decimal(14, 4)
+  expectedYieldUnit        String?                @db.VarChar(40)
+  actualYield              Decimal?               @db.Decimal(14, 4)
+  actualYieldUnit          String?                @db.VarChar(40)
+  failureReason            String?                @db.VarChar(1000)
+  failureNotes             String?                @db.VarChar(2000)
+  failedAt                 DateTime?              @db.Date
+  notes                    String?                @db.VarChar(2000)
+  createdByUserId          String                 @db.Uuid
+  createdAt                DateTime               @default(now())
+  updatedAt                DateTime               @updatedAt
   deletedAt                DateTime?
-  organization             Organization         @relation(fields: [organizationId], references: [id], onDelete: Restrict)
-  farm                     Farm                 @relation(fields: [farmId], references: [id], onDelete: Restrict)
-  field                    Field                @relation(fields: [fieldId], references: [id], onDelete: Restrict)
-  crop                     Crop                 @relation(fields: [cropId], references: [id], onDelete: Restrict)
-  cropVariety              CropVariety?         @relation(fields: [cropVarietyId], references: [id], onDelete: Restrict)
-  currentStageDefinition   CropStageDefinition? @relation("CurrentCropStage", fields: [currentStageDefinitionId], references: [id], onDelete: Restrict)
-  createdBy                User                 @relation("CropCycleCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  organization             Organization           @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  farm                     Farm                   @relation(fields: [farmId], references: [id], onDelete: Restrict)
+  field                    Field                  @relation(fields: [fieldId], references: [id], onDelete: Restrict)
+  crop                     Crop                   @relation(fields: [cropId], references: [id], onDelete: Restrict)
+  cropVariety              CropVariety?           @relation(fields: [cropVarietyId], references: [id], onDelete: Restrict)
+  currentStageDefinition   CropStageDefinition?   @relation("CurrentCropStage", fields: [currentStageDefinitionId], references: [id], onDelete: Restrict)
+  createdBy                User                   @relation("CropCycleCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
   stageHistory             CropCycleStage[]
   activities               CropActivity[]
+  financialTransactions    FinancialTransaction[]
 
   @@index([organizationId, status, deletedAt])
   @@index([farmId, status, deletedAt])
@@ -469,29 +530,172 @@ model CropCycleStage {
 }
 
 model CropActivity {
-  id               String           @id @default(uuid()) @db.Uuid
-  organizationId   String           @db.Uuid
-  cropCycleId      String           @db.Uuid
-  type             CropActivityType
-  title            String           @db.VarChar(160)
-  description      String?          @db.VarChar(2000)
-  activityDate     DateTime         @db.Date
-  quantity         Decimal?         @db.Decimal(14, 4)
-  unit             String?          @db.VarChar(40)
-  cost             Decimal?         @db.Decimal(14, 2)
-  currency         String?          @db.VarChar(3)
-  recordedByUserId String           @db.Uuid
-  createdAt        DateTime         @default(now())
-  updatedAt        DateTime         @updatedAt
-  deletedAt        DateTime?
-  organization     Organization     @relation(fields: [organizationId], references: [id], onDelete: Restrict)
-  cropCycle        CropCycle        @relation(fields: [cropCycleId], references: [id], onDelete: Cascade)
-  recordedBy       User             @relation("CropActivityRecorder", fields: [recordedByUserId], references: [id], onDelete: Restrict)
+  id                   String                @id @default(uuid()) @db.Uuid
+  organizationId       String                @db.Uuid
+  cropCycleId          String                @db.Uuid
+  type                 CropActivityType
+  title                String                @db.VarChar(160)
+  description          String?               @db.VarChar(2000)
+  activityDate         DateTime              @db.Date
+  quantity             Decimal?              @db.Decimal(14, 4)
+  unit                 String?               @db.VarChar(40)
+  cost                 Decimal?              @db.Decimal(14, 2)
+  currency             String?               @db.VarChar(3)
+  recordedByUserId     String                @db.Uuid
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+  deletedAt            DateTime?
+  organization         Organization          @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  cropCycle            CropCycle             @relation(fields: [cropCycleId], references: [id], onDelete: Cascade)
+  recordedBy           User                  @relation("CropActivityRecorder", fields: [recordedByUserId], references: [id], onDelete: Restrict)
+  financialTransaction FinancialTransaction?
 
   @@index([organizationId, cropCycleId, activityDate])
   @@index([cropCycleId, type, deletedAt])
   @@map("crop_activities")
 }
+
+model ExpenseCategory {
+  id              String                 @id @default(uuid()) @db.Uuid
+  organizationId  String?                @db.Uuid
+  code            String                 @db.VarChar(60)
+  name            String                 @db.VarChar(120)
+  description     String?                @db.VarChar(500)
+  isSystem        Boolean                @default(false)
+  isActive        Boolean                @default(true)
+  createdByUserId String?                @db.Uuid
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+  deletedAt       DateTime?
+  organization    Organization?          @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdBy       User?                  @relation("ExpenseCategoryCreator", fields: [createdByUserId], references: [id], onDelete: SetNull)
+  transactions    FinancialTransaction[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId, isActive, deletedAt])
+  @@map("expense_categories")
+}
+
+model IncomeCategory {
+  id              String                 @id @default(uuid()) @db.Uuid
+  organizationId  String?                @db.Uuid
+  code            String                 @db.VarChar(60)
+  name            String                 @db.VarChar(120)
+  description     String?                @db.VarChar(500)
+  isSystem        Boolean                @default(false)
+  isActive        Boolean                @default(true)
+  createdByUserId String?                @db.Uuid
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+  deletedAt       DateTime?
+  organization    Organization?          @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdBy       User?                  @relation("IncomeCategoryCreator", fields: [createdByUserId], references: [id], onDelete: SetNull)
+  transactions    FinancialTransaction[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId, isActive, deletedAt])
+  @@map("income_categories")
+}
+
+model Counterparty {
+  id              String                 @id @default(uuid()) @db.Uuid
+  organizationId  String                 @db.Uuid
+  type            CounterpartyType
+  name            String                 @db.VarChar(160)
+  email           String?                @db.VarChar(320)
+  phone           String?                @db.VarChar(32)
+  address         String?                @db.VarChar(500)
+  taxIdentifier   String?                @db.VarChar(80)
+  notes           String?                @db.VarChar(1000)
+  createdByUserId String                 @db.Uuid
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+  deletedAt       DateTime?
+  organization    Organization           @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdBy       User                   @relation("CounterpartyCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  transactions    FinancialTransaction[]
+
+  @@index([organizationId, type, deletedAt])
+  @@index([organizationId, name])
+  @@map("counterparties")
+}
+
+model FinancialTransaction {
+  id                String                     @id @default(uuid()) @db.Uuid
+  organizationId    String                     @db.Uuid
+  type              FinancialTransactionType
+  farmId            String?                    @db.Uuid
+  fieldId           String?                    @db.Uuid
+  cropCycleId       String?                    @db.Uuid
+  cropActivityId    String?                    @unique @db.Uuid
+  expenseCategoryId String?                    @db.Uuid
+  incomeCategoryId  String?                    @db.Uuid
+  counterpartyId    String?                    @db.Uuid
+  transactionDate   DateTime                   @db.Date
+  amount            Decimal                    @db.Decimal(18, 2)
+  paidAmount        Decimal                    @default(0) @db.Decimal(18, 2)
+  currency          String                     @default("INR") @db.VarChar(3)
+  paymentMethod     FinancialPaymentMethod
+  paymentStatus     FinancialPaymentStatus
+  referenceNumber   String?                    @db.VarChar(120)
+  title             String                     @db.VarChar(180)
+  description       String?                    @db.VarChar(2000)
+  notes             String?                    @db.VarChar(2000)
+  source            FinancialTransactionSource @default(MANUAL)
+  idempotencyKey    String?                    @db.VarChar(120)
+  createdByUserId   String                     @db.Uuid
+  updatedByUserId   String                     @db.Uuid
+  createdAt         DateTime                   @default(now())
+  updatedAt         DateTime                   @updatedAt
+  deletedAt         DateTime?
+  organization      Organization               @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  farm              Farm?                      @relation(fields: [farmId], references: [id], onDelete: Restrict)
+  field             Field?                     @relation(fields: [fieldId], references: [id], onDelete: Restrict)
+  cropCycle         CropCycle?                 @relation(fields: [cropCycleId], references: [id], onDelete: Restrict)
+  cropActivity      CropActivity?              @relation(fields: [cropActivityId], references: [id], onDelete: SetNull)
+  expenseCategory   ExpenseCategory?           @relation(fields: [expenseCategoryId], references: [id], onDelete: Restrict)
+  incomeCategory    IncomeCategory?            @relation(fields: [incomeCategoryId], references: [id], onDelete: Restrict)
+  counterparty      Counterparty?              @relation(fields: [counterpartyId], references: [id], onDelete: SetNull)
+  createdBy         User                       @relation("FinancialTransactionCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  updatedBy         User                       @relation("FinancialTransactionUpdater", fields: [updatedByUserId], references: [id], onDelete: Restrict)
+  attachments       FinancialAttachment[]
+
+  @@unique([organizationId, idempotencyKey])
+  @@index([organizationId, type, transactionDate, deletedAt])
+  @@index([organizationId, farmId, transactionDate])
+  @@index([organizationId, fieldId, transactionDate])
+  @@index([organizationId, cropCycleId, transactionDate])
+  @@index([organizationId, paymentStatus, deletedAt])
+  @@index([expenseCategoryId])
+  @@index([incomeCategoryId])
+  @@index([counterpartyId])
+  @@map("financial_transactions")
+}
+
+model FinancialAttachment {
+  id                     String                  @id @default(uuid()) @db.Uuid
+  organizationId         String                  @db.Uuid
+  financialTransactionId String                  @db.Uuid
+  type                   FinancialAttachmentType
+  originalName           String                  @db.VarChar(255)
+  mimeType               String                  @db.VarChar(120)
+  sizeBytes              Int
+  storageKey             String                  @unique @db.VarChar(500)
+  uploadedByUserId       String                  @db.Uuid
+  createdAt              DateTime                @default(now())
+  deletedAt              DateTime?
+  organization           Organization            @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  financialTransaction   FinancialTransaction    @relation(fields: [financialTransactionId], references: [id], onDelete: Cascade)
+  uploadedBy             User                    @relation("FinancialAttachmentUploader", fields: [uploadedByUserId], references: [id], onDelete: Restrict)
+
+  @@index([organizationId, financialTransactionId, deletedAt])
+  @@map("financial_attachments")
+}
+
+
+
+
+
 
 model WeatherSnapshot {
   id              String       @id @default(uuid()) @db.Uuid
@@ -550,29 +754,29 @@ model WeatherForecastSnapshot {
 }
 
 model WeatherAlert {
-  id                   String               @id @default(uuid()) @db.Uuid
-  organizationId       String               @db.Uuid
-  farmId               String               @db.Uuid
-  fieldId              String?              @db.Uuid
+  id                   String                        @id @default(uuid()) @db.Uuid
+  organizationId       String                        @db.Uuid
+  farmId               String                        @db.Uuid
+  fieldId              String?                       @db.Uuid
   source               WeatherAlertSource
-  provider             String?              @db.VarChar(60)
-  providerExternalId   String?              @db.VarChar(160)
-  fingerprint          String               @db.VarChar(240)
+  provider             String?                       @db.VarChar(60)
+  providerExternalId   String?                       @db.VarChar(160)
+  fingerprint          String                        @db.VarChar(240)
   type                 WeatherAlertType
   severity             WeatherAlertSeverity
-  status               WeatherAlertStatus   @default(ACTIVE)
-  title                String               @db.VarChar(180)
-  message              String               @db.VarChar(1000)
+  status               WeatherAlertStatus            @default(ACTIVE)
+  title                String                        @db.VarChar(180)
+  message              String                        @db.VarChar(1000)
   startsAt             DateTime
   endsAt               DateTime?
   acknowledgedAt       DateTime?
-  acknowledgedByUserId String?              @db.Uuid
-  createdAt            DateTime             @default(now())
-  updatedAt            DateTime             @updatedAt
-  organization         Organization         @relation(fields: [organizationId], references: [id], onDelete: Restrict)
-  farm                 Farm                 @relation(fields: [farmId], references: [id], onDelete: Cascade)
-  field                Field?               @relation(fields: [fieldId], references: [id], onDelete: Cascade)
-  acknowledgedBy       User?                @relation("WeatherAlertAcknowledgedBy", fields: [acknowledgedByUserId], references: [id], onDelete: SetNull)
+  acknowledgedByUserId String?                       @db.Uuid
+  createdAt            DateTime                      @default(now())
+  updatedAt            DateTime                      @updatedAt
+  organization         Organization                  @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  farm                 Farm                          @relation(fields: [farmId], references: [id], onDelete: Cascade)
+  field                Field?                        @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+  acknowledgedBy       User?                         @relation("WeatherAlertAcknowledgedBy", fields: [acknowledgedByUserId], references: [id], onDelete: SetNull)
   acknowledgements     WeatherAlertAcknowledgement[]
 
   @@unique([organizationId, fingerprint])

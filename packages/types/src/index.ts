@@ -466,3 +466,103 @@ export interface WeatherSnapshot {
   conditionLabel: string | null;
   capturedAt: string;
 }
+
+export type FinancialTransactionType = 'EXPENSE' | 'INCOME';
+export type FinancialPaymentMethod =
+  'CASH' | 'UPI' | 'BANK_TRANSFER' | 'CHEQUE' | 'CARD' | 'CREDIT' | 'OTHER';
+export type FinancialPaymentStatus = 'UNPAID' | 'PARTIALLY_PAID' | 'PAID';
+export type CounterpartyType = 'VENDOR' | 'CUSTOMER' | 'BOTH' | 'OTHER';
+
+export interface FinancialCategory {
+  id: string;
+  organizationId: string | null;
+  code: string;
+  name: string;
+  description: string | null;
+  isSystem: boolean;
+  isActive: boolean;
+}
+
+export interface Counterparty {
+  id: string;
+  organizationId: string;
+  type: CounterpartyType;
+  name: string;
+  email: string | null;
+  phone: string | null;
+  address: string | null;
+  notes: string | null;
+  hasTaxIdentifier: boolean;
+}
+
+export interface FinancialAttachment {
+  id: string;
+  type: 'RECEIPT' | 'INVOICE' | 'BILL' | 'OTHER';
+  originalName: string;
+  mimeType: string;
+  sizeBytes: number;
+  createdAt: string;
+}
+
+export interface FinancialTransaction {
+  id: string;
+  organizationId: string;
+  type: FinancialTransactionType;
+  farmId: string | null;
+  fieldId: string | null;
+  cropCycleId: string | null;
+  expenseCategoryId: string | null;
+  incomeCategoryId: string | null;
+  counterpartyId: string | null;
+  transactionDate: string;
+  amount: string;
+  paidAmount: string;
+  outstanding: string;
+  currency: string;
+  paymentMethod: FinancialPaymentMethod;
+  paymentStatus: FinancialPaymentStatus;
+  referenceNumber: string | null;
+  title: string;
+  description: string | null;
+  notes: string | null;
+  source: 'MANUAL' | 'CROP_ACTIVITY';
+  farm: { id: string; name: string } | null;
+  field: { id: string; name: string } | null;
+  cropCycle: { id: string; name: string; crop: { id: string; name: string } } | null;
+  expenseCategory: Pick<FinancialCategory, 'id' | 'code' | 'name'> | null;
+  incomeCategory: Pick<FinancialCategory, 'id' | 'code' | 'name'> | null;
+  counterparty: Pick<Counterparty, 'id' | 'name' | 'type'> | null;
+  attachments: FinancialAttachment[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AccountingSummary {
+  currency: string;
+  grossIncome: string;
+  totalExpenses: string;
+  netProfit: string;
+  receivables: string;
+  payables: string;
+  receivedIncome: string;
+  paidExpenses: string;
+  profitMargin: string | null;
+}
+
+export interface ProfitabilityReport {
+  income: string;
+  expenses: string;
+  profit: string;
+  currency: string;
+  profitMargin: string | null;
+  costPerArea?: string | null;
+  revenuePerArea?: string | null;
+  profitPerArea?: string | null;
+}
+
+export interface ExpenseBreakdown {
+  categoryId: string;
+  categoryName: string;
+  amount: string;
+  currency: string;
+}

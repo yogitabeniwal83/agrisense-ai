@@ -27,6 +27,7 @@ import { CropCyclesModule } from './modules/crop-cycles/crop-cycles.module';
 import { CropStagesModule } from './modules/crop-stages/crop-stages.module';
 import { CropActivitiesModule } from './modules/crop-activities/crop-activities.module';
 import { WeatherModule } from './modules/weather/weather.module';
+import { AccountingModule } from './modules/accounting/accounting.module';
 
 @Module({
   imports: [
@@ -60,6 +61,7 @@ import { WeatherModule } from './modules/weather/weather.module';
     CropStagesModule,
     CropActivitiesModule,
     WeatherModule,
+    AccountingModule,
     HealthModule,
   ],
   providers: [

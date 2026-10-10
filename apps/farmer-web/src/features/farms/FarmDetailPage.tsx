@@ -15,6 +15,7 @@ import {
 import { useArchiveFarm, useFarm } from './hooks';
 import { useCropCycles } from '../crops/hooks';
 import { WeatherSummaryCard } from '../weather/WeatherSummaryCard';
+import { AccountingSummaryCard } from '../accounting/AccountingSummaryCard';
 
 export function FarmDetailPage() {
   const { farmId = '' } = useParams();
@@ -133,6 +134,9 @@ export function FarmDetailPage() {
           <p className="mt-4 text-sm text-slate-500">No crops are currently active on this farm.</p>
         )}
       </section>
+      <div className="mt-6">
+        <AccountingSummaryCard farmId={farm.id} title="Farm accounting" />
+      </div>
       <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
         <div className="flex items-center justify-between gap-3">
           <div>

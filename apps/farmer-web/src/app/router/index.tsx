@@ -20,6 +20,11 @@ import { CropsPage } from '../../features/crops/CropsPage';
 import { CropFormPage } from '../../features/crops/CropFormPage';
 import { CropDetailPage } from '../../features/crops/CropDetailPage';
 import { WeatherPage } from '../../features/weather/WeatherPage';
+import { AccountingPage } from '../../features/accounting/AccountingPage';
+import { TransactionsPage } from '../../features/accounting/TransactionsPage';
+import { TransactionFormPage } from '../../features/accounting/TransactionFormPage';
+import { TransactionDetailPage } from '../../features/accounting/TransactionDetailPage';
+import { CounterpartiesPage } from '../../features/accounting/CounterpartiesPage';
 
 export const futureRoutes = [
   '/login',
@@ -72,6 +77,16 @@ export const router = createBrowserRouter([
           { path: '/crops/new', element: <CropFormPage /> },
           { path: '/crops/:cropCycleId', element: <CropDetailPage /> },
           { path: '/weather', element: <WeatherPage /> },
+          { path: '/accounting', element: <AccountingPage /> },
+          { path: '/accounting/transactions', element: <TransactionsPage /> },
+          { path: '/accounting/expenses/new', element: <TransactionFormPage /> },
+          { path: '/accounting/income/new', element: <TransactionFormPage /> },
+          { path: '/accounting/transactions/:transactionId', element: <TransactionDetailPage /> },
+          {
+            path: '/accounting/transactions/:transactionId/edit',
+            element: <TransactionFormPage />,
+          },
+          { path: '/accounting/counterparties', element: <CounterpartiesPage /> },
           { path: '/profile', element: <ProfilePage /> },
           { path: '/organization', element: <OrganizationPage /> },
           { path: '/team', element: <TeamPage /> },

@@ -1,5 +1,6 @@
 import { ValidationPipe, type INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
+import { Prisma } from '@prisma/client';
 import cookieParser from 'cookie-parser';
 import request from 'supertest';
 import { AppModule } from '../src/app.module';
@@ -90,6 +91,12 @@ describe('Crop lifecycle integration', () => {
         where: {
           OR: [{ organizationId: { in: organizations } }, { actorUserId: { in: userIds } }],
         },
+      });
+      await prisma.financialAttachment.deleteMany({
+        where: { organizationId: { in: organizations } },
+      });
+      await prisma.financialTransaction.deleteMany({
+        where: { organizationId: { in: organizations } },
       });
       await prisma.cropActivity.deleteMany({ where: { organizationId: { in: organizations } } });
       await prisma.cropCycleStage.deleteMany({ where: { organizationId: { in: organizations } } });
@@ -392,6 +399,20 @@ describe('Crop lifecycle integration', () => {
     expect(persisted.currency).toBe('INR');
     expect(persisted.recordedByUserId).toBe(created.body.data.recordedByUserId);
     expect(
+      await prisma.financialTransaction.findUnique({
+        where: { cropActivityId: persisted.id },
+      }),
+    ).toEqual(
+      expect.objectContaining({
+        organizationId,
+        cropCycleId: activityCycleId,
+        cropActivityId: persisted.id,
+        type: 'EXPENSE',
+        source: 'CROP_ACTIVITY',
+        amount: new Prisma.Decimal('125.5'),
+      }),
+    );
+    expect(
       await prisma.auditLog.findFirst({
         where: {
           action: 'CROP_ACTIVITY_CREATED',
@@ -420,6 +441,11 @@ describe('Crop lifecycle integration', () => {
       .send({ title: 'Corrected base fertilizer' })
       .expect(200)
       .expect(({ body }) => expect(body.data.title).toBe('Corrected base fertilizer'));
+    await expect(
+      prisma.financialTransaction.findUniqueOrThrow({
+        where: { cropActivityId: created.body.data.id },
+      }),
+    ).resolves.toEqual(expect.objectContaining({ title: 'Corrected base fertilizer' }));
 
     const failedCycle = await createCycle(
       concurrencyFieldId,

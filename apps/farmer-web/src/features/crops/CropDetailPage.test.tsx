@@ -23,6 +23,9 @@ vi.mock('./hooks', () => ({
   useCreateCropActivity: mocks.createActivity,
 }));
 vi.mock('../auth/use-profile', () => ({ usePermission: mocks.permission }));
+vi.mock('../accounting/AccountingSummaryCard', () => ({
+  AccountingSummaryCard: () => <div>Crop profitability summary</div>,
+}));
 
 const mutate = vi.fn();
 const failMutate = vi.fn();

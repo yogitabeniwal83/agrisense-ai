@@ -12,6 +12,7 @@ import { usePermission } from '../auth/use-profile';
 import { useArchiveField, useField } from './hooks';
 import { useCropCycles } from '../crops/hooks';
 import { WeatherSummaryCard } from '../weather/WeatherSummaryCard';
+import { AccountingSummaryCard } from '../accounting/AccountingSummaryCard';
 
 export function FieldDetailPage() {
   const { fieldId = '' } = useParams();
@@ -114,6 +115,9 @@ export function FieldDetailPage() {
       </section>
       <div className="mt-6">
         <WeatherSummaryCard farmId={field.farmId} fieldId={field.id} title="Field weather" />
+      </div>
+      <div className="mt-6">
+        <AccountingSummaryCard fieldId={field.id} title="Field accounting" />
       </div>
       <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
         <h2 className="text-lg font-semibold">Crop history</h2>

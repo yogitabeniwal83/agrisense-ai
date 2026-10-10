@@ -12,6 +12,11 @@ import {
   ROLE_DEFINITIONS,
 } from '../src/modules/rbac/constants/rbac.constants';
 import { CROP_STAGE_SEEDS, validateCropStageSeeds } from './seed-data/crop-stage-definitions';
+import {
+  categoryName,
+  EXPENSE_CATEGORY_SEEDS,
+  INCOME_CATEGORY_SEEDS,
+} from './seed-data/accounting-categories';
 
 const prisma = new PrismaClient();
 
@@ -167,11 +172,43 @@ async function seedCropMaster() {
   }
 }
 
+async function seedAccountingCategories() {
+  for (const code of EXPENSE_CATEGORY_SEEDS) {
+    const existing = await prisma.expenseCategory.findFirst({
+      where: { organizationId: null, code },
+    });
+    const data = {
+      code,
+      name: categoryName(code),
+      isSystem: true,
+      isActive: true,
+      deletedAt: null,
+    };
+    if (existing) await prisma.expenseCategory.update({ where: { id: existing.id }, data });
+    else await prisma.expenseCategory.create({ data });
+  }
+  for (const code of INCOME_CATEGORY_SEEDS) {
+    const existing = await prisma.incomeCategory.findFirst({
+      where: { organizationId: null, code },
+    });
+    const data = {
+      code,
+      name: categoryName(code),
+      isSystem: true,
+      isActive: true,
+      deletedAt: null,
+    };
+    if (existing) await prisma.incomeCategory.update({ where: { id: existing.id }, data });
+    else await prisma.incomeCategory.create({ data });
+  }
+}
+
 async function main() {
   await seedRbac();
   await seedCropMaster();
+  await seedAccountingCategories();
   await seedOptionalSuperAdmin();
-  console.log('RBAC and crop master seed completed.');
+  console.log('RBAC, crop master, and accounting category seed completed.');
 }
 
 main()

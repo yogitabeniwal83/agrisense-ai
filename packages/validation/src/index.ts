@@ -288,3 +288,99 @@ export type FailCropCycleInput = z.infer<typeof failCropCycleSchema>;
 export type ChangeCropStageInput = z.infer<typeof changeCropStageSchema>;
 export type CreateCropActivityInput = z.infer<typeof createCropActivitySchema>;
 export type CropCycleFilters = z.infer<typeof cropCycleFiltersSchema>;
+
+export const financialTransactionTypeSchema = z.enum(['EXPENSE', 'INCOME']);
+export const financialPaymentMethodSchema = z.enum([
+  'CASH',
+  'UPI',
+  'BANK_TRANSFER',
+  'CHEQUE',
+  'CARD',
+  'CREDIT',
+  'OTHER',
+]);
+export const financialPaymentStatusSchema = z.enum(['UNPAID', 'PARTIALLY_PAID', 'PAID']);
+export const counterpartyTypeSchema = z.enum(['VENDOR', 'CUSTOMER', 'BOTH', 'OTHER']);
+const moneySchema = z.string().regex(/^\d+(?:\.\d{1,2})?$/, 'Enter a valid monetary amount');
+
+export const financialTransactionSchema = z
+  .object({
+    farmId: z.string().uuid().optional().or(z.literal('')),
+    fieldId: z.string().uuid().optional().or(z.literal('')),
+    cropCycleId: z.string().uuid().optional().or(z.literal('')),
+    expenseCategoryId: z.string().uuid().optional().or(z.literal('')),
+    incomeCategoryId: z.string().uuid().optional().or(z.literal('')),
+    counterpartyId: z.string().uuid().optional().or(z.literal('')),
+    transactionDate: dateSchema,
+    amount: moneySchema.refine((value) => Number(value) > 0, 'Amount must be greater than zero'),
+    paidAmount: moneySchema.default('0'),
+    currency: z.string().trim().length(3).default('INR'),
+    paymentMethod: financialPaymentMethodSchema,
+    title: z.string().trim().min(2).max(180),
+    description: optionalText(2000),
+    notes: optionalText(2000),
+    referenceNumber: optionalText(120),
+    idempotencyKey: optionalText(120),
+  })
+  .superRefine((value, context) => {
+    if (Number(value.paidAmount) > Number(value.amount))
+      context.addIssue({
+        code: 'custom',
+        path: ['paidAmount'],
+        message: 'Paid amount cannot exceed amount',
+      });
+  });
+
+export const counterpartySchema = z.object({
+  type: counterpartyTypeSchema,
+  name: z.string().trim().min(2).max(160),
+  email: z.string().email().optional().or(z.literal('')),
+  phone: optionalText(32),
+  address: optionalText(500),
+  taxIdentifier: optionalText(80),
+  notes: optionalText(1000),
+});
+
+export const financialCategorySchema = z.object({
+  code: z
+    .string()
+    .trim()
+    .min(2)
+    .max(60)
+    .regex(/^[A-Za-z0-9][A-Za-z0-9_-]*$/),
+  name: z.string().trim().min(2).max(120),
+  description: optionalText(500),
+});
+
+export const financialTransactionFiltersSchema = z.object({
+  page: z.number().int().min(1).default(1),
+  limit: z.number().int().min(1).max(100).default(20),
+  type: financialTransactionTypeSchema.optional(),
+  farmId: z.string().uuid().optional(),
+  fieldId: z.string().uuid().optional(),
+  cropCycleId: z.string().uuid().optional(),
+  categoryId: z.string().uuid().optional(),
+  counterpartyId: z.string().uuid().optional(),
+  paymentStatus: financialPaymentStatusSchema.optional(),
+  paymentMethod: financialPaymentMethodSchema.optional(),
+  from: dateSchema.optional(),
+  to: dateSchema.optional(),
+  minAmount: moneySchema.optional(),
+  maxAmount: moneySchema.optional(),
+  search: z.string().optional(),
+});
+
+export const accountingReportFiltersSchema = z.object({
+  farmId: z.string().uuid().optional(),
+  fieldId: z.string().uuid().optional(),
+  cropCycleId: z.string().uuid().optional(),
+  from: dateSchema.optional(),
+  to: dateSchema.optional(),
+  currency: z.string().length(3).default('INR'),
+});
+
+export type FinancialTransactionInput = z.infer<typeof financialTransactionSchema>;
+export type CounterpartyInput = z.infer<typeof counterpartySchema>;
+export type FinancialCategoryInput = z.infer<typeof financialCategorySchema>;
+export type FinancialTransactionFilters = z.infer<typeof financialTransactionFiltersSchema>;
+export type AccountingReportFilters = z.infer<typeof accountingReportFiltersSchema>;

@@ -5,6 +5,7 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { ApiError, FormField } from '../../components/common/FormField';
 import { AreaDisplay, LoadingState, PageHeader, StatusBadge } from '../agriculture/components';
 import { usePermission } from '../auth/use-profile';
+import { AccountingSummaryCard } from '../accounting/AccountingSummaryCard';
 import {
   useAdvanceCropStage,
   useCreateCropActivity,
@@ -28,6 +29,7 @@ export function CropDetailPage() {
   const canStage = usePermission('crop_stage.update');
   const canAddActivity = usePermission('crop_activity.create');
   const canArchive = usePermission('crop_cycle.delete');
+  const canReadAccounting = usePermission('accounting.read');
   const [panel, setPanel] = useState<'stage' | 'harvest' | 'fail' | 'activity' | null>(null);
   const activityAllowed = canAddActivity && cycle?.status === 'ACTIVE';
 
@@ -111,6 +113,14 @@ export function CropDetailPage() {
             Archive
           </button>
         )}
+        {canReadAccounting && (
+          <Link
+            to={`/accounting/transactions?cropCycleId=${cycle.id}`}
+            className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-semibold"
+          >
+            View finances
+          </Link>
+        )}
       </div>
 
       {panel === 'stage' && cycle.currentStageDefinition && nextStage && (
@@ -143,6 +153,17 @@ export function CropDetailPage() {
       )}
 
       {cycle.status === 'HARVESTED' && <HarvestDetails cycle={cycle} />}
+
+      {canReadAccounting && (
+        <div className="mb-6">
+          <AccountingSummaryCard
+            farmId={cycle.farmId}
+            fieldId={cycle.fieldId}
+            cropCycleId={cycle.id}
+            title="Crop profitability"
+          />
+        </div>
+      )}
 
       <div className="grid gap-6 xl:grid-cols-[1fr_1fr]">
         <section className="rounded-2xl border border-slate-200 bg-white p-6">
