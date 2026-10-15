@@ -6,6 +6,7 @@ import { ApiError, FormField } from '../../components/common/FormField';
 import { AreaDisplay, LoadingState, PageHeader, StatusBadge } from '../agriculture/components';
 import { usePermission } from '../auth/use-profile';
 import { AccountingSummaryCard } from '../accounting/AccountingSummaryCard';
+import { MarketCycleCard } from '../market-prices/MarketCycleCard';
 import {
   useAdvanceCropStage,
   useCreateCropActivity,
@@ -30,6 +31,7 @@ export function CropDetailPage() {
   const canAddActivity = usePermission('crop_activity.create');
   const canArchive = usePermission('crop_cycle.delete');
   const canReadAccounting = usePermission('accounting.read');
+  const canReadMarket = usePermission('market_intelligence.read');
   const [panel, setPanel] = useState<'stage' | 'harvest' | 'fail' | 'activity' | null>(null);
   const activityAllowed = canAddActivity && cycle?.status === 'ACTIVE';
 
@@ -162,6 +164,12 @@ export function CropDetailPage() {
             cropCycleId={cycle.id}
             title="Crop profitability"
           />
+        </div>
+      )}
+
+      {canReadMarket && (
+        <div className="mb-6">
+          <MarketCycleCard cropCycleId={cycle.id} />
         </div>
       )}
 

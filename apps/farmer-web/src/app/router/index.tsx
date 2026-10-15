@@ -25,6 +25,8 @@ import { TransactionsPage } from '../../features/accounting/TransactionsPage';
 import { TransactionFormPage } from '../../features/accounting/TransactionFormPage';
 import { TransactionDetailPage } from '../../features/accounting/TransactionDetailPage';
 import { CounterpartiesPage } from '../../features/accounting/CounterpartiesPage';
+import { MarketPricesPage } from '../../features/market-prices/MarketPricesPage';
+import { MarketWatchlistPage } from '../../features/market-prices/MarketWatchlistPage';
 
 export const futureRoutes = [
   '/login',
@@ -77,6 +79,8 @@ export const router = createBrowserRouter([
           { path: '/crops/new', element: <CropFormPage /> },
           { path: '/crops/:cropCycleId', element: <CropDetailPage /> },
           { path: '/weather', element: <WeatherPage /> },
+          { path: '/market-prices', element: <MarketPricesPage /> },
+          { path: '/market-prices/watchlist', element: <MarketWatchlistPage /> },
           { path: '/accounting', element: <AccountingPage /> },
           { path: '/accounting/transactions', element: <TransactionsPage /> },
           { path: '/accounting/expenses/new', element: <TransactionFormPage /> },

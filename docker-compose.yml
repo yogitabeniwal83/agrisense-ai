@@ -61,6 +61,12 @@ services:
       WEATHER_PROVIDER_BASE_URL: https://api.open-meteo.com/v1
       WEATHER_SYNC_ENABLED: 'true'
       WEATHER_SYNC_INTERVAL_MINUTES: 30
+      MARKET_PRICE_PROVIDER: data-gov-in
+      MARKET_PRICE_PROVIDER_BASE_URL: https://api.data.gov.in/resource
+      MARKET_PRICE_PROVIDER_API_KEY: ${MARKET_PRICE_PROVIDER_API_KEY:-}
+      MARKET_PRICE_RESOURCE_ID: ${MARKET_PRICE_RESOURCE_ID:-}
+      MARKET_PRICE_SYNC_ENABLED: ${MARKET_PRICE_SYNC_ENABLED:-false}
+      MARKET_PRICE_SYNC_INTERVAL_MINUTES: ${MARKET_PRICE_SYNC_INTERVAL_MINUTES:-60}
       CORS_ORIGINS: http://localhost:3000,http://localhost:3001,http://localhost:3002
       AI_SERVICE_URL: http://ai-service:8000
     ports:

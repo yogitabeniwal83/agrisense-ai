@@ -4,10 +4,12 @@ import { AreaDisplay, EmptyState, LoadingState } from '../features/agriculture/c
 import { useFarmerDashboard } from '../features/dashboard/hooks';
 import { usePermission } from '../features/auth/use-profile';
 import { WeatherSummaryCard } from '../features/weather/WeatherSummaryCard';
+import { MarketSnapshotCard } from '../features/market-prices/MarketSnapshotCard';
 
 export function DashboardPage() {
   const { data, isLoading, isError } = useFarmerDashboard();
   const canCreate = usePermission('farm.create');
+  const canReadMarket = usePermission('market_intelligence.read');
   if (isLoading) return <LoadingState label="Loading your farm dashboard…" />;
   if (isError || !data)
     return (
@@ -75,6 +77,11 @@ export function DashboardPage() {
             farmId={data.recentFarms[0].id}
             title={`Weather · ${data.recentFarms[0].name}`}
           />
+        </div>
+      )}
+      {canReadMarket && data.recentCrops[0] && (
+        <div className="mt-7">
+          <MarketSnapshotCard cropCycleId={data.recentCrops[0].id} />
         </div>
       )}
       {data.recentCrops.length > 0 && (

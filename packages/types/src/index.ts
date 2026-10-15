@@ -566,3 +566,144 @@ export interface ExpenseBreakdown {
   amount: string;
   currency: string;
 }
+
+export type MarketPriceUnit = 'KG' | 'QUINTAL' | 'TONNE';
+export type MarketTrend = 'UP' | 'DOWN' | 'STABLE' | 'INSUFFICIENT_DATA';
+export type MarketWatchDirection = 'ABOVE' | 'BELOW';
+export type MarketWatchStatus = 'ACTIVE' | 'PAUSED' | 'ARCHIVED';
+export type MarketAlertStatus = 'ACTIVE' | 'ACKNOWLEDGED' | 'EXPIRED';
+
+export interface AgriculturalMarket {
+  id: string;
+  provider: string;
+  providerMarketId: string;
+  code: string | null;
+  name: string;
+  type: 'MANDI' | 'WHOLESALE' | 'APMC' | 'PROCUREMENT_CENTER' | 'OTHER';
+  state: string;
+  district: string | null;
+  town: string | null;
+  latitude: string | null;
+  longitude: string | null;
+  status: 'ACTIVE' | 'INACTIVE';
+  lastFetchedAt: string | null;
+  distanceKm?: number | null;
+  relevance?: 'DISTRICT' | 'STATE' | 'OTHER';
+}
+
+export interface MarketPriceObservation {
+  id: string;
+  marketId: string;
+  cropId: string | null;
+  provider: string;
+  providerCommodityName: string;
+  providerVariety: string | null;
+  grade: string | null;
+  priceDate: string;
+  minPrice: string | null;
+  maxPrice: string | null;
+  modalPrice: string | null;
+  currency: string;
+  unit: MarketPriceUnit;
+  arrivals: string | null;
+  arrivalsUnit: string | null;
+  fetchedAt: string;
+  market: AgriculturalMarket;
+  crop: Pick<Crop, 'id' | 'code' | 'name'> | null;
+}
+
+export interface MarketInsight {
+  type: string;
+  title: string;
+  message: string;
+}
+
+export interface MarketPriceEnvelope {
+  items: MarketPriceObservation[];
+  metadata: {
+    provider: string;
+    fetchedAt: string;
+    cached: boolean;
+    stale: boolean;
+    label: 'Latest Available Price';
+  };
+}
+
+export interface CropMarketSummary {
+  cropId: string;
+  days: 7 | 30 | 90;
+  currency: string | null;
+  unit: MarketPriceUnit | null;
+  grade: string | null;
+  marketCount: number;
+  observationCount: number;
+  priceDateFrom: string | null;
+  priceDateTo: string | null;
+  latest: MarketPriceObservation | null;
+  highest: MarketPriceObservation | null;
+  lowest: MarketPriceObservation | null;
+  averageModalPrice: string | null;
+  trend: MarketTrend;
+  insights: MarketInsight[];
+}
+
+export interface CropCycleMarketIntelligence {
+  cropCycle: {
+    id: string;
+    name: string;
+    status: CropCycleStatus;
+    crop: Pick<Crop, 'id' | 'code' | 'name'>;
+    farm: { id: string; name: string; state: string; district: string | null };
+    field: { id: string; name: string };
+  };
+  yield: { basis: 'ACTUAL' | 'EXPECTED'; value: string; unit: string } | null;
+  latestPrice: MarketPriceObservation | null;
+  trend: MarketTrend;
+  recordedCost: { amount: string; currency: string };
+  illustration: {
+    normalizedYieldQuintals: string;
+    modalPricePerQuintal: string;
+    illustrativeMarketValue: string;
+    recordedCropCost: string;
+    illustrativeMargin: string;
+  } | null;
+  insights: MarketInsight[];
+  limitations: string[];
+}
+
+export interface MarketWatch {
+  id: string;
+  organizationId: string;
+  cropId: string;
+  marketId: string | null;
+  state: string | null;
+  district: string | null;
+  targetPrice: string | null;
+  currency: string;
+  unit: MarketPriceUnit;
+  direction: MarketWatchDirection;
+  status: MarketWatchStatus;
+  conditionActive: boolean;
+  lastTriggeredAt: string | null;
+  crop: Crop;
+  market: AgriculturalMarket | null;
+  _count?: { alerts: number };
+}
+
+export interface MarketAlert {
+  id: string;
+  cropId: string;
+  marketId: string | null;
+  type: 'TARGET_PRICE_REACHED' | 'PRICE_MOVEMENT' | 'DATA_DELAYED';
+  status: MarketAlertStatus;
+  title: string;
+  message: string;
+  triggerPrice: string | null;
+  thresholdPrice: string | null;
+  currency: string;
+  unit: MarketPriceUnit;
+  priceDate: string | null;
+  acknowledgedAt: string | null;
+  crop: Crop;
+  market: AgriculturalMarket | null;
+}

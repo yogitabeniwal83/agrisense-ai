@@ -384,3 +384,46 @@ export type CounterpartyInput = z.infer<typeof counterpartySchema>;
 export type FinancialCategoryInput = z.infer<typeof financialCategorySchema>;
 export type FinancialTransactionFilters = z.infer<typeof financialTransactionFiltersSchema>;
 export type AccountingReportFilters = z.infer<typeof accountingReportFiltersSchema>;
+
+export const marketPriceUnitSchema = z.enum(['KG', 'QUINTAL', 'TONNE']);
+export const marketWatchDirectionSchema = z.enum(['ABOVE', 'BELOW']);
+export const marketTargetPriceSchema = z
+  .string()
+  .trim()
+  .regex(/^\d+(?:\.\d{1,2})?$/, 'Enter a valid monetary amount with up to 2 decimals')
+  .refine((value) => Number(value) > 0, 'Target price must be greater than zero');
+export const marketWatchSchema = z
+  .object({
+    cropId: z.string().uuid(),
+    marketId: z.string().uuid().optional().or(z.literal('')),
+    state: optionalText(120),
+    district: optionalText(120),
+    targetPrice: marketTargetPriceSchema,
+    currency: z.string().trim().length(3).default('INR'),
+    unit: marketPriceUnitSchema.default('QUINTAL'),
+    direction: marketWatchDirectionSchema,
+  })
+  .superRefine((value, context) => {
+    if (!value.marketId && !value.state && !value.district)
+      context.addIssue({
+        code: 'custom',
+        path: ['marketId'],
+        message: 'Select a market or enter a state/district scope',
+      });
+  });
+
+export const marketPriceFiltersSchema = z.object({
+  cropId: z.string().uuid().optional(),
+  marketId: z.string().uuid().optional(),
+  farmId: z.string().uuid().optional(),
+  fieldId: z.string().uuid().optional(),
+  state: z.string().trim().optional(),
+  district: z.string().trim().optional(),
+  unit: marketPriceUnitSchema.optional(),
+  currency: z.string().trim().length(3).optional(),
+  from: dateSchema.optional(),
+  to: dateSchema.optional(),
+});
+
+export type MarketWatchInput = z.infer<typeof marketWatchSchema>;
+export type MarketPriceFilters = z.infer<typeof marketPriceFiltersSchema>;

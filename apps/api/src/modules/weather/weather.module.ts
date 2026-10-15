@@ -23,6 +23,6 @@ import { WeatherService } from './weather.service';
     WeatherService,
     WeatherSyncService,
   ],
-  exports: [WeatherService, WeatherSyncService],
+  exports: [WeatherService, WeatherSyncService, RedisWireClient],
 })
 export class WeatherModule {}

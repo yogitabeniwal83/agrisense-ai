@@ -83,6 +83,15 @@ counted twice. See the [accounting API](docs/api/accounting.md),
 [report definitions](docs/api/accounting-reports.md), and
 [accounting domain architecture](docs/architecture/accounting-domain.md).
 
+## Agricultural market intelligence
+
+Official latest-available mandi prices, comparable history, deterministic insights, target-price
+watches, and crop-cycle value context are available at `/market-prices`. The implementation uses
+explicit commodity mappings and never substitutes fabricated prices when the provider is not
+configured. See the [market price API](docs/api/market-prices.md),
+[market intelligence rules](docs/api/market-intelligence.md), and
+[market architecture](docs/architecture/market-price-architecture.md).
+
 ## Prerequisites
 
 - Node.js 20 or newer (Node.js 22 recommended)

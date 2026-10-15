@@ -23,6 +23,9 @@ vi.mock('./hooks', () => ({
   useCreateCropActivity: mocks.createActivity,
 }));
 vi.mock('../auth/use-profile', () => ({ usePermission: mocks.permission }));
+vi.mock('../market-prices/MarketCycleCard', () => ({
+  MarketCycleCard: () => <div data-testid="market-cycle-card" />,
+}));
 vi.mock('../accounting/AccountingSummaryCard', () => ({
   AccountingSummaryCard: () => <div>Crop profitability summary</div>,
 }));

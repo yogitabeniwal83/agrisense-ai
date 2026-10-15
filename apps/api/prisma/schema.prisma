@@ -220,12 +220,47 @@ enum WeatherAlertSource {
   AGRISENSE_RULE
 }
 
+enum MarketType {
+  MANDI
+  WHOLESALE
+  APMC
+  PROCUREMENT_CENTER
+  OTHER
+}
 
+enum MarketStatus {
+  ACTIVE
+  INACTIVE
+}
 
+enum MarketPriceUnit {
+  KG
+  QUINTAL
+  TONNE
+}
 
+enum MarketWatchDirection {
+  ABOVE
+  BELOW
+}
 
+enum MarketWatchStatus {
+  ACTIVE
+  PAUSED
+  ARCHIVED
+}
 
+enum MarketAlertType {
+  TARGET_PRICE_REACHED
+  PRICE_MOVEMENT
+  DATA_DELAYED
+}
 
+enum MarketAlertStatus {
+  ACTIVE
+  ACKNOWLEDGED
+  EXPIRED
+}
 
 model User {
   id                           String                        @id @default(uuid()) @db.Uuid
@@ -260,6 +295,8 @@ model User {
   createdIncomeCategories      IncomeCategory[]              @relation("IncomeCategoryCreator")
   createdCounterparties        Counterparty[]                @relation("CounterpartyCreator")
   uploadedFinancialAttachments FinancialAttachment[]         @relation("FinancialAttachmentUploader")
+  createdMarketWatches         MarketWatch[]                 @relation("MarketWatchCreator")
+  acknowledgedMarketAlerts     MarketAlert[]                 @relation("MarketAlertAcknowledgedBy")
 
   @@index([status, deletedAt])
   @@map("users")
@@ -291,6 +328,8 @@ model Organization {
   financialTransactions    FinancialTransaction[]
   counterparties           Counterparty[]
   financialAttachments     FinancialAttachment[]
+  marketWatches            MarketWatch[]
+  marketAlerts             MarketAlert[]
 
   @@index([createdByUserId])
   @@index([type, status, deletedAt])
@@ -412,6 +451,10 @@ model Crop {
   varieties          CropVariety[]
   stageDefinitions   CropStageDefinition[]
   cropCycles         CropCycle[]
+  marketMappings     MarketCommodityMapping[]
+  marketObservations MarketPriceObservation[]
+  marketWatches      MarketWatch[]
+  marketAlerts       MarketAlert[]
 
   @@index([status, deletedAt])
   @@index([category, name])
@@ -692,10 +735,150 @@ model FinancialAttachment {
   @@map("financial_attachments")
 }
 
+model AgriculturalMarket {
+  id                String                   @id @default(uuid()) @db.Uuid
+  provider          String                   @db.VarChar(60)
+  providerMarketId  String                   @db.VarChar(240)
+  code              String?                  @db.VarChar(80)
+  name              String                   @db.VarChar(180)
+  type              MarketType               @default(MANDI)
+  state             String                   @db.VarChar(120)
+  district          String?                  @db.VarChar(120)
+  town              String?                  @db.VarChar(120)
+  latitude          Decimal?                 @db.Decimal(10, 7)
+  longitude         Decimal?                 @db.Decimal(10, 7)
+  status            MarketStatus             @default(ACTIVE)
+  providerUpdatedAt DateTime?
+  lastFetchedAt     DateTime?
+  createdAt         DateTime                 @default(now())
+  updatedAt         DateTime                 @updatedAt
+  observations      MarketPriceObservation[]
+  watches           MarketWatch[]
+  alerts            MarketAlert[]
 
+  @@unique([provider, providerMarketId])
+  @@index([state, district, status])
+  @@index([name, status])
+  @@map("agricultural_markets")
+}
 
+model MarketCommodityMapping {
+  id                    String                   @id @default(uuid()) @db.Uuid
+  cropId                String                   @db.Uuid
+  provider              String                   @db.VarChar(60)
+  providerCommodityId   String                   @db.VarChar(160)
+  providerCommodityName String                   @db.VarChar(180)
+  isActive              Boolean                  @default(true)
+  createdAt             DateTime                 @default(now())
+  updatedAt             DateTime                 @updatedAt
+  crop                  Crop                     @relation(fields: [cropId], references: [id], onDelete: Restrict)
+  observations          MarketPriceObservation[]
 
+  @@unique([provider, providerCommodityId])
+  @@index([cropId, provider, isActive])
+  @@map("market_commodity_mappings")
+}
 
+model MarketPriceObservation {
+  id                    String                  @id @default(uuid()) @db.Uuid
+  dedupeKey             String                  @unique @db.VarChar(64)
+  marketId              String                  @db.Uuid
+  cropId                String?                 @db.Uuid
+  commodityMappingId    String?                 @db.Uuid
+  provider              String                  @db.VarChar(60)
+  providerRecordId      String?                 @db.VarChar(240)
+  providerCommodityId   String                  @db.VarChar(160)
+  providerCommodityName String                  @db.VarChar(180)
+  providerVariety       String?                 @db.VarChar(180)
+  grade                 String?                 @db.VarChar(120)
+  priceDate             DateTime                @db.Date
+  minPrice              Decimal?                @db.Decimal(18, 4)
+  maxPrice              Decimal?                @db.Decimal(18, 4)
+  modalPrice            Decimal?                @db.Decimal(18, 4)
+  currency              String                  @default("INR") @db.VarChar(3)
+  unit                  MarketPriceUnit
+  arrivals              Decimal?                @db.Decimal(18, 4)
+  arrivalsUnit          String?                 @db.VarChar(40)
+  providerUpdatedAt     DateTime?
+  fetchedAt             DateTime                @default(now())
+  rawPayload            Json?
+  createdAt             DateTime                @default(now())
+  updatedAt             DateTime                @updatedAt
+  market                AgriculturalMarket      @relation(fields: [marketId], references: [id], onDelete: Restrict)
+  crop                  Crop?                   @relation(fields: [cropId], references: [id], onDelete: SetNull)
+  commodityMapping      MarketCommodityMapping? @relation(fields: [commodityMappingId], references: [id], onDelete: SetNull)
+  alerts                MarketAlert[]
+
+  @@index([cropId, priceDate(sort: Desc)])
+  @@index([marketId, priceDate(sort: Desc)])
+  @@index([provider, providerCommodityId, priceDate(sort: Desc)])
+  @@index([fetchedAt])
+  @@map("market_price_observations")
+}
+
+model MarketWatch {
+  id              String               @id @default(uuid()) @db.Uuid
+  organizationId  String               @db.Uuid
+  cropId          String               @db.Uuid
+  marketId        String?              @db.Uuid
+  state           String?              @db.VarChar(120)
+  district        String?              @db.VarChar(120)
+  targetPrice     Decimal?             @db.Decimal(18, 4)
+  currency        String               @default("INR") @db.VarChar(3)
+  unit            MarketPriceUnit      @default(QUINTAL)
+  direction       MarketWatchDirection
+  status          MarketWatchStatus    @default(ACTIVE)
+  conditionActive Boolean              @default(false)
+  lastTriggeredAt DateTime?
+  createdByUserId String               @db.Uuid
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+  deletedAt       DateTime?
+  organization    Organization         @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  crop            Crop                 @relation(fields: [cropId], references: [id], onDelete: Restrict)
+  market          AgriculturalMarket?  @relation(fields: [marketId], references: [id], onDelete: SetNull)
+  createdBy       User                 @relation("MarketWatchCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  alerts          MarketAlert[]
+
+  @@index([organizationId, status, deletedAt])
+  @@index([cropId, marketId, status])
+  @@map("market_watches")
+}
+
+model MarketAlert {
+  id                   String                  @id @default(uuid()) @db.Uuid
+  fingerprint          String                  @unique @db.VarChar(64)
+  organizationId       String                  @db.Uuid
+  marketWatchId        String?                 @db.Uuid
+  cropId               String                  @db.Uuid
+  marketId             String?                 @db.Uuid
+  observationId        String?                 @db.Uuid
+  type                 MarketAlertType
+  status               MarketAlertStatus       @default(ACTIVE)
+  title                String                  @db.VarChar(180)
+  message              String                  @db.VarChar(1000)
+  triggerPrice         Decimal?                @db.Decimal(18, 4)
+  thresholdPrice       Decimal?                @db.Decimal(18, 4)
+  currency             String                  @default("INR") @db.VarChar(3)
+  unit                 MarketPriceUnit         @default(QUINTAL)
+  priceDate            DateTime?               @db.Date
+  expiresAt            DateTime?
+  acknowledgedAt       DateTime?
+  acknowledgedByUserId String?                 @db.Uuid
+  createdAt            DateTime                @default(now())
+  updatedAt            DateTime                @updatedAt
+  organization         Organization            @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  watch                MarketWatch?            @relation(fields: [marketWatchId], references: [id], onDelete: Cascade)
+  crop                 Crop                    @relation(fields: [cropId], references: [id], onDelete: Restrict)
+  market               AgriculturalMarket?     @relation(fields: [marketId], references: [id], onDelete: SetNull)
+  observation          MarketPriceObservation? @relation(fields: [observationId], references: [id], onDelete: SetNull)
+  acknowledgedBy       User?                   @relation("MarketAlertAcknowledgedBy", fields: [acknowledgedByUserId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, status, createdAt(sort: Desc)])
+  @@index([marketWatchId, status])
+  @@index([cropId, marketId, priceDate])
+  @@map("market_alerts")
+}
 
 model WeatherSnapshot {
   id              String       @id @default(uuid()) @db.Uuid

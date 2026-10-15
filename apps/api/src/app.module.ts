@@ -9,6 +9,7 @@ import databaseConfig from './config/database.config';
 import emailConfig from './config/email.config';
 import redisConfig from './config/redis.config';
 import weatherConfig from './config/weather.config';
+import marketConfig from './config/market.config';
 import { PrismaModule } from './database/prisma/prisma.module';
 import { HealthModule } from './modules/health/health.module';
 import { AuditModule } from './modules/audit/audit.module';
@@ -28,6 +29,7 @@ import { CropStagesModule } from './modules/crop-stages/crop-stages.module';
 import { CropActivitiesModule } from './modules/crop-activities/crop-activities.module';
 import { WeatherModule } from './modules/weather/weather.module';
 import { AccountingModule } from './modules/accounting/accounting.module';
+import { MarketPricesModule } from './modules/market-prices/market-prices.module';
 
 @Module({
   imports: [
@@ -42,6 +44,7 @@ import { AccountingModule } from './modules/accounting/accounting.module';
         emailConfig,
         redisConfig,
         weatherConfig,
+        marketConfig,
       ],
       validate: validateEnvironment,
     }),
@@ -62,6 +65,7 @@ import { AccountingModule } from './modules/accounting/accounting.module';
     CropActivitiesModule,
     WeatherModule,
     AccountingModule,
+    MarketPricesModule,
     HealthModule,
   ],
   providers: [
