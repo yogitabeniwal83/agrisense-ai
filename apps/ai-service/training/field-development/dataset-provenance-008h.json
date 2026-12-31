@@ -1,0 +1,29 @@
+{
+  "name": "Prompt 008H frozen multi-crop development dataset",
+  "source": "https://data.mendeley.com/datasets/jttrv2w27r/2",
+  "sourceRepository": "https://huggingface.co/datasets/Project-AgML/potato_leaf_blight/tree/2c55724837f1be24aafb67acb50c35e2ecc8210b",
+  "version": "Unchanged Prompt 008G membership; frozen 008H manifest cbb3688c0cfd608edfa654106edba5bf2b5a26ac7e49b73beeeb9ebc44925dfd",
+  "downloadDate": "2026-10-30",
+  "license": "PlantVillage CC BY-SA 3.0; Irish Potato CC BY 4.0; Bangladesh Tomato CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "PlantVillage: Mohanty et al.; Irish Potato: Laizer et al.; Tomato: Rachin and Likhon (2025).",
+  "attributionRequirements": "Credit all sources, link applicable licenses, identify the deterministic subsets and split, and preserve PlantVillage ShareAlike obligations.",
+  "permittedUse": "Training, development validation, sharing, and adaptation subject to the documented Creative Commons terms.",
+  "commercialUseStatus": "Permitted subject to attribution and ShareAlike obligations.",
+  "modificationPermissions": "Selection, preprocessing, augmentation, and model training are permitted with attribution and change notices.",
+  "redistributionConditions": "Source attribution, license links, change notices, and compatible ShareAlike terms are required where PlantVillage material is redistributed.",
+  "citation": "See Prompt 008E, Prompt 008G, and Prompt 008H source-specific provenance and audit records.",
+  "reviewStatus": "APPROVED_FOR_PROMPT_008H_DEVELOPMENT_ONLY",
+  "cropClasses": ["TOMATO", "POTATO"],
+  "diseaseClasses": ["HEALTHY", "TOMATO_EARLY_BLIGHT", "TOMATO_LATE_BLIGHT", "POTATO_EARLY_BLIGHT", "POTATO_LATE_BLIGHT"],
+  "limitations": [
+    "The development membership is unchanged from Prompt 008G and contains one independent real-field source per crop.",
+    "The frozen Prompt 008D Potato and Prompt 008F Tomato benchmarks are excluded from training, validation, and selection.",
+    "Field-source validation measures only the two available development domains and does not guarantee geographic generalization.",
+    "Softmax scores are not calibrated correctness probabilities."
+  ],
+  "provenanceReviewed": true,
+  "licenseReviewed": true,
+  "reviewedBy": "AgriSense engineering dataset review",
+  "reviewedAt": "2026-11-01"
+}

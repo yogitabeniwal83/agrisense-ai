@@ -2,11 +2,15 @@ import { registerAs } from '@nestjs/config';
 
 export type CookieSameSite = 'lax' | 'strict' | 'none';
 
+function requiredSecret(key: string) {
+  const value = process.env[key];
+  if (!value?.trim()) throw new Error(key + ' is required');
+  return value;
+}
+
 export default registerAs('auth', () => ({
-  accessSecret:
-    process.env.JWT_ACCESS_SECRET ?? 'change-me-development-access-secret-at-least-32-characters',
-  refreshSecret:
-    process.env.JWT_REFRESH_SECRET ?? 'change-me-development-refresh-secret-at-least-32-characters',
+  accessSecret: requiredSecret('JWT_ACCESS_SECRET'),
+  refreshSecret: requiredSecret('JWT_REFRESH_SECRET'),
   accessExpiresIn: process.env.JWT_ACCESS_EXPIRES_IN ?? '15m',
   refreshExpiresIn: process.env.JWT_REFRESH_EXPIRES_IN ?? '30d',
   cookieName: process.env.AUTH_COOKIE_NAME ?? 'agrisense_refresh',

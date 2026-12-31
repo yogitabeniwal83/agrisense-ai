@@ -289,6 +289,12 @@ export type ChangeCropStageInput = z.infer<typeof changeCropStageSchema>;
 export type CreateCropActivityInput = z.infer<typeof createCropActivitySchema>;
 export type CropCycleFilters = z.infer<typeof cropCycleFiltersSchema>;
 
+export const diseaseDetectionSelectionSchema = z.object({
+  cropCycleId: z.string().uuid('Select an active crop cycle'),
+});
+
+export type DiseaseDetectionSelectionInput = z.infer<typeof diseaseDetectionSelectionSchema>;
+
 export const financialTransactionTypeSchema = z.enum(['EXPENSE', 'INCOME']);
 export const financialPaymentMethodSchema = z.enum([
   'CASH',

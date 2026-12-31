@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "status": "QUALIFIED_HUMAN_REVIEW_PENDING",
+  "portalReady": true,
+  "mandatoryReviewComplete": false,
+  "productionReassessmentAllowed": false,
+  "productionModel": "v1",
+  "v4ProductionApproved": false,
+  "modelTrainingOccurred": false,
+  "benchmarkInferenceRerun": false,
+  "benchmarkLabelsModified": false,
+  "fakeQualifiedReviewsCreated": false,
+  "productionPromotionOccurred": false
+}

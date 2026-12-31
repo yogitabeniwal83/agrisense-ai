@@ -327,6 +327,68 @@ export interface CropActivity {
   updatedAt: string;
 }
 
+export type DiseaseDetectionStatus =
+  'UPLOADED' | 'PROCESSING' | 'COMPLETED' | 'REJECTED' | 'FAILED';
+
+export interface DiseasePredictionItem {
+  className: string;
+  diseaseCode: string | null;
+  confidence: number;
+}
+
+export interface DiseaseImageQuality {
+  acceptable: boolean;
+  width: number;
+  height: number;
+  brightness: number;
+  sharpness: number;
+  reasons: string[];
+}
+
+export interface DiseaseKnowledge {
+  diseaseCode: string;
+  name: string;
+  summary: string;
+  symptoms: string[];
+  prevention: string[];
+  nextSteps: string[];
+  version: number;
+  reviewedAt: string | null;
+}
+
+export interface DiseaseDetection {
+  id: string;
+  organizationId: string;
+  farmId: string;
+  fieldId: string;
+  cropCycleId: string;
+  cropId: string;
+  status: DiseaseDetectionStatus;
+  originalFileName: string | null;
+  mimeType: string;
+  sizeBytes: number;
+  imageWidth: number | null;
+  imageHeight: number | null;
+  predictedClass: string | null;
+  diseaseCode: string | null;
+  diseaseName: string | null;
+  confidence: string | null;
+  isHealthy: boolean | null;
+  topPredictions: DiseasePredictionItem[] | null;
+  imageQuality: DiseaseImageQuality | null;
+  modelName: string | null;
+  modelVersion: string | null;
+  failureCode: string | null;
+  failureMessage: string | null;
+  analyzedAt: string | null;
+  createdAt: string;
+  farm: { id: string; name: string };
+  field: { id: string; name: string };
+  cropCycle: { id: string; name: string; status: CropCycleStatus };
+  crop: Pick<Crop, 'id' | 'code' | 'name'>;
+  knowledge: DiseaseKnowledge | null;
+}
+
 export type WeatherAlertType =
   | 'HEAVY_RAIN'
   | 'HIGH_RAIN_PROBABILITY'

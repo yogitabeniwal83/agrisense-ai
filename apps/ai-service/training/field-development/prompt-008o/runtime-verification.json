@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-11-11T00:00:00Z",
+  "browserWorkflow": "NOT_EXECUTED",
+  "reason": "No authorized qualified human reviewer accounts or migrated isolated governance database were used during implementation.",
+  "dockerServicesObserved": ["postgres:healthy", "redis:healthy", "ai-service:healthy"],
+  "apiContainer": "NOT_RUNNING",
+  "adminWebContainer": "NOT_RUNNING",
+  "governanceMigration": "PENDING_NOT_APPLIED",
+  "syntheticRuntimeCountsAsHumanEvidence": false,
+  "apiStaticAndAutomatedVerification": "PASS_33_SUITES_156_TESTS",
+  "adminWebStaticAndAutomatedVerification": "PASS_2_FILES_4_TESTS_AND_PRODUCTION_BUILD",
+  "aiServiceVerification": "PASS_102_TESTS",
+  "prismaValidation": "PASS",
+  "dockerComposeValidation": "PASS",
+  "gitDiffCheck": "PASS"
+}

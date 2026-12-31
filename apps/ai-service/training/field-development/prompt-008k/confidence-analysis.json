@@ -1,0 +1,265 @@
+{
+  "warning": "Softmax confidence is descriptive and is not a calibrated correctness probability.",
+  "overallBuckets": {
+    "0.00-0.49": {
+      "count": 26,
+      "correct": 9,
+      "errors": 17,
+      "accuracy": 0.346154,
+      "classComposition": {
+        "Potato___Late_blight": 3,
+        "Potato___healthy": 4,
+        "Tomato___Early_blight": 4,
+        "Tomato___Late_blight": 3,
+        "Tomato___healthy": 12
+      }
+    },
+    "0.50-0.69": {
+      "count": 117,
+      "correct": 48,
+      "errors": 69,
+      "accuracy": 0.410256,
+      "classComposition": {
+        "Potato___Late_blight": 4,
+        "Potato___healthy": 21,
+        "Tomato___Early_blight": 22,
+        "Tomato___Late_blight": 24,
+        "Tomato___healthy": 46
+      }
+    },
+    "0.70-0.84": {
+      "count": 125,
+      "correct": 59,
+      "errors": 66,
+      "accuracy": 0.472,
+      "classComposition": {
+        "Potato___Late_blight": 3,
+        "Potato___healthy": 30,
+        "Tomato___Early_blight": 26,
+        "Tomato___Late_blight": 21,
+        "Tomato___healthy": 45
+      }
+    },
+    "0.85-0.94": {
+      "count": 127,
+      "correct": 83,
+      "errors": 44,
+      "accuracy": 0.653543,
+      "classComposition": {
+        "Potato___Late_blight": 2,
+        "Potato___healthy": 55,
+        "Tomato___Early_blight": 34,
+        "Tomato___Late_blight": 17,
+        "Tomato___healthy": 19
+      }
+    },
+    "0.95-1.00": {
+      "count": 385,
+      "correct": 334,
+      "errors": 51,
+      "accuracy": 0.867532,
+      "classComposition": {
+        "Potato___Late_blight": 55,
+        "Potato___healthy": 252,
+        "Tomato___Early_blight": 29,
+        "Tomato___Late_blight": 39,
+        "Tomato___healthy": 10
+      }
+    }
+  },
+  "byCrop": {
+    "TOMATO": {
+      "0.00-0.49": {
+        "count": 19,
+        "correct": 5,
+        "errors": 14,
+        "accuracy": 0.263158,
+        "classComposition": {
+          "Tomato___Early_blight": 4,
+          "Tomato___Late_blight": 3,
+          "Tomato___healthy": 12
+        }
+      },
+      "0.50-0.69": {
+        "count": 92,
+        "correct": 33,
+        "errors": 59,
+        "accuracy": 0.358696,
+        "classComposition": {
+          "Tomato___Early_blight": 22,
+          "Tomato___Late_blight": 24,
+          "Tomato___healthy": 46
+        }
+      },
+      "0.70-0.84": {
+        "count": 92,
+        "correct": 38,
+        "errors": 54,
+        "accuracy": 0.413043,
+        "classComposition": {
+          "Tomato___Early_blight": 26,
+          "Tomato___Late_blight": 21,
+          "Tomato___healthy": 45
+        }
+      },
+      "0.85-0.94": {
+        "count": 70,
+        "correct": 44,
+        "errors": 26,
+        "accuracy": 0.628571,
+        "classComposition": {
+          "Tomato___Early_blight": 34,
+          "Tomato___Late_blight": 17,
+          "Tomato___healthy": 19
+        }
+      },
+      "0.95-1.00": {
+        "count": 78,
+        "correct": 60,
+        "errors": 18,
+        "accuracy": 0.769231,
+        "classComposition": {
+          "Tomato___Early_blight": 29,
+          "Tomato___Late_blight": 39,
+          "Tomato___healthy": 10
+        }
+      }
+    },
+    "POTATO": {
+      "0.00-0.49": {
+        "count": 7,
+        "correct": 4,
+        "errors": 3,
+        "accuracy": 0.571429,
+        "classComposition": {
+          "Potato___Late_blight": 3,
+          "Potato___healthy": 4
+        }
+      },
+      "0.50-0.69": {
+        "count": 25,
+        "correct": 15,
+        "errors": 10,
+        "accuracy": 0.6,
+        "classComposition": {
+          "Potato___Late_blight": 4,
+          "Potato___healthy": 21
+        }
+      },
+      "0.70-0.84": {
+        "count": 33,
+        "correct": 21,
+        "errors": 12,
+        "accuracy": 0.636364,
+        "classComposition": {
+          "Potato___Late_blight": 3,
+          "Potato___healthy": 30
+        }
+      },
+      "0.85-0.94": {
+        "count": 57,
+        "correct": 39,
+        "errors": 18,
+        "accuracy": 0.684211,
+        "classComposition": {
+          "Potato___Late_blight": 2,
+          "Potato___healthy": 55
+        }
+      },
+      "0.95-1.00": {
+        "count": 307,
+        "correct": 274,
+        "errors": 33,
+        "accuracy": 0.892508,
+        "classComposition": {
+          "Potato___Late_blight": 55,
+          "Potato___healthy": 252
+        }
+      }
+    }
+  },
+  "byCorrectness": {
+    "correct": {
+      "count": 533,
+      "correct": 533,
+      "errors": 0,
+      "accuracy": 1.0,
+      "classComposition": {
+        "Potato___Late_blight": 63,
+        "Potato___healthy": 290,
+        "Tomato___Early_blight": 94,
+        "Tomato___Late_blight": 72,
+        "Tomato___healthy": 14
+      }
+    },
+    "incorrect": {
+      "count": 247,
+      "correct": 0,
+      "errors": 247,
+      "accuracy": 0.0,
+      "classComposition": {
+        "Potato___Late_blight": 4,
+        "Potato___healthy": 72,
+        "Tomato___Early_blight": 21,
+        "Tomato___Late_blight": 32,
+        "Tomato___healthy": 118
+      }
+    }
+  },
+  "bySeverity": {
+    "CRITICAL": {
+      "count": 493,
+      "correct": 263,
+      "errors": 230,
+      "accuracy": 0.533469,
+      "classComposition": {
+        "Potato___Late_blight": 21,
+        "Potato___healthy": 137,
+        "Tomato___Early_blight": 109,
+        "Tomato___Late_blight": 99,
+        "Tomato___healthy": 127
+      }
+    },
+    "HIGH": {
+      "count": 3,
+      "correct": 0,
+      "errors": 3,
+      "accuracy": 0.0,
+      "classComposition": {
+        "Tomato___Early_blight": 2,
+        "Tomato___Late_blight": 1
+      }
+    },
+    "MEDIUM": {
+      "count": 14,
+      "correct": 0,
+      "errors": 14,
+      "accuracy": 0.0,
+      "classComposition": {
+        "Potato___healthy": 9,
+        "Tomato___healthy": 5
+      }
+    },
+    "LOW": {
+      "count": 14,
+      "correct": 14,
+      "errors": 0,
+      "accuracy": 1.0,
+      "classComposition": {
+        "Potato___healthy": 14
+      }
+    },
+    "AUDIT": {
+      "count": 256,
+      "correct": 256,
+      "errors": 0,
+      "accuracy": 1.0,
+      "classComposition": {
+        "Potato___Late_blight": 46,
+        "Potato___healthy": 202,
+        "Tomato___Early_blight": 4,
+        "Tomato___Late_blight": 4
+      }
+    }
+  }
+}

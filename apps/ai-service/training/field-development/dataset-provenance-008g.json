@@ -1,0 +1,28 @@
+{
+  "name": "PlantVillage plus independent Irish Potato and Bangladesh Tomato field-development data",
+  "source": "https://doi.org/10.5281/zenodo.8286529",
+  "sourceRepository": "https://data.mendeley.com/datasets/jttrv2w27r/2",
+  "version": "Prompt 008E manifest plus Mendeley jttrv2w27r V2 frozen manifest ff01f351098a0a1233a0c82571ea6dd5191b85760ebfe77702871e5025579c35",
+  "downloadDate": "2026-10-30",
+  "license": "PlantVillage CC BY-SA 3.0; Irish Potato CC BY 4.0; Bangladesh Tomato CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "PlantVillage: Mohanty et al.; Irish Potato: Laizer et al.; Tomato: Rachin and Likhon (2025), doi:10.17632/jttrv2w27r.2.",
+  "attributionRequirements": "Credit all sources, link applicable licenses, identify the deterministic subset and split, and preserve PlantVillage ShareAlike obligations.",
+  "permittedUse": "Training, evaluation, sharing, and adaptation subject to the documented Creative Commons terms.",
+  "commercialUseStatus": "Permitted subject to attribution and ShareAlike obligations.",
+  "modificationPermissions": "Selection, preprocessing, augmentation, and model training are permitted with attribution and change notices.",
+  "redistributionConditions": "Source attribution, license links, change notices, and compatible ShareAlike terms are required where PlantVillage material is redistributed.",
+  "citation": "See source-specific Prompt 008E and Prompt 008G provenance records.",
+  "reviewStatus": "APPROVED_FOR_PROMPT_008G_DEVELOPMENT_ONLY",
+  "cropClasses": ["TOMATO", "POTATO"],
+  "diseaseClasses": ["HEALTHY", "TOMATO_EARLY_BLIGHT", "TOMATO_LATE_BLIGHT", "POTATO_EARLY_BLIGHT", "POTATO_LATE_BLIGHT"],
+  "limitations": [
+    "The Prompt 008D Potato and Prompt 008F Tomato benchmarks are excluded from development and selection.",
+    "Bangladesh Tomato labels are source-folder annotations and are not documented as laboratory-confirmed diagnoses.",
+    "Softmax scores are not calibrated correctness probabilities."
+  ],
+  "provenanceReviewed": true,
+  "licenseReviewed": true,
+  "reviewedBy": "AgriSense engineering dataset review",
+  "reviewedAt": "2026-10-30"
+}

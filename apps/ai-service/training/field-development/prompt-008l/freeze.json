@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "milestone": "Prompt 008L",
+  "modelTrainingPerformed": false,
+  "fineTuningPerformed": false,
+  "benchmarkInferenceRerun": false,
+  "modelWeightsModified": false,
+  "benchmarkLabelsModified": false,
+  "frozenPrompt008K": {
+    "prompt008kPolicySha256": "dba0f6895ec198bb8ca49f3917eaefadb0aafd19a97438e617dc60187c22bd2c",
+    "prompt008kFreezeSha256": "c303c0c02a8643336d7ebbc66f81038e5c2f39ab843b9d272fe862e8581b6d55",
+    "prompt008kDecision": "REVIEW_INCOMPLETE",
+    "v1Sha256": "212f8ddeac5181a21f55d43ea052fa8d6d9a07c494dc3f739ee89ef4246da28c",
+    "v2Sha256": "10052a973087c2f07a785e2dde9637955487c3b79b91755339e157800ddacf46",
+    "v3Sha256": "61f3277ae4363c9481d8145911d6c25860976c3610d3d7022ae9c11f7a0fb088",
+    "v4Sha256": "35af9c498294d93a03a6a8b3d4e2209dc5237d9e87b677629da003d66af329fa",
+    "productionModel": "v1",
+    "v4ProductionApproved": false
+  },
+  "frozenWorkflowArtifacts": {
+    "reviewer-policy.json": "784a411416fe0aba23fac8ee1c1e5dd85604d221983d37a29270ce7410449a12",
+    "review-schema.json": "cf5050a2e558503fe156286cb7dd3fe1a98b1a49a3bcd0ec230a511fdbae27c5",
+    "review-package-manifest.json": "c1b606ef75a03d2ccea68b77147ab49cf250eace0192584b92dbdd13f28f580a",
+    "audit-sample.json": "4a9ec3ceb347a35f939471afeba959dbdd25b1e6fd4e3e276b5d38ef0294b4cf",
+    "review-import-schema.json": "1847a17b92601f3b972c9f479c880e21837b2567ae62e8b1f0d59a7625fb4009",
+    "adjudication-schema.json": "4cfd7f9d81574a529323c12042b5a908188f294af994063677a54df6864aa5fe",
+    "completion-policy.json": "089d9fad5977678341403c622e4a35aa116acb56300da7cb7dcf192c79236175",
+    "tomato-healthy-review.json": "3fd345a3915091b0195e17b049f0ad4370f79c48d86cf27ebd53bf85a618dcae",
+    "potato-regression-review.json": "c40b15ba13b3f143e3cb6f1f0f5919bf6e450279f9a073c9be09f893f7a51cb9",
+    "cross-crop-review.json": "a5657ab236f2dd03d8344efe4f734fc771d4c84f01c784e3630a5d7e8c5a4ab4",
+    "review-progress.json": "b5ce253adcc7a906e947b8eac92398a338bfd1ba8e221ebb442f97fef5570fa0",
+    "completion-status.json": "84d02c01fb8bbde1bfcdbb5cddd5cba5bfda285724dc51715703b3afde8f7864",
+    "human-evidence-snapshot.json": "5bc714fbfa1dae47ee6781c7ee31b4558a0e9e888ad3b6877dca088f43335014"
+  },
+  "versionedHumanEvidence": {
+    "evidenceVersion": 0,
+    "reviewEntryCount": 0,
+    "adjudicationEntryCount": 0,
+    "lastTimestamp": null,
+    "reviewHistorySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "adjudicationHistorySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "declaredBeforeTraining": true,
+  "experimentIds": ["008G-BASELINE-V2", "008G-RESNET18-FT", "008G-MOBILENETV3S-FT"],
+  "initialization": "ImageNet pretrained weights; frozen v2-candidate is evaluated as baseline only",
+  "selectionMetric": "development validation crop-aware Macro F1",
+  "tieBreakers": [
+    "Tomato Healthy recall",
+    "Tomato Early Blight recall",
+    "Tomato Late Blight recall",
+    "Potato development crop-aware Macro F1",
+    "lower raw crop-confusion rate"
+  ],
+  "classImbalancePolicy": "weighted cross entropy only when training max/min class ratio is at least 1.5, declared before training",
+  "augmentation": "training-only moderate random resized crop, horizontal flip, limited rotation, and mild color jitter from the existing pipeline; validation uses deterministic preprocessing",
+  "predictionPolicy": "crop-masked",
+  "benchmarkFirewall": "Prompt 008D and 008F images and predictions are excluded from training, validation, early stopping, and model selection",
+  "finalBenchmarkRule": "Select and freeze exactly one candidate, verify TorchScript development replay, then evaluate each unchanged frozen benchmark with no post-benchmark tuning."
+}

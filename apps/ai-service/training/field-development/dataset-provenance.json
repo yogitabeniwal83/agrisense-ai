@@ -1,0 +1,30 @@
+{
+  "name": "PlantVillage plus Irish potato independent field-development subset",
+  "source": "https://doi.org/10.5281/zenodo.8286529",
+  "sourceRepository": "https://huggingface.co/datasets/Project-AgML/potato_leaf_blight/tree/2c55724837f1be24aafb67acb50c35e2ecc8210b",
+  "version": "PlantVillage 9e97599868962bd0079b8db4b7f1efa9185fa1e7 + Project-AgML 2c55724837f1be24aafb67acb50c35e2ecc8210b deterministic subset",
+  "downloadDate": "2026-10-29",
+  "license": "PlantVillage CC BY-SA 3.0; Irish potato field data CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "PlantVillage: Mohanty, Hughes, and Salathe (2016). Irish potato field data: Laizer, Mduma, Machuve, Lyimo, Babirye, Swai, and Siwingwa (2023/2025).",
+  "attributionRequirements": "Credit both sources, link their Creative Commons licenses, identify the deterministic subset and derived split, and distribute adaptations under terms compatible with the PlantVillage ShareAlike requirement.",
+  "permittedUse": "Machine-learning training, evaluation, sharing, and adaptation are permitted subject to CC BY-SA 3.0 and CC BY 4.0 attribution terms.",
+  "commercialUseStatus": "Permitted by the source licenses subject to attribution and PlantVillage ShareAlike conditions.",
+  "modificationPermissions": "Selection, resizing, augmentation, and model training are permitted with attribution and indication of changes.",
+  "redistributionConditions": "Downloaded images and derived dataset distributions require source attribution, license links, change notices, and compatible ShareAlike treatment where PlantVillage material is included.",
+  "citation": "Mohanty, S. P., Hughes, D. P., and Salathe, M. (2016), Frontiers in Plant Science 7:1419; Laizer, H. et al. (2025), Irish potato imagery dataset for detection of early and late blight diseases, Data in Brief 60:111549, doi:10.1016/j.dib.2025.111549; source dataset doi:10.5281/zenodo.8286529.",
+  "reviewStatus": "APPROVED_FOR_PROMPT_008E_DEVELOPMENT_ONLY",
+  "cropClasses": ["TOMATO", "POTATO"],
+  "diseaseClasses": ["HEALTHY", "TOMATO_EARLY_BLIGHT", "TOMATO_LATE_BLIGHT", "POTATO_EARLY_BLIGHT", "POTATO_LATE_BLIGHT"],
+  "limitations": [
+    "The added real-field component contains potato images only; tomato development images remain PlantVillage controlled-background images.",
+    "A deterministic bounded subset of the 55,453-row Project-AgML snapshot is used for CPU-feasible controlled experiments, not the entire source distribution.",
+    "The separate Prompt 008D Ethiopia benchmark is excluded from acquisition, splitting, optimization, candidate selection, and threshold selection.",
+    "Softmax scores are not calibrated probabilities.",
+    "A model selected on this development data remains a review candidate and is not production-approved."
+  ],
+  "provenanceReviewed": true,
+  "licenseReviewed": true,
+  "reviewedBy": "AgriSense engineering dataset review",
+  "reviewedAt": "2026-10-29"
+}

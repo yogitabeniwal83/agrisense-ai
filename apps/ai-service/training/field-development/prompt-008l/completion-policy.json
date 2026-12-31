@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "frozenBeforeHumanReview": true,
+  "allRequirementsMustPass": true,
+  "requirements": {
+    "MANDATORY_FIRST_PASS": "All 501 frozen mandatory cases have a verified qualified first-pass review.",
+    "SECOND_REVIEW": "Every machine-risk or reviewer-triggered second-review case has two independent verified qualified reviewers.",
+    "DISAGREEMENT": "Every material disagreement is qualified-adjudicated or remains explicitly unresolved and blocks completion.",
+    "POTATO_REGRESSION": "All 32 frozen v2-correct/v4-wrong cases are qualified-reviewed.",
+    "TOMATO_HEALTHY": "All 118 misclassified Tomato Healthy cases are qualified-reviewed.",
+    "AUDIT_SAMPLE": "The frozen deterministic stratified audit sample is qualified-reviewed.",
+    "SYNTHETIC_ISOLATION": "No synthetic/test fixture contributes to real coverage.",
+    "QUALIFICATION": "Every counting assessment has verified qualification and an allowed qualified role.",
+    "EVIDENCE_INTEGRITY": "Frozen workflow hashes and append-only evidence snapshot integrity pass."
+  },
+  "productionPromotionAuthorized": false
+}

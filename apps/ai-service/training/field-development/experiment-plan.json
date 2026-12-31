@@ -1,0 +1,12 @@
+{
+  "experimentIds": ["008E-BASELINE-V1", "008E-RESNET18-FT", "008E-MOBILENETV3S-FT"],
+  "selectionMetric": "development validation crop-aware Macro F1",
+  "tieBreakers": [
+    "Potato Late Blight recall",
+    "Potato Healthy recall",
+    "lower raw crop-confusion rate"
+  ],
+  "predictionPolicy": "crop-masked",
+  "predictionPolicyRationale": "The authenticated active CropCycle supplies trusted crop identity; candidate inference restricts eligibility to that crop while preserving all six trained classes.",
+  "finalBenchmarkRule": "Freeze one candidate first, evaluate exactly once on the unchanged Prompt 008D benchmark, and make no post-benchmark changes."
+}

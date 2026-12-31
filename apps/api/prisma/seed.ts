@@ -1,6 +1,7 @@
 import {
   CropCategory,
   CropStatus,
+  DiseaseKnowledgeStatus,
   OrganizationType,
   PrismaClient,
   UserStatus,
@@ -17,6 +18,7 @@ import {
   EXPENSE_CATEGORY_SEEDS,
   INCOME_CATEGORY_SEEDS,
 } from './seed-data/accounting-categories';
+import { DISEASE_KNOWLEDGE_SEEDS } from './seed-data/disease-knowledge';
 
 const prisma = new PrismaClient();
 
@@ -203,12 +205,56 @@ async function seedAccountingCategories() {
   }
 }
 
+async function seedDiseaseKnowledge() {
+  for (const entry of DISEASE_KNOWLEDGE_SEEDS) {
+    const crop = await prisma.crop.findUniqueOrThrow({ where: { code: entry.cropCode } });
+    await prisma.diseaseKnowledge.upsert({
+      where: {
+        cropId_diseaseCode_version: {
+          cropId: crop.id,
+          diseaseCode: entry.diseaseCode,
+          version: 1,
+        },
+      },
+      update: {
+        name: entry.name,
+        summary: entry.summary,
+        symptoms: [...entry.symptoms],
+        prevention: [...entry.prevention],
+        nextSteps: [...entry.nextSteps],
+        status: DiseaseKnowledgeStatus.ACTIVE,
+        reviewedAt: new Date('2026-10-15T00:00:00.000Z'),
+        sourceMetadata: {
+          source: 'AgriSense reviewed starter knowledge',
+          safety: 'Confirm with a local agronomist; follow locally registered product labels.',
+        },
+      },
+      create: {
+        cropId: crop.id,
+        diseaseCode: entry.diseaseCode,
+        name: entry.name,
+        summary: entry.summary,
+        symptoms: [...entry.symptoms],
+        prevention: [...entry.prevention],
+        nextSteps: [...entry.nextSteps],
+        status: DiseaseKnowledgeStatus.ACTIVE,
+        reviewedAt: new Date('2026-10-15T00:00:00.000Z'),
+        sourceMetadata: {
+          source: 'AgriSense reviewed starter knowledge',
+          safety: 'Confirm with a local agronomist; follow locally registered product labels.',
+        },
+      },
+    });
+  }
+}
+
 async function main() {
   await seedRbac();
   await seedCropMaster();
   await seedAccountingCategories();
+  await seedDiseaseKnowledge();
   await seedOptionalSuperAdmin();
-  console.log('RBAC, crop master, and accounting category seed completed.');
+  console.log('RBAC, crop master, disease knowledge, and accounting category seed completed.');
 }
 
 main()

@@ -1,0 +1,49 @@
+{
+  "datasetRoot": "../../datasets/approved-disease-dataset",
+  "samplesManifest": "../../datasets/approved-disease-dataset/samples.csv",
+  "provenanceManifest": "../../datasets/approved-disease-dataset/dataset-metadata.json",
+  "outputDir": "../runs/disease-model-v1",
+  "architecture": "resnet18",
+  "pretrainedWeights": true,
+  "image": {
+    "width": 224,
+    "height": 224,
+    "resizeMode": "center-crop",
+    "mean": [0.485, 0.456, 0.406],
+    "std": [0.229, 0.224, 0.225]
+  },
+  "optimization": {
+    "batchSize": 32,
+    "epochs": 30,
+    "learningRate": 0.0003,
+    "weightDecay": 0.0001,
+    "earlyStoppingPatience": 5
+  },
+  "seed": 1729,
+  "device": "auto",
+  "numWorkers": 2,
+  "imbalanceRatioThreshold": 1.5,
+  "classes": [
+    {
+      "className": "Tomato___healthy",
+      "diseaseCode": "HEALTHY",
+      "diseaseName": "Healthy leaf",
+      "isHealthy": true,
+      "cropCode": "TOMATO"
+    },
+    {
+      "className": "Tomato___Early_blight",
+      "diseaseCode": "TOMATO_EARLY_BLIGHT",
+      "diseaseName": "Early blight",
+      "isHealthy": false,
+      "cropCode": "TOMATO"
+    },
+    {
+      "className": "Potato___Late_blight",
+      "diseaseCode": "POTATO_LATE_BLIGHT",
+      "diseaseName": "Late blight",
+      "isHealthy": false,
+      "cropCode": "POTATO"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "prompt": "008O",
+  "frozenAt": "2026-11-11T00:00:00Z",
+  "upstreamFreezes": {
+    "prompt008K": "c303c0c02a8643336d7ebbc66f81038e5c2f39ab843b9d272fe862e8581b6d55",
+    "prompt008L": "67992aa2ca08a2f02288bd9f4ab373683c0bb6081b6a4630d25b30ebfdc8bb7e",
+    "prompt008M": "bf99cb491f1e92720fca48acc086480baef87ac617a82cd171f964add494f607",
+    "prompt008NB": "d19c284f90a18343f632823b481f7589da5ab084766503d8153db53db764b59e"
+  },
+  "artifacts": {
+    "README.md": "9218f6f7c9825fe9a5c24789db378525482ae9c12511ff44d46e75a4e267608e",
+    "architecture.md": "709a53fc0f9a5dacc4f8c53a3b1f8c159397417597e09a3b553107e331ebeb7f",
+    "assignment-results.json": "7ef2ac9bce69c36e22f612d8e3fe60a3256eacaf01b9d393939a1d5c63538a97",
+    "completion-status.json": "38163c1e62328fd0db92df5f03a36eb7eb4e8618baf0754857b3d34cb0962805",
+    "review-compatibility-results.json": "938a4a574d25f07c019dd47bd5794ccb93252d7785f38c3522e62c15521788b5",
+    "review-progress.json": "fdca48e54a91629daa9c8292a9603b4058740098a0fc7a9190664fcac37b945f",
+    "reviewer-access-policy.json": "0f684c5595270027fd39b2451e027b9e5426b0c894b539dfaeb0a2056038e138",
+    "reviewer-workflow-schema.json": "d804213ff4bc18d3ef47755a72d14ef446565953b06d3093384521c616b557d6",
+    "runtime-verification.json": "8767a9f7c60e2d52b68c4a9ca7bcfbde26f751ae883b2923ed7ba7d8e9cdab8b",
+    "security-test-results.json": "bf463106fb58a1c4ed4a1922d44cb1617258e92d3beadef606d83b8f705df841"
+  },
+  "realQualifiedHumanReviews": 0,
+  "productionModel": "v1",
+  "v4ProductionApproved": false
+}

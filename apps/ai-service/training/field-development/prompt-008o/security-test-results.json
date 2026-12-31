@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "authenticationRequired": true,
+  "explicitPermissions": true,
+  "qualificationServerVerified": true,
+  "assignmentAuthorization": true,
+  "organizationScopedPersistence": true,
+  "phase1Blinding": true,
+  "secondReviewerIndependence": true,
+  "pathTraversalRejected": true,
+  "missingImageFailsClosed": true,
+  "publicCachingDisabled": true,
+  "secretsOrTokensRecorded": false,
+  "focusedBackendSecurityTests": 12,
+  "focusedBackendSecurityResult": "PASS"
+}

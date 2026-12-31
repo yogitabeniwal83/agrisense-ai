@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "tomato": {
+    "developmentMacroF1": 0.961699,
+    "benchmarkMacroF1": 0.463214,
+    "absoluteGap": 0.498485
+  },
+  "potato": {
+    "developmentMacroF1": 0.986393,
+    "benchmarkMacroF1": 0.755985,
+    "absoluteGap": 0.230408
+  },
+  "balanced": {
+    "developmentFieldMacroF1": 0.947822,
+    "benchmarkMacroF1": 0.6096,
+    "absoluteGap": 0.338222
+  },
+  "interpretation": "Large independent-domain generalization gaps; development validation is not equivalent to field benchmark performance."
+}

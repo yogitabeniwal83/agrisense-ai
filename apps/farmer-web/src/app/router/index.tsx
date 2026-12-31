@@ -27,6 +27,8 @@ import { TransactionDetailPage } from '../../features/accounting/TransactionDeta
 import { CounterpartiesPage } from '../../features/accounting/CounterpartiesPage';
 import { MarketPricesPage } from '../../features/market-prices/MarketPricesPage';
 import { MarketWatchlistPage } from '../../features/market-prices/MarketWatchlistPage';
+import { DiseaseScannerPage } from '../../features/disease-detection/DiseaseScannerPage';
+import { DiseaseDetectionDetailPage } from '../../features/disease-detection/DiseaseDetectionDetailPage';
 
 export const futureRoutes = [
   '/login',
@@ -81,6 +83,8 @@ export const router = createBrowserRouter([
           { path: '/weather', element: <WeatherPage /> },
           { path: '/market-prices', element: <MarketPricesPage /> },
           { path: '/market-prices/watchlist', element: <MarketWatchlistPage /> },
+          { path: '/disease-scanner', element: <DiseaseScannerPage /> },
+          { path: '/disease-scanner/:detectionId', element: <DiseaseDetectionDetailPage /> },
           { path: '/accounting', element: <AccountingPage /> },
           { path: '/accounting/transactions', element: <TransactionsPage /> },
           { path: '/accounting/expenses/new', element: <TransactionFormPage /> },

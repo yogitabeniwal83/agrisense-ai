@@ -5,6 +5,7 @@ import { useFarmerDashboard } from '../features/dashboard/hooks';
 import { usePermission } from '../features/auth/use-profile';
 import { WeatherSummaryCard } from '../features/weather/WeatherSummaryCard';
 import { MarketSnapshotCard } from '../features/market-prices/MarketSnapshotCard';
+import { RecentDiseaseScansCard } from '../features/disease-detection/RecentDiseaseScansCard';
 
 export function DashboardPage() {
   const { data, isLoading, isError } = useFarmerDashboard();
@@ -84,6 +85,9 @@ export function DashboardPage() {
           <MarketSnapshotCard cropCycleId={data.recentCrops[0].id} />
         </div>
       )}
+      <div className="mt-7">
+        <RecentDiseaseScansCard />
+      </div>
       {data.recentCrops.length > 0 && (
         <section className="mt-7 rounded-2xl border border-slate-200 bg-white p-6">
           <div className="flex items-center justify-between">

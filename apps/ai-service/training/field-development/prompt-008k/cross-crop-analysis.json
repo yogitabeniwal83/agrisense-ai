@@ -1,0 +1,26 @@
+{
+  "analysis": {
+    "TOMATOToPOTATO": {
+      "count": 329,
+      "rate": 0.937322,
+      "rawPredictedClassCounts": {
+        "Potato___Early_blight": 77,
+        "Potato___Late_blight": 243,
+        "Potato___healthy": 9
+      },
+      "cropMaskedUnsupportedOutputs": 0
+    },
+    "POTATOToTOMATO": {
+      "count": 97,
+      "rate": 0.226107,
+      "rawPredictedClassCounts": {
+        "Tomato___Early_blight": 11,
+        "Tomato___Late_blight": 11,
+        "Tomato___healthy": 75
+      },
+      "cropMaskedUnsupportedOutputs": 0
+    }
+  },
+  "interpretation": "Crop masking prevents unsupported-crop output when trusted crop context is known, but raw mismatches remain representation/generalization evidence.",
+  "thresholdChanged": false
+}

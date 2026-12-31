@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "milestone": "Prompt 008I",
+  "frozenOn": "2026-11-02",
+  "datasetOnly": true,
+  "modelTrainingPerformed": false,
+  "benchmarkInferencePerformed": false,
+  "benchmarkImagesOpened": false,
+  "seed": 20261102,
+  "nearDuplicateHammingDistance": 4,
+  "sourcePrompt008HManifestSha256": "cbb3688c0cfd608edfa654106edba5bf2b5a26ac7e49b73beeeb9ebc44925dfd",
+  "tomatoBenchmarkManifestSha256": "ff876a49c7408d8633c89c922e4e700fa3414e23c70de243d9d879d0df3bc9cd",
+  "potatoBenchmarkReviewManifestSha256": "38a8b13207660a27ffeafedcaf359d4747ea531dc4a547b6dcfe830a4c35f90e",
+  "eligibleTotal": 9710,
+  "eligibleNew": 2241,
+  "train": 7757,
+  "validation": 1953,
+  "artifacts": {
+    "development-manifest.json": "151b0a1ec7066f3f33bd7eda37e4f4cc987ab61830de222ac685da628059ff71",
+    "provenance.json": "19ff9455c26fd2c6efc879f8535bda87da56f93d2beac21ce8bc16be66eec7f7",
+    "source-inventory.json": "aca0c80734734c2eae407769ad25109d180615e38b38cdc699edca9c241257f5",
+    "label-mapping.json": "12202cf0f2804390c99b9140bc1bea5aef99ad76741a2317b731bf9a44f68d5d",
+    "exclusions.json": "72588254bfd67f120b763704737dfeec5ce226b818b028cc46864b5884651641",
+    "leakage-report.json": "a95f313cef126956aca10d386c2da75a2f34a839b6c0bb0768b140d5e4782688",
+    "balance-report.json": "6a6cae6ae701bcbb909c2cc6f48c808d5a0037decc216797a6e0ed08ceacd5a8",
+    "domain-diversity.json": "29cd7fdb40f05aae2c75ced48134ab50d7203816a18dfc870173935389ad7612",
+    "split-report.json": "022424df4b65f26feb84dfaa89cbb4c0e6eecbb800ed2a89c18add676305fbf8"
+  },
+  "sourceArchives": {
+    "tomatoMetadata": "ccb74a5aad42bb5c81583d31a39db3c4c8f842f58707538db1c993544db08ef7",
+    "tomatoReadme": "8d2c5d79df523fbed8d78355407cb747ac3f8b6ac628d493a6481a137f0b33c7",
+    "tomatoArchive": "95e590a44dbd5b6526db337004e6f46adc4c05b98ab26ee343197b3a16733576",
+    "potatoEthiopiaArchiveExcluded": "6928a86923c15059a838003b1113ac7fbac8c0790e64190b0c37acb4bbd5f5eb",
+    "potatoBangladeshArchive": "549c7f3343422fa2b77b6fb2c5009a52215aa00626b2646435ba19f4826f8192",
+    "tomatoPakistanArchiveRejected": "2a2b36a8f972337f6d0e95e436835e55ffee5291fa07277157b40f0441f42f50"
+  }
+}

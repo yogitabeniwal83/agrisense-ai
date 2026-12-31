@@ -262,6 +262,59 @@ enum MarketAlertStatus {
   EXPIRED
 }
 
+enum DiseaseDetectionStatus {
+  UPLOADED
+  PROCESSING
+  COMPLETED
+  REJECTED
+  FAILED
+}
+
+enum DiseaseKnowledgeStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum AiReviewerRole {
+  AGRONOMIST
+  PLANT_PATHOLOGIST
+  AUTHORIZED_DOMAIN_EXPERT
+  DATASET_CURATOR
+  ENGINEERING_REVIEWER
+}
+
+enum AiReviewerQualificationStatus {
+  NOT_QUALIFIED
+  QUALIFICATION_UNVERIFIED
+  QUALIFIED_VERIFIED
+}
+
+enum AiReviewerStatus {
+  ACTIVE
+  REVOKED
+}
+
+enum AiReviewAssignmentStatus {
+  UNASSIGNED
+  ASSIGNED
+  IN_PROGRESS
+  SUBMITTED
+  ESCALATED
+  CLOSED
+}
+
+enum AiReviewType {
+  FIRST_PASS
+  SECOND_REVIEW
+  ADJUDICATION
+}
+
+enum AiReviewAssessmentStatus {
+  PHASE_1_SUBMITTED
+  SUBMITTED
+  SUPERSEDED
+}
+
 model User {
   id                           String                        @id @default(uuid()) @db.Uuid
   email                        String?                       @unique @db.VarChar(320)
@@ -297,6 +350,14 @@ model User {
   uploadedFinancialAttachments FinancialAttachment[]         @relation("FinancialAttachmentUploader")
   createdMarketWatches         MarketWatch[]                 @relation("MarketWatchCreator")
   acknowledgedMarketAlerts     MarketAlert[]                 @relation("MarketAlertAcknowledgedBy")
+  createdDiseaseDetections     DiseaseDetection[]            @relation("DiseaseDetectionCreator")
+  aiReviewerProfile            AiReviewerProfile?            @relation("AiReviewerUser")
+  verifiedAiReviewerProfiles   AiReviewerProfile[]           @relation("AiReviewerVerifier")
+  aiReviewAssignments          AiReviewAssignment[]          @relation("AiReviewAssignee")
+  createdAiReviewAssignments   AiReviewAssignment[]          @relation("AiReviewAssigner")
+  aiReviewAssignmentEvents     AiReviewAssignmentEvent[]     @relation("AiReviewAssignmentEventActor")
+  aiReviewAssessments          AiReviewAssessment[]          @relation("AiReviewAssessmentReviewer")
+  aiReviewAdjudications        AiReviewAdjudication[]        @relation("AiReviewAdjudicator")
 
   @@index([status, deletedAt])
   @@map("users")
@@ -323,6 +384,8 @@ model Organization {
   weatherSnapshots         WeatherSnapshot[]
   weatherForecastSnapshots WeatherForecastSnapshot[]
   weatherAlerts            WeatherAlert[]
+  aiReviewAssignments      AiReviewAssignment[]
+  aiReviewAdjudications    AiReviewAdjudication[]
   expenseCategories        ExpenseCategory[]
   incomeCategories         IncomeCategory[]
   financialTransactions    FinancialTransaction[]
@@ -330,6 +393,7 @@ model Organization {
   financialAttachments     FinancialAttachment[]
   marketWatches            MarketWatch[]
   marketAlerts             MarketAlert[]
+  diseaseDetections        DiseaseDetection[]
 
   @@index([createdByUserId])
   @@index([type, status, deletedAt])
@@ -395,6 +459,7 @@ model Farm {
   weatherForecastSnapshots WeatherForecastSnapshot[]
   weatherAlerts            WeatherAlert[]
   financialTransactions    FinancialTransaction[]
+  diseaseDetections        DiseaseDetection[]
 
   @@unique([organizationId, code])
   @@index([organizationId, status, deletedAt])
@@ -428,6 +493,7 @@ model Field {
   weatherForecastSnapshots WeatherForecastSnapshot[]
   weatherAlerts            WeatherAlert[]
   financialTransactions    FinancialTransaction[]
+  diseaseDetections        DiseaseDetection[]
 
   @@unique([farmId, code])
   @@index([organizationId, status, deletedAt])
@@ -455,6 +521,8 @@ model Crop {
   marketObservations MarketPriceObservation[]
   marketWatches      MarketWatch[]
   marketAlerts       MarketAlert[]
+  diseaseKnowledge   DiseaseKnowledge[]
+  diseaseDetections  DiseaseDetection[]
 
   @@index([status, deletedAt])
   @@index([category, name])
@@ -542,6 +610,7 @@ model CropCycle {
   stageHistory             CropCycleStage[]
   activities               CropActivity[]
   financialTransactions    FinancialTransaction[]
+  diseaseDetections        DiseaseDetection[]
 
   @@index([organizationId, status, deletedAt])
   @@index([farmId, status, deletedAt])
@@ -983,6 +1052,209 @@ model WeatherAlertAcknowledgement {
   @@unique([weatherAlertId, userId])
   @@index([userId, acknowledgedAt])
   @@map("weather_alert_acknowledgements")
+}
+
+model DiseaseKnowledge {
+  id             String                 @id @default(uuid()) @db.Uuid
+  cropId         String                 @db.Uuid
+  diseaseCode    String                 @db.VarChar(80)
+  name           String                 @db.VarChar(160)
+  summary        String                 @db.VarChar(1000)
+  symptoms       String[]               @default([])
+  prevention     String[]               @default([])
+  nextSteps      String[]               @default([])
+  sourceMetadata Json?
+  version        Int                    @default(1)
+  status         DiseaseKnowledgeStatus @default(ACTIVE)
+  reviewedAt     DateTime?
+  createdAt      DateTime               @default(now())
+  updatedAt      DateTime               @updatedAt
+  crop           Crop                   @relation(fields: [cropId], references: [id], onDelete: Restrict)
+  detections     DiseaseDetection[]
+
+  @@unique([cropId, diseaseCode, version])
+  @@index([cropId, status, diseaseCode])
+  @@map("disease_knowledge")
+}
+
+model DiseaseDetection {
+  id               String                 @id @default(uuid()) @db.Uuid
+  organizationId   String                 @db.Uuid
+  farmId           String                 @db.Uuid
+  fieldId          String                 @db.Uuid
+  cropCycleId      String                 @db.Uuid
+  cropId           String                 @db.Uuid
+  knowledgeId      String?                @db.Uuid
+  createdByUserId  String                 @db.Uuid
+  status           DiseaseDetectionStatus @default(UPLOADED)
+  storageKey       String                 @db.VarChar(500)
+  originalFileName String?                @db.VarChar(255)
+  mimeType         String                 @db.VarChar(100)
+  sizeBytes        Int
+  imageWidth       Int?
+  imageHeight      Int?
+  predictedClass   String?                @db.VarChar(160)
+  diseaseCode      String?                @db.VarChar(80)
+  diseaseName      String?                @db.VarChar(160)
+  confidence       Decimal?               @db.Decimal(6, 5)
+  isHealthy        Boolean?
+  topPredictions   Json?
+  imageQuality     Json?
+  modelName        String?                @db.VarChar(160)
+  modelVersion     String?                @db.VarChar(80)
+  failureCode      String?                @db.VarChar(100)
+  failureMessage   String?                @db.VarChar(500)
+  analyzedAt       DateTime?
+  createdAt        DateTime               @default(now())
+  updatedAt        DateTime               @updatedAt
+  deletedAt        DateTime?
+  organization     Organization           @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  farm             Farm                   @relation(fields: [farmId], references: [id], onDelete: Restrict)
+  field            Field                  @relation(fields: [fieldId], references: [id], onDelete: Restrict)
+  cropCycle        CropCycle              @relation(fields: [cropCycleId], references: [id], onDelete: Restrict)
+  crop             Crop                   @relation(fields: [cropId], references: [id], onDelete: Restrict)
+  knowledge        DiseaseKnowledge?      @relation(fields: [knowledgeId], references: [id], onDelete: SetNull)
+  createdBy        User                   @relation("DiseaseDetectionCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+
+  @@index([organizationId, createdAt])
+  @@index([organizationId, cropCycleId, createdAt])
+  @@index([organizationId, fieldId, createdAt])
+  @@index([status, deletedAt])
+  @@map("disease_detections")
+}
+
+model AiReviewerProfile {
+  id                             String                        @id @default(uuid()) @db.Uuid
+  userId                         String                        @unique @db.Uuid
+  identityVerified               Boolean                       @default(false)
+  affiliation                    String                        @db.VarChar(240)
+  reviewerRole                   AiReviewerRole
+  qualificationStatus            AiReviewerQualificationStatus @default(QUALIFICATION_UNVERIFIED)
+  qualificationEvidenceReference String?                       @db.VarChar(500)
+  verificationAuthority          String?                       @db.VarChar(240)
+  verifiedByUserId               String?                       @db.Uuid
+  verifiedAt                     DateTime?
+  status                         AiReviewerStatus              @default(ACTIVE)
+  createdAt                      DateTime                      @default(now())
+  updatedAt                      DateTime                      @updatedAt
+  user                           User                          @relation("AiReviewerUser", fields: [userId], references: [id], onDelete: Restrict)
+  verifiedBy                     User?                         @relation("AiReviewerVerifier", fields: [verifiedByUserId], references: [id], onDelete: SetNull)
+
+  @@index([qualificationStatus, status])
+  @@index([reviewerRole, status])
+  @@map("ai_reviewer_profiles")
+}
+
+model AiReviewAssignment {
+  id                     String                    @id @default(uuid()) @db.Uuid
+  organizationId         String                    @db.Uuid
+  caseId                 String                    @db.VarChar(160)
+  reviewerId             String                    @db.Uuid
+  assignedByUserId       String                    @db.Uuid
+  reviewType             AiReviewType
+  status                 AiReviewAssignmentStatus  @default(ASSIGNED)
+  qualificationSnapshot  Json
+  notes                  String                    @default("") @db.VarChar(1000)
+  dueAt                  DateTime?
+  supersedesAssignmentId String?                   @unique @db.Uuid
+  revokedAt              DateTime?
+  createdAt              DateTime                  @default(now())
+  updatedAt              DateTime                  @updatedAt
+  reviewer               User                      @relation("AiReviewAssignee", fields: [reviewerId], references: [id], onDelete: Restrict)
+  organization           Organization              @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  assignedBy             User                      @relation("AiReviewAssigner", fields: [assignedByUserId], references: [id], onDelete: Restrict)
+  supersedes             AiReviewAssignment?       @relation("AiReviewAssignmentSupersession", fields: [supersedesAssignmentId], references: [id], onDelete: Restrict)
+  supersededBy           AiReviewAssignment?       @relation("AiReviewAssignmentSupersession")
+  events                 AiReviewAssignmentEvent[]
+  assessments            AiReviewAssessment[]
+
+  @@index([organizationId, caseId, reviewType, status])
+  @@index([reviewerId, status, createdAt])
+  @@index([assignedByUserId, createdAt])
+  @@map("ai_review_assignments")
+}
+
+model AiReviewAssignmentEvent {
+  id           String                   @id @default(uuid()) @db.Uuid
+  assignmentId String                   @db.Uuid
+  status       AiReviewAssignmentStatus
+  actorUserId  String                   @db.Uuid
+  reason       String?                  @db.VarChar(1000)
+  createdAt    DateTime                 @default(now())
+  assignment   AiReviewAssignment       @relation(fields: [assignmentId], references: [id], onDelete: Restrict)
+  actor        User                     @relation("AiReviewAssignmentEventActor", fields: [actorUserId], references: [id], onDelete: Restrict)
+
+  @@index([assignmentId, createdAt])
+  @@index([actorUserId, createdAt])
+  @@map("ai_review_assignment_events")
+}
+
+model AiReviewAssessment {
+  id                     String                        @id @default(uuid()) @db.Uuid
+  assignmentId           String                        @db.Uuid
+  caseId                 String                        @db.VarChar(160)
+  reviewerId             String                        @db.Uuid
+  reviewerRole           AiReviewerRole
+  qualificationStatus    AiReviewerQualificationStatus
+  qualificationSnapshot  Json
+  status                 AiReviewAssessmentStatus      @default(PHASE_1_SUBMITTED)
+  revision               Int                           @default(1)
+  supersedesAssessmentId String?                       @unique @db.Uuid
+  revisionReason         String?                       @db.VarChar(1000)
+  cropConfirmation       String                        @db.VarChar(80)
+  reviewerDiagnosis      String                        @db.VarChar(120)
+  diseaseSeverity        String?                       @db.VarChar(80)
+  visualQuality          String                        @db.VarChar(80)
+  confidenceInReview     String                        @db.VarChar(80)
+  ambiguityIndicators    Json
+  rationale              String                        @db.Text
+  supportingEvidence     Json
+  phase1Attestation      Boolean
+  phase1SubmittedAt      DateTime                      @default(now())
+  groundTruthAssessment  String?                       @db.VarChar(80)
+  modelAssessment        String?                       @db.VarChar(80)
+  domainAssessment       String?                       @db.VarChar(80)
+  comparisonNotes        String?                       @db.Text
+  phase2Attestation      Boolean?
+  phase2SubmittedAt      DateTime?
+  synthetic              Boolean                       @default(false)
+  testOnly               Boolean                       @default(false)
+  caseEvidenceHash       String                        @db.VarChar(64)
+  createdAt              DateTime                      @default(now())
+  updatedAt              DateTime                      @updatedAt
+  assignment             AiReviewAssignment            @relation(fields: [assignmentId], references: [id], onDelete: Restrict)
+  reviewer               User                          @relation("AiReviewAssessmentReviewer", fields: [reviewerId], references: [id], onDelete: Restrict)
+  supersedes             AiReviewAssessment?           @relation("AiReviewAssessmentSupersession", fields: [supersedesAssessmentId], references: [id], onDelete: Restrict)
+  supersededBy           AiReviewAssessment?           @relation("AiReviewAssessmentSupersession")
+
+  @@unique([assignmentId, revision])
+  @@index([caseId, status, createdAt])
+  @@index([reviewerId, status, createdAt])
+  @@map("ai_review_assessments")
+}
+
+model AiReviewAdjudication {
+  id                    String                        @id @default(uuid()) @db.Uuid
+  organizationId        String                        @db.Uuid
+  caseId                String                        @db.VarChar(160)
+  adjudicatorId         String                        @db.Uuid
+  adjudicatorRole       AiReviewerRole
+  qualificationStatus   AiReviewerQualificationStatus
+  qualificationSnapshot Json
+  reviewedAssessmentIds Json
+  conclusion            String                        @db.VarChar(120)
+  evidenceQuality       String                        @db.VarChar(80)
+  rationale             String                        @db.Text
+  supportingEvidence    Json
+  attestation           Boolean
+  submittedAt           DateTime                      @default(now())
+  createdAt             DateTime                      @default(now())
+  adjudicator           User                          @relation("AiReviewAdjudicator", fields: [adjudicatorId], references: [id], onDelete: Restrict)
+  organization          Organization                  @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+
+  @@index([organizationId, caseId, submittedAt])
+  @@index([adjudicatorId, submittedAt])
+  @@map("ai_review_adjudications")
 }
 
 model OrganizationMember {

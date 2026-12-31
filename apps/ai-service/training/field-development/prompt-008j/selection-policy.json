@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "declaredBeforeTraining": true,
+  "developmentDataOnly": true,
+  "primaryMetric": "balancedFieldCropMacroF1",
+  "secondaryMetric": "balancedCropMacroF1",
+  "tieBreaker": "lower raw crop mismatch rate",
+  "baselineEvidence": "development-baselines.json",
+  "baselineEvidenceSha256": "fd4244d514014dc0e34fef86ea45b46c0b2a59ffcff10ac9a3b62482f03bd4a7",
+  "guardrailRationale": {
+    "fieldBalancedImprovement": "Require an absolute 0.010 improvement over strongest v3 development BalancedFieldCropMacroF1.",
+    "macroF1Tolerance": "Allow at most 0.010 absolute regression from the strongest relevant v3 development metric.",
+    "cropMismatch": "Require raw crop mismatch at or below 0.020, slightly better than v3's 0.022529 and tightly below v2's 0.068100."
+  },
+  "guardrails": {
+    "minimumBalancedFieldCropMacroF1": 0.757935,
+    "minimumBalancedCropMacroF1": 0.88868,
+    "minimumTomatoMacroF1": 0.886891,
+    "minimumPotatoMacroF1": 0.890468,
+    "minimumFieldTomatoMacroF1": 0.676594,
+    "minimumFieldPotatoMacroF1": 0.799276,
+    "maximumRawCropMismatchRate": 0.02
+  },
+  "selectionRule": "Reject any experiment failing any guardrail. Among eligible experiments, select highest BalancedFieldCropMacroF1, then BalancedCropMacroF1, then lower raw crop mismatch rate.",
+  "benchmarkInferenceUsed": false,
+  "benchmarkMetricsUsedForSelection": false
+}

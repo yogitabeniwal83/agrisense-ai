@@ -1,0 +1,4 @@
+relative_path,class_name,crop_code,split,group_id
+images/example-plant-001-a.jpg,Tomato___healthy,TOMATO,train,plant-001
+images/example-plant-002-a.jpg,Tomato___Early_blight,TOMATO,validation,plant-002
+images/example-plant-003-a.jpg,Potato___Late_blight,POTATO,test,plant-003

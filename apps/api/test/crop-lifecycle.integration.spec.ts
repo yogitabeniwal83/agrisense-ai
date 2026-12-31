@@ -235,11 +235,21 @@ describe('Crop lifecycle integration', () => {
   });
 
   it('starts with the first configured stage and is idempotent', async () => {
-    const started = await request(app.getHttpServer())
-      .post(`/api/v1/crop-cycles/${activeCycleId}/start`)
+    // Activation must precede the fixture's first observed stage on November 20.
+    jest.useFakeTimers({
+      now: new Date('2026-11-10T00:00:00Z'),
+      doNotFake: [
+        'nextTick', 'queueMicrotask', 'setImmediate', 'clearImmediate',
+        'setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'performance', 'hrtime',
+      ],
+    });
+    const started = await Promise.resolve(
+      request(app.getHttpServer())
+        .post(`/api/v1/crop-cycles/${activeCycleId}/start`)
       .set('Authorization', `Bearer ${ownerToken}`)
       .send({})
-      .expect(201);
+        .expect(201),
+    ).finally(() => jest.useRealTimers());
     expect(started.body.data.status).toBe('ACTIVE');
     expect(started.body.data.currentStageDefinition).toEqual(
       expect.objectContaining({ cropId: wheatId, sequence: 1 }),

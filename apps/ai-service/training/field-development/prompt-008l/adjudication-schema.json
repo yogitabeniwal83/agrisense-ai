@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "appendOnly": true,
+  "qualifiedRoles": [
+    "AGRONOMIST",
+    "AUTHORIZED_DOMAIN_EXPERT",
+    "PLANT_PATHOLOGIST"
+  ],
+  "conclusions": [
+    "AMBIGUOUS_VISUAL_EVIDENCE",
+    "GROUND_TRUTH_QUESTIONED",
+    "GROUND_TRUTH_SUPPORTED",
+    "INSUFFICIENT_EVIDENCE",
+    "MODEL_BEHAVIOR_ACCEPTABLE",
+    "MODEL_ERROR_CONFIRMED",
+    "OUT_OF_DOMAIN",
+    "REQUIRES_DATASET_GOVERNANCE"
+  ],
+  "originalGroundTruthImmutable": true,
+  "productionApprovalImplied": false
+}

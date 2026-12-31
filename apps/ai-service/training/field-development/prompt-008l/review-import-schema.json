@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Prompt 008L append-only review import",
+  "type": "object",
+  "required": [
+    "assessments"
+  ],
+  "properties": {
+    "assessments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "assessmentId",
+          "caseId",
+          "reviewerId",
+          "reviewerRole",
+          "qualificationStatus",
+          "timestamp",
+          "reviewSource",
+          "importBatch",
+          "visualQuality",
+          "groundTruthAssessment",
+          "reviewerDiagnosis",
+          "modelAssessment",
+          "domainAssessment",
+          "confidenceInReview",
+          "notes",
+          "attestation",
+          "synthetic",
+          "testOnly",
+          "caseEvidenceHash"
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "immutableMachineFieldsRejected": [
+    "sampleId",
+    "benchmark",
+    "assetReference",
+    "predictionArtifactReference",
+    "crop",
+    "originalGroundTruthClass",
+    "predictedClass",
+    "rawGlobalPredictedClass",
+    "confidence",
+    "correct",
+    "reviewPriority",
+    "severity",
+    "highConfidenceError",
+    "lowConfidence",
+    "rawCropMismatch",
+    "errorCategories"
+  ],
+  "duplicatePolicy": "Reject duplicate assessmentId; corrections append with supersedesAssessmentId and revisionReason."
+}

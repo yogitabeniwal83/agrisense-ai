@@ -1,0 +1,14 @@
+{
+  "totalReviewable": 780,
+  "mandatoryReviewCases": 501,
+  "reviewed": 0,
+  "pending": 780,
+  "qualifiedReviewed": 0,
+  "engineeringReviewed": 0,
+  "unresolved": 780,
+  "allP0Required": true,
+  "allHighConfidenceErrorsRequired": true,
+  "allTomatoHealthyErrorsRequired": true,
+  "representativeCorrectPerClassRequired": true,
+  "complete": false
+}

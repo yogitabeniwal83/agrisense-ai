@@ -1,0 +1,10 @@
+{
+  "passed": false,
+  "criteriaReviewed": false,
+  "result": "V2 CANDIDATE - HUMAN REVIEW REQUIRED",
+  "failures": ["Production acceptance is intentionally outside Prompt 008E."],
+  "criteria": {
+    "name": "PROMPT 008E CANDIDATE FREEZE",
+    "note": "Development selection and one frozen-benchmark evaluation do not constitute production approval."
+  }
+}

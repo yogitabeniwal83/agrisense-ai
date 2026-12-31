@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "frozenBeforeCandidateTraining": true,
+  "data": "Prompt 008I DEVELOPMENT validation only",
+  "benchmarkInferenceUsed": false,
+  "v2": {
+    "artifact": "training/runs/prompt-008j-baselines/v2-development.json",
+    "sha256": "aa5f6c2e6277950540657892f6d77cfcc7b0730c8099406e2ea56625aa621c16",
+    "rawAccuracy": 0.724526,
+    "rawMacroPrecision": 0.869534,
+    "rawMacroRecall": 0.719469,
+    "rawMacroF1": 0.74593,
+    "cropAwareMacroF1": 0.749283,
+    "tomatoMacroF1": 0.697714,
+    "potatoMacroF1": 0.800851,
+    "balancedCropMacroF1": 0.749282,
+    "fieldTomatoMacroF1": 0.130191,
+    "fieldPotatoMacroF1": 0.634686,
+    "balancedFieldCropMacroF1": 0.382439,
+    "rawCropMismatchRate": 0.0681,
+    "lowConfidenceCount": 173,
+    "lowConfidenceRate": 0.088582
+  },
+  "v3": {
+    "artifact": "training/runs/prompt-008j-baselines/v3-development.json",
+    "sha256": "34bc54327f2542eda8307196902619dca4f61ed7c82b97574049727cb0e08185",
+    "rawAccuracy": 0.885305,
+    "rawMacroPrecision": 0.892472,
+    "rawMacroRecall": 0.881081,
+    "rawMacroF1": 0.880813,
+    "cropAwareMacroF1": 0.89868,
+    "tomatoMacroF1": 0.896891,
+    "potatoMacroF1": 0.900468,
+    "balancedCropMacroF1": 0.89868,
+    "fieldTomatoMacroF1": 0.686594,
+    "fieldPotatoMacroF1": 0.809276,
+    "balancedFieldCropMacroF1": 0.747935,
+    "rawCropMismatchRate": 0.022529,
+    "lowConfidenceCount": 210,
+    "lowConfidenceRate": 0.107527
+  }
+}

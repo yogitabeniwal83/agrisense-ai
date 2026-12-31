@@ -14,27 +14,30 @@ jobs:
     runs-on: ubuntu-latest
     env:
       NODE_ENV: test
-      DATABASE_URL: postgresql://agrisense_ci:agrisense_ci_password@localhost:5432/agrisense_ci?schema=public
-      JWT_ACCESS_SECRET: ci-test-access-secret-at-least-32-characters
-      JWT_REFRESH_SECRET: ci-test-refresh-secret-at-least-32-characters
       AUTH_COOKIE_SECURE: 'false'
       AUTH_COOKIE_SAME_SITE: lax
       CORS_ORIGINS: http://localhost:3000
-    services:
-      postgres:
-        image: postgres:16-alpine
-        env:
-          POSTGRES_DB: agrisense_ci
-          POSTGRES_USER: agrisense_ci
-          POSTGRES_PASSWORD: agrisense_ci_password
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U agrisense_ci -d agrisense_ci"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
     steps:
+      - name: Provision isolated database and ephemeral credentials
+        shell: bash
+        run: |
+          set -eu
+          export POSTGRES_USER="ci_$GITHUB_RUN_ID"
+          export POSTGRES_PASSWORD="$(openssl rand -hex 32)"
+          access="$(openssl rand -hex 32)"
+          refresh="$(openssl rand -hex 32)"
+          for value in "$POSTGRES_PASSWORD" "$access" "$refresh"; do
+            echo "::add-mask::$value"
+          done
+          docker run -d --name ci-db -p 127.0.0.1:5432:5432 \
+            -e POSTGRES_USER -e POSTGRES_PASSWORD -e POSTGRES_DB=agrisense_ci postgres:16-alpine
+          {
+            echo "DATABASE_URL=postgresql://$POSTGRES_USER:$POSTGRES_PASSWORD@127.0.0.1:5432/agrisense_ci"
+            echo "JWT_ACCESS_SECRET=$access"
+            echo "JWT_REFRESH_SECRET=$refresh"
+          } >> "$GITHUB_ENV"
+          timeout 60 bash -c 'until docker exec ci-db pg_isready -h 127.0.0.1 -U "$POSTGRES_USER" -d agrisense_ci; do sleep 2; done'
+
       - name: Checkout
         uses: actions/checkout@v4
 
@@ -93,5 +96,5 @@ jobs:
       - name: Install AI dependencies
         run: pip install -r requirements.txt
 
-      - name: Run Pytest
-        run: pytest
+      - name: Run source-only tests (private artifacts stay local)
+        run: pytest -m "not local_evidence"

@@ -1,5 +1,6 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["local_evidence: requires the private frozen evidence, datasets or model files"]
 pythonpath = ["."]
 
 [tool.ruff]

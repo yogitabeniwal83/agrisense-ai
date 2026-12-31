@@ -7,6 +7,7 @@ import { AreaDisplay, LoadingState, PageHeader, StatusBadge } from '../agricultu
 import { usePermission } from '../auth/use-profile';
 import { AccountingSummaryCard } from '../accounting/AccountingSummaryCard';
 import { MarketCycleCard } from '../market-prices/MarketCycleCard';
+import { CropDiseaseCard } from '../disease-detection/CropDiseaseCard';
 import {
   useAdvanceCropStage,
   useCreateCropActivity,
@@ -172,6 +173,10 @@ export function CropDetailPage() {
           <MarketCycleCard cropCycleId={cycle.id} />
         </div>
       )}
+
+      <div className="mb-6">
+        <CropDiseaseCard cropCycleId={cycle.id} active={cycle.status === 'ACTIVE'} />
+      </div>
 
       <div className="grid gap-6 xl:grid-cols-[1fr_1fr]">
         <section className="rounded-2xl border border-slate-200 bg-white p-6">

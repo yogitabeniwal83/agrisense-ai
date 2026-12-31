@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "caseSource": "frozen Prompt 008K/008L manifests",
+  "assignmentStatuses": [
+    "UNASSIGNED",
+    "ASSIGNED",
+    "IN_PROGRESS",
+    "SUBMITTED",
+    "ESCALATED",
+    "CLOSED"
+  ],
+  "reviewTypes": ["FIRST_PASS", "SECOND_REVIEW", "ADJUDICATION"],
+  "phase1": { "blinded": true, "durableBeforeReveal": true, "machineEvidenceVisible": false },
+  "phase2": { "requiresPhase1": true, "phase1Mutable": false, "machineEvidenceVisible": true },
+  "corrections": {
+    "appendOnly": true,
+    "supersessionRequired": true,
+    "revisionReasonRequired": true
+  },
+  "secondReview": { "independentReviewerRequired": true, "firstConclusionHidden": true },
+  "adjudication": {
+    "qualifiedAdjudicatorRequired": true,
+    "minimumIndependentRealAssessments": 2,
+    "automaticResolution": false
+  }
+}

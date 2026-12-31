@@ -1,0 +1,11 @@
+{
+  "criteriaReviewed": false,
+  "metadataSchemaVersion": 1,
+  "minimumMacroF1": 0.8,
+  "requiredDiseaseCodes": ["TOMATO_EARLY_BLIGHT", "POTATO_LATE_BLIGHT"],
+  "minimumRecallByDiseaseCode": {
+    "TOMATO_EARLY_BLIGHT": 0.8,
+    "POTATO_LATE_BLIGHT": 0.8
+  },
+  "note": "Illustrative AgriSense project criteria only. They are not an agronomic, medical, regulatory, or industry guarantee and must be reviewed before use."
+}

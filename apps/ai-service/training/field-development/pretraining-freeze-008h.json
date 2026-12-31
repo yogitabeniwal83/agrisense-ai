@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "frozenBeforeTraining": true,
+  "benchmarkInferencePerformed": false,
+  "developmentManifestSha256": "cbb3688c0cfd608edfa654106edba5bf2b5a26ac7e49b73beeeb9ebc44925dfd",
+  "samplesSha256": "4318a9f5a6770621f45761549847c147e81a303334396fea9578e2cfc9a7a591",
+  "provenanceSha256": "413939c8d9d0a93bf5cdfa39cf2e30179060ddaaaa58e4be9eaedd742fa21be4",
+  "resnetConfigSha256": "086dedb86fb1707ff6dc0243ee13dd5180bf80dadcfee0a9dae509ce3d53c2ab",
+  "mobileNetConfigSha256": "f9725d3375c55e426a7cb8c78bc04ba5d8735510ed6ae36dc85bb6697ae88a87",
+  "selectionPolicySha256": "368a095652e1a60230c5f99dfe011c0573b8da9278a76093858a156ee4698f24",
+  "v2DevelopmentBaselineSha256": "8c609cd23e496fa044e8362c499df018df02c6405ee61f0eda7bcf026f97ac7a",
+  "v3DevelopmentBaselineSha256": "081507b1a33188581e77128d4a4f6f7019d67c833816d84c91d4abfef8630f90",
+  "tomatoBenchmarkManifestSha256": "ff876a49c7408d8633c89c922e4e700fa3414e23c70de243d9d879d0df3bc9cd",
+  "potatoBenchmarkReviewManifestSha256": "38a8b13207660a27ffeafedcaf359d4747ea531dc4a547b6dcfe830a4c35f90e"
+}

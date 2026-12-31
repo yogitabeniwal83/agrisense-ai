@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "status": "AWAITING_HUMAN_PRODUCTION_ACCEPTANCE",
+  "criteriaReviewed": false,
+  "humanApproved": false,
+  "purpose": "Proposed evidence dimensions for a qualified human project owner and agronomic reviewer; these are not approved thresholds.",
+  "evidenceDimensions": [
+    "Potato independent-field Macro F1 and per-class recall",
+    "Tomato independent-field Macro F1 and per-class recall",
+    "critical disease recall",
+    "high-confidence error rate",
+    "low-confidence and rejection behavior",
+    "effective and raw-global crop-confusion behavior",
+    "per-class support",
+    "dataset provenance and annotation quality",
+    "geographic, capture-device, symptom-severity, and lighting diversity",
+    "known unsupported conditions and intended deployment scope"
+  ],
+  "requiredHumanReview": {
+    "fieldDeploymentCriteria": true,
+    "evidence": true,
+    "knownLimitations": true,
+    "intendedScope": true,
+    "qualifiedAgronomicReviewOf008DErrors": true
+  },
+  "proposedSupportedScope": {
+    "crops": {
+      "POTATO": ["HEALTHY", "POTATO_EARLY_BLIGHT", "POTATO_LATE_BLIGHT"],
+      "TOMATO": ["HEALTHY", "TOMATO_EARLY_BLIGHT", "TOMATO_LATE_BLIGHT"]
+    },
+    "explicitlyUnsupported": [
+      "other crops",
+      "other diseases",
+      "mixed infections",
+      "nutrient deficiencies",
+      "pest damage",
+      "universal plant diagnosis"
+    ]
+  },
+  "decision": "DO_NOT_PROMOTE_WITHOUT_EXPLICIT_HUMAN_APPROVAL"
+}

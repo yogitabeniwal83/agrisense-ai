@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "declaredBeforeDecision": true,
+  "allMandatoryGatesMustPass": true,
+  "qualifiedRoles": [
+    "AGRONOMIST",
+    "DOMAIN_EXPERT",
+    "PLANT_PATHOLOGIST"
+  ],
+  "nonQualifyingRoles": [
+    "DATASET_CURATOR",
+    "ENGINEERING_REVIEWER"
+  ],
+  "gates": {
+    "A_ARTIFACT_INTEGRITY": "All frozen model, data, selection, replay, and benchmark hashes match.",
+    "B_REPRODUCIBILITY": "Existing v4 checkpoint/TorchScript repeated replay remains exact.",
+    "C_REVIEW_COMPLETION": "All P0, high-confidence errors, Tomato Healthy errors, representative confusion pairs, and representative correct samples are reviewed.",
+    "D_QUALIFIED_DOMAIN_REVIEW": "Required cases have assessment from an explicitly authorized agronomist, plant pathologist, or domain expert; disagreement is escalated.",
+    "E_TOMATO_SAFETY_PERFORMANCE": "Qualified reviewers explicitly accept or mitigate Tomato Macro F1 0.463214, Healthy recall 0.106061, and 98 high-confidence errors.",
+    "F_POTATO_REGRESSION": "Qualified reviewers explicitly accept or mitigate v4 Macro F1 0.755985 versus v2 0.840378 and review per-sample regressions.",
+    "G_CROSS_CROP_ROBUSTNESS": "Raw cross-crop confusion is reviewed and an explicit acceptable-risk/mitigation decision exists; crop masking alone is insufficient evidence.",
+    "H_RUNTIME_INTEGRATION": "FastAPI and DiseaseAiClient evidence passes and a full authenticated Farmer/Nest/PostgreSQL persistence flow is verified.",
+    "I_ROLLBACK_READINESS": "Production v1 remains available with documented identity/procedure and no rollback-blocking database change.",
+    "J_HUMAN_ACCEPTANCE": "An explicit qualified human production decision approves promotion. Codex approval is prohibited."
+  },
+  "allowedDecisions": [
+    "APPROVED_FOR_PROMOTION",
+    "REVIEW_INCOMPLETE",
+    "REJECTED_FOR_PRODUCTION",
+    "REPRODUCIBILITY_FAILURE"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "status": "BLOCKED",
+  "reason": "No legitimate qualified human review evidence exists.",
+  "mandatoryReviewed": 0,
+  "mandatoryRequired": 501,
+  "auditSampleReviewed": 0,
+  "auditSampleRequired": 9,
+  "productionPromotionAuthorized": false,
+  "nextMilestoneWhenComplete": "Prompt 008M - Production Acceptance Reassessment & Controlled Promotion Gate"
+}

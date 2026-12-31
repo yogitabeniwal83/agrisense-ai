@@ -1,0 +1,3 @@
+# Preserve canonical evidence hashes on Windows and Linux.
+apps/ai-service/training/field-development/**/*.json -text whitespace=cr-at-eol
+apps/ai-service/training/field-development/**/*.md -text whitespace=cr-at-eol

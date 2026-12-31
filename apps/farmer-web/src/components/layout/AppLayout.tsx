@@ -12,6 +12,7 @@ import {
   CloudSun,
   IndianRupee,
   Store,
+  ScanSearch,
 } from 'lucide-react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { queryClient } from '../../lib/query-client';
@@ -26,6 +27,7 @@ const navigation = [
   { to: '/crops', label: 'Crops', icon: Sprout },
   { to: '/weather', label: 'Weather', icon: CloudSun },
   { to: '/market-prices', label: 'Market Prices', icon: Store },
+  { to: '/disease-scanner', label: 'Disease Scanner', icon: ScanSearch },
   { to: '/accounting', label: 'Accounting', icon: IndianRupee },
   { to: '/organization', label: 'Organization', icon: Building2 },
   { to: '/team', label: 'Team', icon: Users },

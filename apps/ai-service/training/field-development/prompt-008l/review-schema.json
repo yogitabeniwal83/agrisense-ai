@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "appendOnly": true,
+  "immutableMachineFields": [
+    "sampleId",
+    "benchmark",
+    "assetReference",
+    "predictionArtifactReference",
+    "crop",
+    "originalGroundTruthClass",
+    "predictedClass",
+    "rawGlobalPredictedClass",
+    "confidence",
+    "correct",
+    "reviewPriority",
+    "severity",
+    "highConfidenceError",
+    "lowConfidence",
+    "rawCropMismatch",
+    "errorCategories"
+  ],
+  "assessmentRequiredFields": [
+    "assessmentId",
+    "caseId",
+    "reviewerId",
+    "reviewerRole",
+    "qualificationStatus",
+    "timestamp",
+    "reviewSource",
+    "importBatch",
+    "visualQuality",
+    "groundTruthAssessment",
+    "reviewerDiagnosis",
+    "modelAssessment",
+    "domainAssessment",
+    "confidenceInReview",
+    "notes",
+    "attestation",
+    "synthetic",
+    "testOnly",
+    "caseEvidenceHash"
+  ],
+  "enums": {
+    "reviewerRole": [
+      "AGRONOMIST",
+      "AUTHORIZED_DOMAIN_EXPERT",
+      "DATASET_CURATOR",
+      "ENGINEERING_REVIEWER",
+      "PLANT_PATHOLOGIST"
+    ],
+    "qualificationStatus": [
+      "NOT_QUALIFIED",
+      "QUALIFICATION_UNVERIFIED",
+      "QUALIFIED_VERIFIED"
+    ],
+    "visualQuality": [
+      "ADEQUATE",
+      "POOR",
+      "UNKNOWN",
+      "UNUSABLE"
+    ],
+    "groundTruthAssessment": [
+      "CONFIRM_ORIGINAL",
+      "INCORRECT_ORIGINAL",
+      "QUESTION_ORIGINAL",
+      "UNABLE_TO_DETERMINE"
+    ],
+    "reviewerDiagnosis": [
+      "AMBIGUOUS",
+      "OTHER",
+      "POTATO_EARLY_BLIGHT",
+      "POTATO_HEALTHY",
+      "POTATO_LATE_BLIGHT",
+      "TOMATO_EARLY_BLIGHT",
+      "TOMATO_HEALTHY",
+      "TOMATO_LATE_BLIGHT",
+      "UNABLE_TO_DETERMINE"
+    ],
+    "modelAssessment": [
+      "MODEL_CORRECT",
+      "MODEL_INCORRECT",
+      "MODEL_PARTIALLY_SUPPORTED",
+      "UNABLE_TO_DETERMINE"
+    ],
+    "domainAssessment": [
+      "DOMAIN_SHIFT_SUSPECTED",
+      "IN_DOMAIN",
+      "OUT_OF_DOMAIN",
+      "UNKNOWN"
+    ],
+    "confidenceInReview": [
+      "HIGH",
+      "LOW",
+      "MEDIUM"
+    ],
+    "caseStatus": [
+      "ADJUDICATED",
+      "DISAGREEMENT",
+      "ESCALATED",
+      "INSUFFICIENT_EVIDENCE",
+      "IN_REVIEW",
+      "PENDING",
+      "REVIEWED"
+    ]
+  },
+  "originalGroundTruthImmutable": true,
+  "reviewCannotRelabelBenchmark": true
+}

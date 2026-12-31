@@ -7,7 +7,9 @@ oriented foundation for three web portals, the core business API, and a separate
 farmer portal now includes secure authentication, user profiles, farmer organizations, team
 invitations, multi-tenant isolation, and database-backed RBAC.
 It also supports farmer profiles, tenant-scoped farms and fields, exact area allocation, and a live
-farmer dashboard.
+farmer dashboard. The Business Portal provides the business workspace foundation. The Admin
+Portal hosts authenticated disease review, assignment, adjudication and progress screens at
+'/ai-governance/disease-review'. Dedicated permissions and separate qualification checks apply.
 
 ## Architecture
 
@@ -92,6 +94,31 @@ configured. See the [market price API](docs/api/market-prices.md),
 [market intelligence rules](docs/api/market-intelligence.md), and
 [market architecture](docs/architecture/market-price-architecture.md).
 
+## Crop disease screening
+
+The farmer portal provides tenant-scoped leaf-image screening at `/disease-scanner`. Images remain
+private behind authenticated API access, scan outcomes retain model/version metadata, and uncertain
+results are never presented as diagnoses. The checked-in deterministic backend is development/CI
+only; production requires a reviewed model artifact and dataset documentation. See the
+[disease detection architecture](docs/architecture/disease-detection.md) and
+[disease detection API](docs/api/disease-detections.md).
+
+### Prompt 008 status
+
+Disease screening and governance are implemented. The approved v1 TorchScript model supports
+Tomato and Potato screening for Healthy, Early Blight and Late Blight. A screening result cannot
+replace an agronomist. Field conditions differ from training images, confidence is uncalibrated,
+and the independent Potato benchmark has no Early Blight positives. v4 remains unapproved.
+The synthetic runtime exercises provide no human evidence. At the last audit, 501 mandatory
+first passes, 130 independent second reviews and nine audit cases remained (509 unique cases).
+Production promotion requires qualified evidence, disagreement resolution and human acceptance.
+
+Model binaries, raw imagery and case-level evidence are local only. For authorized review, install
+the original 008K and 008L evidence at the paths in the API environment template, including the
+matching freezes, policies, audit sample and both manifests. Verify checksums and restart the API.
+Without the package, manifest-dependent requests fail closed. Keep local evidence tests separate
+from source-only CI. See [model lifecycle](docs/architecture/disease-model-lifecycle.md).
+
 ## Prerequisites
 
 - Node.js 20 or newer (Node.js 22 recommended)
@@ -114,7 +141,7 @@ pnpm install
 
 ## Environment setup
 
-Copy the root and application example files without committing the resulting secrets:
+For a new checkout only, copy the templates below. Never overwrite existing private files.
 
 ```bash
 cp .env.example .env
@@ -124,8 +151,13 @@ cp apps/admin-web/.env.example apps/admin-web/.env
 cp apps/api/.env.example apps/api/.env
 ```
 
-The checked-in defaults are suitable only for local development. Never put credentials in example
-files or source code.
+Fill in the blank secrets privately. Set DATABASE_URL in the root and apps/api environment files
+using the form `postgresql://<user>:<encoded-password>@<host>:<port>/<database>`. Encode the
+username and password separately. Use distinct random JWT_ACCESS_SECRET and JWT_REFRESH_SECRET
+values. Set the same private AI_INTERNAL_TOKEN in NestJS and the FastAPI process. Never put
+secrets in VITE_ variables. Set each portal's VITE_API_BASE_URL to http://localhost:4100/api/v1.
+For single-package startup run `npm run dev` in the chosen app directory after workspace setup.
+Use one launcher per port.
 
 ## Running with pnpm
 
@@ -135,7 +167,11 @@ Start all JavaScript/TypeScript applications:
 pnpm dev
 ```
 
-Start the AI service separately:
+Start the AI service separately with its environment loaded. Use APP_ENV=development and
+DISEASE_MODEL_BACKEND=mock for local fixtures only. For the authorized v1 service install
+requirements-inference.txt as well, set DISEASE_MODEL_BACKEND=torchscript and point
+DISEASE_MODEL_PATH and DISEASE_MODEL_METADATA_PATH to the verified model and metadata.
+Check /ready for the expected identity.
 
 ```bash
 cd apps/ai-service
@@ -148,23 +184,26 @@ uvicorn app.main:app --reload --port 8000
 
 ## Running with Docker
 
+Set POSTGRES_USER and POSTGRES_PASSWORD privately for the Compose database. For an existing
+volume these settings must match the actual role. Changing them alone cannot rotate a password.
+DOCKER_DATABASE_URL explicitly selects the container API target. For Docker Desktop use
+host.docker.internal and the authoritative server port if reachable. For a new isolated Compose
+stack use the postgres service on its internal port 5432. Configure the root JWT and AI secrets.
+Use the Docker and native launch modes separately to prevent port conflicts.
+
 ```bash
 docker compose up --build
 ```
 
-Stop the stack with `docker compose down`. Add `--volumes` only when you intentionally want to erase
-the local PostgreSQL and Redis data volumes.
+Stop services with `docker compose stop`. Preserve the database volumes.
 
 ## Database setup
 
-The local database URL defaults to:
-
-```text
-postgresql://postgres:postgres@localhost:5432/agrisense
-```
-
-Start PostgreSQL, apply the checked-in authentication migration, then seed the RBAC catalog.
-The farm-domain migration preserves existing authentication and organization data.
+In the consolidated local deployment PostgreSQL 5432 is authoritative. Compose PostgreSQL
+is bound to loopback 5433 as a fallback. Do not run migrations, tests or seeds against the
+fallback. For a fresh database, generate Prisma Client, apply checked-in migrations using
+`pnpm prisma:deploy` and run `pnpm prisma:seed` once. Verify the target before running commands.
+For an existing installation check `pnpm --filter @agrisense/api exec prisma migrate status` first.
 
 ## Prisma
 
@@ -186,6 +225,12 @@ administrator is intentionally required. The normal farmer registration flow nev
 administrator.
 
 ## Testing
+
+Use a separate, migrated and seeded test database. Export its DATABASE_URL and disposable JWT
+secrets in the test process before starting integration tests. Never target development or
+fallback data. Run pytest from apps/ai-service. Frozen evidence tests require the authorized
+local manifests, datasets and models. Use `pytest -m "not local_evidence"` in a source-only checkout.
+Run `pytest` without exclusions on the authorized validation machine.
 
 ```bash
 pnpm test

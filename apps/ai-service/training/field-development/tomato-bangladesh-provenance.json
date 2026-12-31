@@ -1,0 +1,30 @@
+{
+  "name": "Tomato Leaf Disease Classification Dataset",
+  "version": "2",
+  "doi": "10.17632/jttrv2w27r.2",
+  "source": "https://data.mendeley.com/datasets/jttrv2w27r/2",
+  "distributionApi": "https://data.mendeley.com/public-api/datasets/jttrv2w27r",
+  "downloadDate": "2026-10-30",
+  "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "licenseReference": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Rachin, Nure Alam Siddiki; Likhon, Nasim Mahmud (2025), Tomato Leaf Disease Classification Dataset, Mendeley Data, V2, doi:10.17632/jttrv2w27r.2",
+  "permittedUse": "Training, evaluation, sharing, and adaptation are permitted with attribution under CC BY 4.0.",
+  "modificationRequirements": "Credit the authors, link the license, and indicate changes.",
+  "redistributionRestrictions": "Redistribution is permitted under CC BY 4.0 subject to attribution and any identified third-party rights.",
+  "captureContext": "2,995 high-resolution images captured in agricultural regions of Bangladesh from 10-20 March 2025 under diverse field conditions, growth stages, and disease severities.",
+  "annotationSource": "Official Mendeley V2 named folders and source-documented category counts.",
+  "documentedClassFolders": {
+    "Healthy": {"className": "Tomato___healthy", "cropCode": "TOMATO"},
+    "Early Blight": {"className": "Tomato___Early_blight", "cropCode": "TOMATO"},
+    "Late Blight": {"className": "Tomato___Late_blight", "cropCode": "TOMATO"}
+  },
+  "expectedSourceCounts": {
+    "Healthy": 380,
+    "Early Blight": 524,
+    "Late Blight": 112
+  },
+  "reviewStatus": "PENDING_FILE_LEVEL_INTEGRITY_AND_LEAKAGE_AUDIT",
+  "provenanceReviewed": true,
+  "licenseReviewed": true,
+  "classMappingReviewed": true
+}

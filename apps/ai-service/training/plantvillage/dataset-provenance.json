@@ -1,0 +1,35 @@
+{
+  "name": "PlantVillage",
+  "source": "https://huggingface.co/datasets/mohanty/PlantVillage",
+  "sourceRepository": "https://github.com/spMohanty/PlantVillage-Dataset",
+  "version": "Hugging Face revision 9e97599868962bd0079b8db4b7f1efa9185fa1e7",
+  "downloadDate": "2026-10-17",
+  "license": "Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "attribution": "PlantVillage dataset by David Hughes and Marcel Salathe, distributed by Sharada P. Mohanty; cite Mohanty, Hughes, and Salathe (2016).",
+  "attributionRequirements": "Give appropriate credit, provide a link to CC BY-SA 3.0, indicate changes, and distribute adaptations under the same or a compatible license.",
+  "permittedUse": "Use, sharing, and adaptation are permitted subject to CC BY-SA 3.0 terms.",
+  "commercialUseStatus": "Permitted by CC BY-SA 3.0 subject to attribution and ShareAlike conditions.",
+  "modificationPermissions": "Adaptation and transformation are permitted subject to attribution and ShareAlike conditions.",
+  "redistributionConditions": "Redistributions require attribution, a license link, indication of changes, and ShareAlike licensing for adaptations.",
+  "citation": "Mohanty, S. P., Hughes, D. P., and Salathe, M. (2016). Using Deep Learning for Image-Based Plant Disease Detection. Frontiers in Plant Science 7:1419. doi:10.3389/fpls.2016.01419",
+  "reviewStatus": "APPROVED_FOR_PROJECT_EVALUATION",
+  "cropClasses": ["TOMATO", "POTATO"],
+  "diseaseClasses": [
+    "HEALTHY",
+    "TOMATO_EARLY_BLIGHT",
+    "TOMATO_LATE_BLIGHT",
+    "POTATO_EARLY_BLIGHT",
+    "POTATO_LATE_BLIGHT"
+  ],
+  "limitations": [
+    "Images were collected under controlled conditions and do not establish performance on farmer field images.",
+    "Field lighting, clutter, camera differences, partial leaves, multiple leaves, early symptoms, and visually similar diseases may cause domain shift.",
+    "The selected subset uses only original color images; segmented, grayscale, and augmented variants are excluded.",
+    "External field validation is required before relying on predictions for high-stakes agronomic decisions."
+  ],
+  "provenanceReviewed": true,
+  "licenseReviewed": true,
+  "reviewedBy": "AgriSense engineering dataset review",
+  "reviewedAt": "2026-10-17"
+}

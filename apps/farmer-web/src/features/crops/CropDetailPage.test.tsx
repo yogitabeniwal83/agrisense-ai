@@ -29,6 +29,9 @@ vi.mock('../market-prices/MarketCycleCard', () => ({
 vi.mock('../accounting/AccountingSummaryCard', () => ({
   AccountingSummaryCard: () => <div>Crop profitability summary</div>,
 }));
+vi.mock('../disease-detection/CropDiseaseCard', () => ({
+  CropDiseaseCard: () => <div data-testid="crop-disease-card" />,
+}));
 
 const mutate = vi.fn();
 const failMutate = vi.fn();

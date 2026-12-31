@@ -1,0 +1,58 @@
+{
+  "classes": [
+    {
+      "sourceClassName": "Tomato___healthy",
+      "className": "Tomato___healthy",
+      "cropCode": "TOMATO",
+      "diseaseCode": "HEALTHY",
+      "diseaseName": "Healthy leaf",
+      "isHealthy": true,
+      "reviewedKnowledge": true
+    },
+    {
+      "sourceClassName": "Tomato___Early_blight",
+      "className": "Tomato___Early_blight",
+      "cropCode": "TOMATO",
+      "diseaseCode": "TOMATO_EARLY_BLIGHT",
+      "diseaseName": "Early blight",
+      "isHealthy": false,
+      "reviewedKnowledge": true
+    },
+    {
+      "sourceClassName": "Tomato___Late_blight",
+      "className": "Tomato___Late_blight",
+      "cropCode": "TOMATO",
+      "diseaseCode": "TOMATO_LATE_BLIGHT",
+      "diseaseName": "Late blight",
+      "isHealthy": false,
+      "reviewedKnowledge": false
+    },
+    {
+      "sourceClassName": "Potato___healthy",
+      "className": "Potato___healthy",
+      "cropCode": "POTATO",
+      "diseaseCode": "HEALTHY",
+      "diseaseName": "Healthy leaf",
+      "isHealthy": true,
+      "reviewedKnowledge": true
+    },
+    {
+      "sourceClassName": "Potato___Early_blight",
+      "className": "Potato___Early_blight",
+      "cropCode": "POTATO",
+      "diseaseCode": "POTATO_EARLY_BLIGHT",
+      "diseaseName": "Early blight",
+      "isHealthy": false,
+      "reviewedKnowledge": false
+    },
+    {
+      "sourceClassName": "Potato___Late_blight",
+      "className": "Potato___Late_blight",
+      "cropCode": "POTATO",
+      "diseaseCode": "POTATO_LATE_BLIGHT",
+      "diseaseName": "Late blight",
+      "isHealthy": false,
+      "reviewedKnowledge": true
+    }
+  ]
+}

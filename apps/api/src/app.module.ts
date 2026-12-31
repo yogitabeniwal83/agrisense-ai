@@ -10,6 +10,8 @@ import emailConfig from './config/email.config';
 import redisConfig from './config/redis.config';
 import weatherConfig from './config/weather.config';
 import marketConfig from './config/market.config';
+import diseaseConfig from './config/disease.config';
+import aiGovernanceConfig from './config/ai-governance.config';
 import { PrismaModule } from './database/prisma/prisma.module';
 import { HealthModule } from './modules/health/health.module';
 import { AuditModule } from './modules/audit/audit.module';
@@ -30,6 +32,8 @@ import { CropActivitiesModule } from './modules/crop-activities/crop-activities.
 import { WeatherModule } from './modules/weather/weather.module';
 import { AccountingModule } from './modules/accounting/accounting.module';
 import { MarketPricesModule } from './modules/market-prices/market-prices.module';
+import { DiseaseDetectionsModule } from './modules/disease-detections/disease-detections.module';
+import { AiGovernanceDiseaseReviewsModule } from './modules/ai-governance-disease-reviews/ai-governance-disease-reviews.module';
 
 @Module({
   imports: [
@@ -45,6 +49,8 @@ import { MarketPricesModule } from './modules/market-prices/market-prices.module
         redisConfig,
         weatherConfig,
         marketConfig,
+        diseaseConfig,
+        aiGovernanceConfig,
       ],
       validate: validateEnvironment,
     }),
@@ -66,6 +72,8 @@ import { MarketPricesModule } from './modules/market-prices/market-prices.module
     WeatherModule,
     AccountingModule,
     MarketPricesModule,
+    DiseaseDetectionsModule,
+    AiGovernanceDiseaseReviewsModule,
     HealthModule,
   ],
   providers: [

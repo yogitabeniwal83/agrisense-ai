@@ -1,0 +1,46 @@
+{
+  "name": "Tomato Leaf Disease Classification Dataset in Pakistan",
+  "version": "2",
+  "doi": "10.17632/3mbnb82mxd.2",
+  "source": "https://data.mendeley.com/datasets/3mbnb82mxd/2",
+  "distributionFile": "Tomato_Leaf_Disease_Dataset_Pakistan.zip",
+  "distributionFileId": "4844fda3-b66b-4b2a-bd83-775c0da974ea",
+  "distributionSha256": "2a2b36a8f972337f6d0e95e436835e55ffee5291fa07277157b40f0441f42f50",
+  "distributionSizeBytes": 726457628,
+  "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "licenseReference": "https://creativecommons.org/licenses/by/4.0/",
+  "permittedUse": "Sharing and adaptation, including evaluation, are permitted with attribution under CC BY 4.0.",
+  "attributionRequirements": "Credit the contributors, link the license, and indicate changes; do not imply endorsement.",
+  "modificationPermissions": "Permitted under CC BY 4.0 with attribution and change notice.",
+  "redistributionRestrictions": "Redistribution is permitted under CC BY 4.0, subject to third-party rights identified by the source.",
+  "citation": "Malik, Mohammad Naeem; Ali, Syed Hashir; Ali, Hamid (2026), Tomato Leaf Disease Classification Dataset in Pakistan, Mendeley Data, V2, doi: 10.17632/3mbnb82mxd.2",
+  "downloadDate": "2026-10-30",
+  "captureContext": "The distribution contains 830 original raw smartphone images acquired in real agricultural fields in Pakistan under natural light and without controlled backgrounds, plus a separate 7,200-image augmented derivative. Prompt 008F evaluates only the raw originals.",
+  "evaluatedDistributionPath": "Tomato Dataset/Dataset (raw)",
+  "augmentedImagesExcluded": true,
+  "annotationSource": "Source-provided named class folders; the publisher states images were manually labeled from visible symptoms and contributor Hamid Ali performed annotation and label verification.",
+  "annotationLimitation": "The source does not state that a plant pathologist or laboratory diagnostic test verified labels; this limits clinical confidence and must be considered during human acceptance.",
+  "documentedClassFolders": {
+    "Tomato_Healthy_leaf": {
+      "className": "Tomato___healthy",
+      "diseaseCode": "HEALTHY"
+    },
+    "Tomato_Early_blight_leaf": {
+      "className": "Tomato___Early_blight",
+      "diseaseCode": "TOMATO_EARLY_BLIGHT"
+    },
+    "Tomato_leaf_late_blight": {
+      "className": "Tomato___Late_blight",
+      "diseaseCode": "TOMATO_LATE_BLIGHT"
+    }
+  },
+  "excludedSourceClasses": [
+    "Tomato_Septoria_leaf_spot",
+    "Tomato_mold_leaf",
+    "Tomato_leaf_yellow_curl_virus"
+  ],
+  "reviewStatus": "APPROVED_FOR_INDEPENDENT_PROMPT_008F_VALIDATION_ONLY",
+  "provenanceReviewed": true,
+  "licenseReviewed": true,
+  "groundTruthMappingReviewed": true
+}

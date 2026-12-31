@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "declaredBeforeTraining": true,
+  "developmentDataOnly": true,
+  "primaryMetric": "balancedFieldCropMacroF1",
+  "secondaryMetric": "balancedCropMacroF1",
+  "tieBreaker": "lower raw crop mismatch rate",
+  "samplingStrategy": "source-crop-class-balanced weighted sampling with replacement",
+  "loss": "unweighted cross-entropy after balanced sampling",
+  "baseline": {
+    "v2": {
+      "balancedCropMacroF1": 0.890892,
+      "balancedFieldCropMacroF1": 0.522996,
+      "tomatoMacroF1": 0.794522,
+      "potatoMacroF1": 0.987262,
+      "fieldTomatoMacroF1": 0.062706,
+      "fieldPotatoMacroF1": 0.983286
+    },
+    "v3": {
+      "balancedCropMacroF1": 0.962318,
+      "balancedFieldCropMacroF1": 0.831662,
+      "tomatoMacroF1": 0.943661,
+      "potatoMacroF1": 0.980976,
+      "fieldTomatoMacroF1": 0.696701,
+      "fieldPotatoMacroF1": 0.966623
+    }
+  },
+  "guardrails": {
+    "minimumBalancedFieldCropMacroF1": 0.836662,
+    "minimumBalancedCropMacroF1": 0.957318,
+    "minimumTomatoMacroF1": 0.933661,
+    "minimumPotatoMacroF1": 0.977262,
+    "minimumFieldTomatoMacroF1": 0.686701,
+    "minimumFieldPotatoMacroF1": 0.973286,
+    "maximumRawCropMismatchRate": 0.01
+  },
+  "selectionRule": "Reject any experiment failing any guardrail. Among eligible experiments, select highest balancedFieldCropMacroF1, then balancedCropMacroF1, then lower raw crop mismatch rate.",
+  "benchmarkInferenceUsed": false,
+  "benchmarkMetricsUsedForSelection": false
+}

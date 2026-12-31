@@ -1,0 +1,17 @@
+{
+  "passed": false,
+  "criteriaReviewed": false,
+  "result": "V4 CANDIDATE - HUMAN REVIEW REQUIRED",
+  "failures": [
+    "Prompt 008J development selection cannot grant production approval."
+  ],
+  "criteria": {
+    "name": "PROMPT 008J CANDIDATE FREEZE",
+    "selectedExperiment": "resnet18",
+    "selectionResultSha256": "c4f1ff003adc0392f567bb0f3f4f6675855602fc4ee998c855acff483a17f432",
+    "selectedDevelopmentMetricsSha256": "400bed0f149f97ad2f732ebf76f96286250e8f297546ffa2c7a494d7d6cc6c68",
+    "selectedCheckpointSha256": "c434c8b285538c1b858c5a0e88fef8db4be02b27e2df2c3423521736bf94263d",
+    "benchmarkInferenceUsedForSelection": false,
+    "note": "Production acceptance remains a separate explicit human milestone."
+  }
+}

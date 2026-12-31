@@ -9,8 +9,16 @@ coverage/
 
 # Environment and secrets (examples remain committed)
 .env
-.env.local
-.env.*.local
+.env.*
+*.env
+*.env.*
+.envrc
+*.pem
+*.pfx
+*.p12
+*.key
+.pgpass
+pgpass.conf
 !.env.example
 !**/.env.example
 
@@ -39,8 +47,54 @@ Thumbs.db
 # Machine learning data and artifacts
 apps/ai-service/datasets/*
 !apps/ai-service/datasets/README.md
+apps/ai-service/training/runs/
+apps/ai-service/models/
 *.ckpt
 *.h5
 *.onnx
 *.pt
 *.pth
+
+# Private databases, storage and operational records
+*.dump
+*.backup
+*.bak
+*.sql.gz
+*.sql.bz2
+*.sqlite*
+*.db
+database-backups/
+backups/
+uploads/
+accounting-attachments/
+disease-images/
+reviewer-documents/
+qualification-documents/
+private/
+*.jsonl
+*.ndjson
+playwright-report/
+test-results/
+htmlcov/
+.coverage
+*.tmp.*
+*.safetensors
+*.tflite
+*.keras
+*.joblib
+*.pkl
+*.npz
+*.npy
+*.pt.*
+*.tar.gz
+*.zip
+# Keep case-level and machine-local evidence out of public checkouts.
+apps/ai-service/training/field-development/prompt-008k/review-manifest.json
+apps/ai-service/training/field-development/prompt-008k/review-queue.json
+apps/ai-service/training/field-development/prompt-008l/*-review.json
+apps/ai-service/training/field-development/prompt-008l/review-package-manifest.json
+apps/ai-service/training/field-development/prompt-008l/audit-sample.json
+apps/ai-service/training/field-development/prompt-008l/human-evidence-snapshot.json
+apps/ai-service/training/field-development/prompt-008m/*.json
+apps/ai-service/training/field-development/prompt-008n/*.json
+apps/ai-service/training/field-development/prompt-008n/git-final-status.md

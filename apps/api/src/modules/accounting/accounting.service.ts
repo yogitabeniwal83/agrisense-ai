@@ -594,7 +594,16 @@ export class AccountingService {
         'FINANCIAL_ATTACHMENT_NOT_FOUND',
         HttpStatus.NOT_FOUND,
       );
-    return { ...item, content: await this.storage.read(item.storageKey) };
+    try {
+      return { ...item, content: await this.storage.read(item.storageKey) };
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+      throw new ApiException(
+        'Attachment not found',
+        'FINANCIAL_ATTACHMENT_NOT_FOUND',
+        HttpStatus.NOT_FOUND,
+      );
+    }
   }
 
   async deleteAttachment(context: AuthContext, attachmentId: string) {

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "frozenBeforeDecision": true,
+  "rules": {
+    "CRITICAL": "Raw cross-crop prediction, or high-confidence Healthy\u2194disease error.",
+    "HIGH": "Other high-confidence wrong class.",
+    "MEDIUM": "Incorrect prediction below the high-confidence threshold.",
+    "LOW": "Low-confidence correct case already suitable for escalation.",
+    "AUDIT": "Representative correct prediction."
+  },
+  "agriculturalDecisionSupportOnly": true
+}

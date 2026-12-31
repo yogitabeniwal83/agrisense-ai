@@ -1,0 +1,7 @@
+{
+  "passed": false,
+  "criteriaReviewed": false,
+  "result": "V3 CANDIDATE - HUMAN REVIEW REQUIRED",
+  "failures": ["Prompt 008G produces development evidence only and cannot grant production approval."],
+  "criteria": {"name": "PROMPT 008G CANDIDATE FREEZE", "note": "Selection precedes frozen benchmark access; production acceptance remains a separate human gate."}
+}

@@ -1,0 +1,15 @@
+{
+  "criteriaReviewed": true,
+  "reviewedBy": "AgriSense project owner",
+  "reviewPurpose": "AgriSense v1 internal model acceptance",
+  "reviewedAt": "2026-10-25",
+  "metadataSchemaVersion": 1,
+  "minimumMacroF1": 0.9,
+  "requiredDiseaseCodes": ["TOMATO_EARLY_BLIGHT", "POTATO_LATE_BLIGHT"],
+  "minimumRecallByDiseaseCode": {
+    "TOMATO_EARLY_BLIGHT": 0.9,
+    "POTATO_LATE_BLIGHT": 0.9
+  },
+  "name": "PROJECT ACCEPTANCE CRITERIA",
+  "note": "Reviewed AgriSense v1 internal project criteria for the documented held-out PlantVillage subset. These are not agronomic, medical, regulatory, or industry standards. Passing them does not establish equivalent performance on farmer field images or replace external field validation."
+}

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-11T00:00:00Z",
+  "realAssignments": 0,
+  "realQualifiedAssessments": 0,
+  "realAdjudications": 0,
+  "fabricatedEvidenceCreated": false,
+  "note": "Portal implementation does not create operational assignments or human evidence automatically."
+}

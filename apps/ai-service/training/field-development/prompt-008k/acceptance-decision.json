@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "acceptancePolicySha256": "dba0f6895ec198bb8ca49f3917eaefadb0aafd19a97438e617dc60187c22bd2c",
+  "decision": "REVIEW_INCOMPLETE",
+  "productionModel": "v1",
+  "v4ProductionApproved": false,
+  "explicitHumanApprovalPresent": false,
+  "qualifiedReviewerEvidencePresent": false,
+  "gates": {
+    "A_ARTIFACT_INTEGRITY": {
+      "status": "PASS",
+      "evidence": "All frozen input hashes matched."
+    },
+    "B_REPRODUCIBILITY": {
+      "status": "PASS",
+      "evidence": "Prompt 008J replay hashes matched with zero logit divergence."
+    },
+    "C_REVIEW_COMPLETION": {
+      "status": "BLOCKED",
+      "evidence": "0 of 501 mandatory cases reviewed."
+    },
+    "D_QUALIFIED_DOMAIN_REVIEW": {
+      "status": "BLOCKED",
+      "evidence": "No qualified agronomist/plant-pathologist/domain-expert assessment exists."
+    },
+    "E_TOMATO_SAFETY_PERFORMANCE": {
+      "status": "BLOCKED",
+      "evidence": "Macro F1 0.463214, Healthy recall 0.106061, and 98 high-confidence errors require qualified review."
+    },
+    "F_POTATO_REGRESSION": {
+      "status": "BLOCKED",
+      "evidence": "v4 0.755985 remains below v2 0.840378; per-sample regressions require review."
+    },
+    "G_CROSS_CROP_ROBUSTNESS": {
+      "status": "BLOCKED",
+      "evidence": "Raw cross-crop mismatches remain high despite crop masking."
+    },
+    "H_RUNTIME_INTEGRATION": {
+      "status": "BLOCKED",
+      "evidence": "FastAPI/DiseaseAiClient passed; authenticated Farmer/Nest/PostgreSQL persistence was not manually verified."
+    },
+    "I_ROLLBACK_READINESS": {
+      "status": "PASS",
+      "evidence": "Production v1 artifact is available and unchanged; no model-specific database migration blocks rollback."
+    },
+    "J_HUMAN_ACCEPTANCE": {
+      "status": "BLOCKED",
+      "evidence": "No explicit qualified human production decision exists."
+    }
+  },
+  "automaticPromotionPerformed": false
+}

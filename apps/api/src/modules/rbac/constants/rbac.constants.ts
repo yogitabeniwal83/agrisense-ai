@@ -6,6 +6,8 @@ export const ROLE_CODES = {
   FARM_STAFF: 'FARM_STAFF',
   BUSINESS_OWNER: 'BUSINESS_OWNER',
   BUSINESS_STAFF: 'BUSINESS_STAFF',
+  AI_GOVERNANCE_ADMIN: 'AI_GOVERNANCE_ADMIN',
+  AI_REVIEWER: 'AI_REVIEWER',
 } as const;
 
 export const PERMISSION_CODES = {
@@ -54,6 +56,15 @@ export const PERMISSION_CODES = {
   MARKET_INTELLIGENCE_READ: 'market_intelligence.read',
   MARKET_ALERT_READ: 'market_alert.read',
   MARKET_ALERT_MANAGE: 'market_alert.manage',
+  DISEASE_DETECTION_READ: 'disease_detection.read',
+  DISEASE_DETECTION_CREATE: 'disease_detection.create',
+  DISEASE_DETECTION_DELETE: 'disease_detection.delete',
+  AI_REVIEW_CASE_READ: 'ai_review.case.read',
+  AI_REVIEW_SUBMIT: 'ai_review.submit',
+  AI_REVIEW_ASSIGNMENT_MANAGE: 'ai_review.assignment.manage',
+  AI_REVIEW_ADJUDICATE: 'ai_review.adjudicate',
+  AI_REVIEW_QUALIFICATION_MANAGE: 'ai_review.qualification.manage',
+  AI_REVIEW_AUDIT_READ: 'ai_review.audit.read',
 } as const;
 
 export type RoleCode = (typeof ROLE_CODES)[keyof typeof ROLE_CODES];
@@ -66,6 +77,17 @@ export const FARMER_ASSIGNABLE_ROLES: RoleCode[] = [
 ];
 
 const allPermissions = Object.values(PERMISSION_CODES);
+const governancePermissions: PermissionCode[] = [
+  PERMISSION_CODES.AI_REVIEW_CASE_READ,
+  PERMISSION_CODES.AI_REVIEW_SUBMIT,
+  PERMISSION_CODES.AI_REVIEW_ASSIGNMENT_MANAGE,
+  PERMISSION_CODES.AI_REVIEW_ADJUDICATE,
+  PERMISSION_CODES.AI_REVIEW_QUALIFICATION_MANAGE,
+  PERMISSION_CODES.AI_REVIEW_AUDIT_READ,
+];
+const operationalPermissions = allPermissions.filter(
+  (permission) => !governancePermissions.includes(permission),
+);
 
 export const ROLE_DEFINITIONS: Array<{
   code: RoleCode;
@@ -83,13 +105,13 @@ export const ROLE_DEFINITIONS: Array<{
     code: ROLE_CODES.ORGANIZATION_OWNER,
     name: 'Organization Owner',
     description: 'Owns and manages a farmer organization.',
-    permissions: allPermissions,
+    permissions: operationalPermissions,
   },
   {
     code: ROLE_CODES.ORGANIZATION_ADMIN,
     name: 'Organization Admin',
     description: 'Administers organization members and operational data.',
-    permissions: allPermissions,
+    permissions: operationalPermissions,
   },
   {
     code: ROLE_CODES.FARM_MANAGER,
@@ -132,6 +154,9 @@ export const ROLE_DEFINITIONS: Array<{
       PERMISSION_CODES.MARKET_INTELLIGENCE_READ,
       PERMISSION_CODES.MARKET_ALERT_READ,
       PERMISSION_CODES.MARKET_ALERT_MANAGE,
+      PERMISSION_CODES.DISEASE_DETECTION_READ,
+      PERMISSION_CODES.DISEASE_DETECTION_CREATE,
+      PERMISSION_CODES.DISEASE_DETECTION_DELETE,
     ],
   },
   {
@@ -158,6 +183,8 @@ export const ROLE_DEFINITIONS: Array<{
       PERMISSION_CODES.MARKET_PRICE_HISTORY_READ,
       PERMISSION_CODES.MARKET_INTELLIGENCE_READ,
       PERMISSION_CODES.MARKET_ALERT_READ,
+      PERMISSION_CODES.DISEASE_DETECTION_READ,
+      PERMISSION_CODES.DISEASE_DETECTION_CREATE,
     ],
   },
   {
@@ -183,6 +210,27 @@ export const ROLE_DEFINITIONS: Array<{
       PERMISSION_CODES.ORGANIZATION_READ,
       PERMISSION_CODES.PROFILE_READ,
       PERMISSION_CODES.PROFILE_UPDATE,
+    ],
+  },
+  {
+    code: ROLE_CODES.AI_GOVERNANCE_ADMIN,
+    name: 'AI Governance Admin',
+    description: 'Verifies reviewers, assigns frozen cases, audits evidence, and adjudicates.',
+    permissions: [
+      PERMISSION_CODES.PROFILE_READ,
+      PERMISSION_CODES.PROFILE_UPDATE,
+      ...governancePermissions,
+    ],
+  },
+  {
+    code: ROLE_CODES.AI_REVIEWER,
+    name: 'AI Disease Reviewer',
+    description: 'Least-privilege access to assigned blinded disease review cases.',
+    permissions: [
+      PERMISSION_CODES.PROFILE_READ,
+      PERMISSION_CODES.PROFILE_UPDATE,
+      PERMISSION_CODES.AI_REVIEW_CASE_READ,
+      PERMISSION_CODES.AI_REVIEW_SUBMIT,
     ],
   },
 ];

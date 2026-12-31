@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "publicAccess": false,
+  "portal": "apps/admin-web",
+  "qualifiedRoles": ["AGRONOMIST", "PLANT_PATHOLOGIST", "AUTHORIZED_DOMAIN_EXPERT"],
+  "nonQualifiedRoles": ["DATASET_CURATOR", "ENGINEERING_REVIEWER"],
+  "qualificationRequirements": [
+    "verified identity",
+    "institutional affiliation",
+    "evidence reference",
+    "verification authority",
+    "verified timestamp",
+    "active status"
+  ],
+  "qualificationAuthority": "AI_GOVERNANCE_ADMIN",
+  "selfQualificationAllowed": false,
+  "reviewerLeastPrivilegeRole": "AI_REVIEWER",
+  "assignmentRequiredForCaseAndImage": true,
+  "crossOrganizationAccess": false,
+  "publicBenchmarkUrls": false,
+  "farmerUploadsExposed": false
+}

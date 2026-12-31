@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "adapter": "training.prompt_008o",
+  "canonicalValidator": "training.prompt_008l",
+  "emptyExportValid": true,
+  "syntheticExcludedFromRealCoverage": true,
+  "invalidSchemaFailsClosed": true,
+  "frozenEvidenceModified": false,
+  "focusedAdapterTests": 3,
+  "focusedAdapterResult": "PASS"
+}

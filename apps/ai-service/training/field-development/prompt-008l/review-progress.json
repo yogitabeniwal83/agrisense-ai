@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "totalCases": 780,
+  "mandatoryCases": 501,
+  "auditCases": 9,
+  "statuses": {
+    "ADJUDICATED": 0,
+    "DISAGREEMENT": 0,
+    "ESCALATED": 0,
+    "INSUFFICIENT_EVIDENCE": 0,
+    "IN_REVIEW": 0,
+    "PENDING": 780,
+    "REVIEWED": 0
+  },
+  "qualifiedFirstPassCount": 0,
+  "qualifiedSecondReviewCount": 0,
+  "qualifiedAdjudicatedCount": 0,
+  "mandatoryCompletionPercent": 0.0,
+  "p0CompletionPercent": 0.0,
+  "p1CompletionPercent": 0.0,
+  "tomatoHealthyMandatoryCompletionPercent": 0.0,
+  "potatoRegressionCompletionPercent": 0.0,
+  "auditCompletionPercent": 0.0,
+  "realHumanAssessments": 0,
+  "syntheticTestAssessments": 0,
+  "syntheticCountsTowardCoverage": false
+}

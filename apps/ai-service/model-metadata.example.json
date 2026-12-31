@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "modelName": "reviewed-disease-model",
+  "modelVersion": "replace-with-version",
+  "architecture": "resnet18",
+  "createdAt": "REPLACE_WITH_ISO_8601_TIMESTAMP",
+  "input": {
+    "width": 224,
+    "height": 224,
+    "colorMode": "RGB",
+    "resizeMode": "center-crop",
+    "mean": [0.485, 0.456, 0.406],
+    "std": [0.229, 0.224, 0.225]
+  },
+  "classes": [
+    {
+      "className": "Tomato___healthy",
+      "diseaseCode": "HEALTHY",
+      "diseaseName": "Healthy leaf",
+      "isHealthy": true,
+      "cropCode": "TOMATO"
+    },
+    {
+      "className": "Tomato___Early_blight",
+      "diseaseCode": "TOMATO_EARLY_BLIGHT",
+      "diseaseName": "Early blight",
+      "isHealthy": false,
+      "cropCode": "TOMATO"
+    },
+    {
+      "className": "Potato___Late_blight",
+      "diseaseCode": "POTATO_LATE_BLIGHT",
+      "diseaseName": "Late blight",
+      "isHealthy": false,
+      "cropCode": "POTATO"
+    }
+  ],
+  "dataset": {
+    "name": "REPLACE_WITH_REVIEWED_DATASET_NAME",
+    "version": "REPLACE_WITH_DATASET_VERSION",
+    "source": "REPLACE_WITH_DATASET_SOURCE",
+    "license": "REPLACE_WITH_VERIFIED_LICENSE",
+    "provenanceReviewed": false,
+    "licenseReviewed": false,
+    "manifestSha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "training": {
+    "configSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "checkpointEpoch": 0,
+    "validationMacroF1": 0
+  },
+  "evaluation": {
+    "metricsSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "testSampleCount": 0,
+    "macroF1": 0
+  },
+  "artifact": {
+    "format": "torchscript",
+    "outputContract": "classification-logits-v1",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "productionApproved": false,
+  "acceptanceGate": {
+    "passed": false,
+    "criteriaReviewed": false,
+    "result": "MODEL NOT APPROVED FOR PRODUCTION",
+    "failures": ["Example metadata is not a deployable model package"]
+  }
+}

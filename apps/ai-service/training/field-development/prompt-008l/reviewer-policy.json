@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "qualifiedRoles": [
+    "AGRONOMIST",
+    "AUTHORIZED_DOMAIN_EXPERT",
+    "PLANT_PATHOLOGIST"
+  ],
+  "nonQualifyingRoles": [
+    "DATASET_CURATOR",
+    "ENGINEERING_REVIEWER"
+  ],
+  "qualificationStatuses": [
+    "NOT_QUALIFIED",
+    "QUALIFICATION_UNVERIFIED",
+    "QUALIFIED_VERIFIED"
+  ],
+  "qualificationRule": "A production-qualified assessment requires an allowed qualified role, QUALIFIED_VERIFIED status, reviewer ID, authority, attestation, and timestamp.",
+  "unverifiedRule": "QUALIFICATION_UNVERIFIED evidence is preserved but never satisfies a qualified-review gate.",
+  "minimumPersonalData": [
+    "reviewerId",
+    "reviewerRole",
+    "qualificationStatus",
+    "organizationAuthority"
+  ],
+  "codexMayQualify": false
+}

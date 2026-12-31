@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "milestone": "Prompt 008I",
+  "createdOn": "2026-11-02",
+  "rationale": "Prompt 008H had one verified independent field-development source per crop and no model passed all multi-crop guardrails. Prompt 008I expands source diversity without training, selection, or benchmark inference.",
+  "predeclaredDiversityDimensions": ["geography", "farm or field", "camera or device", "lighting", "background", "leaf orientation", "disease severity", "growth stage", "cultivar", "weather or environment", "image resolution", "capture distance", "single-leaf versus plant-level capture"],
+  "sources": {
+    "plantvillage": {
+      "dataset": "PlantVillage color images", "publisherOwner": "PlantVillage / Mohanty, Hughes, and Salathe", "repository": "Hugging Face distribution of PlantVillage", "doiRevision": "snapshot 9e97599868962bd0079b8db4b7f1efa9185fa1e7", "license": "CC BY-SA 3.0", "acquisitionDate": "2026-10-29",
+      "crop": ["TOMATO", "POTATO"], "classes": ["Healthy", "Early Blight", "Late Blight"], "dataType": "CONTROLLED_LAB", "realField": "NO", "countryRegion": "UNKNOWN", "collectionEnvironment": "controlled background", "camera": "UNKNOWN", "cultivar": "UNKNOWN", "growthStage": "UNKNOWN", "lighting": "PARTIAL", "background": "DOCUMENTED_CONTROLLED", "severity": "UNKNOWN",
+      "imageCount": 5655, "duplicatePolicy": "Prompt 008H duplicate groups preserved and re-split as groups", "provenanceFile": "training/field-development/dataset-provenance-008h.json", "manifestHash": "cbb3688c0cfd608edfa654106edba5bf2b5a26ac7e49b73beeeb9ebc44925dfd", "eligible": true
+    },
+    "tomato-bd-jttrv2w27r": {
+      "dataset": "Tomato Leaf Disease Classification Dataset", "publisherOwner": "Nure Alam Siddiki Rachin and Nasim Mahmud Likhon", "repository": "Mendeley Data", "doiRevision": "10.17632/jttrv2w27r.2", "license": "CC BY 4.0", "acquisitionDate": "2026-10-30",
+      "crop": ["TOMATO"], "classes": ["Healthy", "Early Blight", "Late Blight"], "dataType": "REAL_FIELD", "realField": "DOCUMENTED", "countryRegion": "Bangladesh agricultural regions", "collectionEnvironment": "diverse agricultural field conditions, 10-20 March 2025", "camera": "UNKNOWN", "cultivar": "UNKNOWN", "growthStage": "DOCUMENTED_DIVERSE", "lighting": "PARTIAL", "background": "DOCUMENTED_DIVERSE", "severity": "DOCUMENTED_DIVERSE",
+      "imageCount": 917, "duplicatePolicy": "Prompt 008G/008H exact and dHash leakage exclusions retained", "provenanceFile": "training/field-development/tomato-bangladesh-provenance.json", "manifestHash": "cbb3688c0cfd608edfa654106edba5bf2b5a26ac7e49b73beeeb9ebc44925dfd", "eligible": true
+    },
+    "potato-project-agml": {
+      "dataset": "Irish potato imagery dataset for detection of early and late blight diseases", "publisherOwner": "Laizer et al.", "repository": "Zenodo / Project-AgML pinned distribution", "doiRevision": "10.5281/zenodo.8286529; Project-AgML 2c55724837f1be24aafb67acb50c35e2ecc8210b", "license": "CC BY 4.0", "acquisitionDate": "2026-10-29",
+      "crop": ["POTATO"], "classes": ["Healthy", "Early Blight", "Late Blight"], "dataType": "REAL_FIELD", "realField": "DOCUMENTED", "countryRegion": "Tanzania", "collectionEnvironment": "independent field imagery", "camera": "PARTIAL", "cultivar": "UNKNOWN", "growthStage": "UNKNOWN", "lighting": "PARTIAL", "background": "DOCUMENTED_FIELD", "severity": "UNKNOWN",
+      "imageCount": 897, "duplicatePolicy": "Prompt 008E/008H exact and dHash leakage exclusions retained", "provenanceFile": "training/field-development/dataset-provenance.json", "manifestHash": "cbb3688c0cfd608edfa654106edba5bf2b5a26ac7e49b73beeeb9ebc44925dfd", "eligible": true
+    },
+    "tomato-leaf-fruit-bd-v1": {
+      "dataset": "Tomato Leaf and Fruit Disease Image Dataset", "publisherOwner": "Foysal Sheikh et al.", "repository": "Mendeley Data", "doiRevision": "10.17632/swtt5wy2pr.1", "license": "CC BY 4.0", "acquisitionDate": "2026-11-02",
+      "crop": ["TOMATO"], "classes": ["Healthy", "Early Blight", "Late Blight"], "dataType": "FIELD_COLLECTED_CONTROLLED_BACKGROUND", "realField": "PARTIAL: publisher states actual fields; metadata records outdoor capture on white A4 paper", "countryRegion": "Bangladesh; exact region UNKNOWN", "collectionEnvironment": "outdoor natural light with detached leaves on white A4 background", "camera": "Samsung Galaxy M35 5G and TECNO KG5k", "cultivar": "UNKNOWN", "growthStage": "UNKNOWN", "lighting": "DOCUMENTED_NATURAL", "background": "DOCUMENTED_CONTROLLED_WHITE_PAPER", "severity": "UNKNOWN",
+      "imageCount": 3500, "duplicatePolicy": "all 3,500 images decoded; only 1,500 supported leaf classes enter leakage gates", "provenanceFile": "generated Prompt 008I provenance.json", "manifestHash": "151b0a1ec7066f3f33bd7eda37e4f4cc987ab61830de222ac685da628059ff71", "eligible": true
+    },
+    "potato-ethiopia-v2": {
+      "dataset": "Potato Leaf (Healthy and Late Blight)", "publisherOwner": "Natnael Tilahun", "repository": "Mendeley Data", "doiRevision": "10.17632/v4w72bsts5.2", "license": "CC BY 4.0", "acquisitionDate": "2026-11-02",
+      "crop": ["POTATO"], "classes": ["Healthy", "Late Blight"], "dataType": "REAL_FIELD", "realField": "DOCUMENTED", "countryRegion": "Holeta, Ethiopia", "collectionEnvironment": "potato farm under uncontrolled conditions", "camera": "high-resolution digital camera and smartphone; models UNKNOWN", "cultivar": "unimproved local cultivar discussed; per-image cultivar UNKNOWN", "growthStage": "UNKNOWN", "lighting": "PARTIAL", "background": "DOCUMENTED_FIELD", "severity": "UNKNOWN",
+      "imageCount": 430, "duplicatePolicy": "archive decoded and compared with all existing development and frozen benchmark hashes; all files excluded after matching the frozen 008D distribution", "provenanceFile": "generated Prompt 008I provenance.json", "manifestHash": "151b0a1ec7066f3f33bd7eda37e4f4cc987ab61830de222ac685da628059ff71", "eligible": true
+    },
+    "potato-bangladesh-v1": {
+      "dataset": "Potato Leaf Disease Dataset", "publisherOwner": "Ayesha Banu and Kaushik Deb", "repository": "Mendeley Data", "doiRevision": "10.17632/d5b3fzpw3g.1", "license": "CC BY 4.0", "acquisitionDate": "2026-11-02",
+      "crop": ["POTATO"], "classes": ["Healthy", "Late Blight"], "dataType": "REAL_FIELD", "realField": "DOCUMENTED", "countryRegion": "BARI Agricultural Research Station, Khulshi, Chattogram, Bangladesh", "collectionEnvironment": "real agricultural field under natural lighting and background conditions", "camera": "Apple iPhone 15 smartphone", "cultivar": "UNKNOWN", "growthStage": "UNKNOWN", "lighting": "DOCUMENTED_NATURAL", "background": "DOCUMENTED_FIELD", "severity": "UNKNOWN",
+      "imageCount": 2351, "duplicatePolicy": "all archive images decoded; only Healthy and Fungal Late Blight enter leakage gates", "provenanceFile": "generated Prompt 008I provenance.json", "manifestHash": "151b0a1ec7066f3f33bd7eda37e4f4cc987ab61830de222ac685da628059ff71", "eligible": true
+    }
+  },
+  "searchCandidates": [
+    {"name": "Tomato Leaf Disease Classification Dataset in Pakistan", "owner": "Mohammad Naeem Malik et al.", "doiRevision": "10.17632/3mbnb82mxd.2", "license": "CC BY 4.0", "cropClasses": "Tomato supported and unsupported classes", "fieldControlled": "publisher claims real field", "decision": "REJECTED", "reason": "MIXED_UNTRACEABLE_PROVENANCE: archive mixes camera files with web-derived and augmented material without a file-level provenance boundary"},
+    {"name": "SLIF-Tomato", "owner": "University of Jaffna research team", "doiRevision": "paper 10.1007/s00521-026-12271-0; Kaggle 10.34740/kaggle/ds/8911633", "license": "LICENSE_UNVERIFIED", "cropClasses": "Tomato supported and unsupported classes", "fieldControlled": "real field, Sri Lanka", "decision": "REJECTED", "reason": "public Kaggle metadata did not declare a reuse license"},
+    {"name": "PLDD-UP", "owner": "Prakash Kumar Singh et al.", "doiRevision": "10.17632/3j4nfkvp2n.1", "license": "CC BY 4.0", "cropClasses": "Potato Healthy, Early Blight, Late Blight", "fieldControlled": "operational fields in Uttar Pradesh, India", "decision": "DEFERRED", "reason": "valid but large; Ethiopia was selected first for geographic novelty and bounded audit"},
+    {"name": "A novel potato leaf dataset for detection and classification", "owner": "Buddhadev Sasmal et al.", "doiRevision": "10.17632/mwbwbdzz7z.1", "license": "CC BY 4.0", "cropClasses": "Potato Healthy, Early Blight, Late Blight", "fieldControlled": "agricultural land in West Bengal, India", "decision": "DEFERRED", "reason": "valid 12,000-image source deferred to avoid one large source dominating this milestone"},
+    {"name": "Potato Leaf Disease Dataset", "owner": "Ayesha Banu and Kaushik Deb", "doiRevision": "10.17632/d5b3fzpw3g.1", "license": "CC BY 4.0", "cropClasses": "Potato Healthy and Fungal Late Blight plus unsupported classes", "fieldControlled": "BARI field, Bangladesh", "decision": "ACCEPTED", "reason": "stable DOI/version, explicit license, natural field capture, reproducible checksum, explicit supported label mapping"},
+    {"name": "FieldPlant Cameroon", "owner": "peer-reviewed research dataset", "doiRevision": "paper 10.1109/ACCESS.2023.3263042", "license": "LICENSE_UNVERIFIED", "cropClasses": "multi-crop field imagery", "fieldControlled": "real field, Cameroon", "decision": "REJECTED", "reason": "reusable image-distribution license not verified"},
+    {"name": "CCMT Ghana", "owner": "Mendeley Data contributors", "doiRevision": "10.17632/bwh3zbpkpv.1", "license": "CC BY 4.0", "cropClasses": "Tomato Healthy plus ambiguous leaf-blight and unsupported classes", "fieldControlled": "field collection, Ghana", "decision": "REJECTED", "reason": "original/processed file boundary unresolved and leaf-blight label ambiguous"},
+    {"name": "Tomato Leaf and Fruit Disease Image Dataset", "owner": "Foysal Sheikh et al.", "doiRevision": "10.17632/swtt5wy2pr.1", "license": "CC BY 4.0", "cropClasses": "Tomato supported and unsupported classes", "fieldControlled": "outdoor field-collected leaves on controlled white background", "decision": "ACCEPTED", "reason": "stable DOI/version, explicit license and metadata, reproducible checksums, explicit label mapping"},
+    {"name": "Potato Leaf (Healthy and Late Blight)", "owner": "Natnael Tilahun", "doiRevision": "10.17632/v4w72bsts5.2", "license": "CC BY 4.0", "cropClasses": "Potato Healthy and Late Blight", "fieldControlled": "real potato farm, Holeta, Ethiopia", "decision": "REJECTED_AFTER_LEAKAGE_AUDIT", "reason": "official archive is the same underlying distribution as the frozen Prompt 008D Potato benchmark"}
+  ],
+  "rejectedSources": [
+    {"source": "potato-ethiopia-v2", "reason": "FROZEN_008D_BENCHMARK_DISTRIBUTION", "candidateImagesAdmitted": 0},
+    {"source": "tomato-pakistan-mendeley-v2", "reason": "MIXED_UNTRACEABLE_PROVENANCE", "candidateImagesAdmitted": 0},
+    {"source": "slif-tomato", "reason": "LICENSE_UNVERIFIED", "candidateImagesAdmitted": 0},
+    {"source": "fieldplant-cameroon", "reason": "LICENSE_UNVERIFIED", "candidateImagesAdmitted": 0},
+    {"source": "ccmt-ghana", "reason": "ORIGINAL_DERIVED_BOUNDARY_UNRESOLVED_AND_AMBIGUOUS_LABEL", "candidateImagesAdmitted": 0}
+  ]
+}

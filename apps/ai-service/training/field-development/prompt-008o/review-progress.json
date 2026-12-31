@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "totalFrozenCases": 780,
+  "mandatoryFirstPassCases": 501,
+  "initialIndependentSecondReviews": 130,
+  "frozenAuditCases": 9,
+  "uniqueOutstandingCases": 509,
+  "tomatoHealthyErrors": 118,
+  "potatoRegressionCases": 32,
+  "crossCropCases": 426,
+  "realQualifiedHumanReviews": 0,
+  "qualifiedCompletionPercent": 0.0,
+  "overlappingSubsetsNotSummed": true,
+  "syntheticCountsTowardCoverage": false
+}

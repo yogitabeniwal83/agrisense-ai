@@ -1,0 +1,29 @@
+{
+  "name": "Prompt 008I frozen multi-source multi-crop development dataset",
+  "source": "Prompt 008I checksum-bound provenance across five reviewed development sources",
+  "sourceRepository": "See Prompt 008I provenance and source inventory artifacts",
+  "version": "Prompt 008I development manifest 151b0a1ec7066f3f33bd7eda37e4f4cc987ab61830de222ac685da628059ff71",
+  "downloadDate": "2026-11-02",
+  "license": "Source-specific Creative Commons terms documented in Prompt 008I provenance",
+  "licenseUrl": "See checksum-bound Prompt 008I provenance artifact",
+  "attribution": "PlantVillage and four independently reviewed Tomato/Potato field-development sources; see Prompt 008I provenance.",
+  "attributionRequirements": "Retain source-specific attribution, license links, change notices, and ShareAlike obligations documented by Prompt 008I.",
+  "permittedUse": "Training and development validation under the reviewed source-specific terms.",
+  "commercialUseStatus": "Subject to the source-specific attribution and ShareAlike conditions recorded by Prompt 008I.",
+  "modificationPermissions": "Selection, runtime preprocessing, training augmentation, and model training are permitted under the recorded terms.",
+  "redistributionConditions": "Follow each source's attribution, license, and ShareAlike requirements.",
+  "citation": "See Prompt 008I provenance.json, source-inventory.json, and label-mapping.json.",
+  "reviewStatus": "APPROVED_FOR_PROMPT_008J_DEVELOPMENT_ONLY",
+  "cropClasses": ["TOMATO", "POTATO"],
+  "diseaseClasses": ["HEALTHY", "TOMATO_EARLY_BLIGHT", "TOMATO_LATE_BLIGHT", "POTATO_EARLY_BLIGHT", "POTATO_LATE_BLIGHT"],
+  "limitations": [
+    "The frozen Prompt 008D Potato and Prompt 008F Tomato benchmarks are excluded from training, validation, and selection.",
+    "Field-source validation covers four reviewed development domains and does not guarantee geographic or seasonal generalization.",
+    "The new Potato source contains Healthy and Late Blight but no Early Blight; no missing examples are fabricated.",
+    "Softmax scores are not calibrated diagnostic probabilities."
+  ],
+  "provenanceReviewed": true,
+  "licenseReviewed": true,
+  "reviewedBy": "AgriSense Prompt 008I dataset review",
+  "reviewedAt": "2026-11-02"
+}

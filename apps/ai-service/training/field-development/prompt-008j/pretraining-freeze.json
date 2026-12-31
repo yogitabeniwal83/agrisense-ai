@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "milestone": "Prompt 008J pre-training freeze",
+  "declaredBeforeCandidateTraining": true,
+  "benchmarkInferencePerformed": false,
+  "architectures": ["resnet18", "mobilenet_v3_small"],
+  "classOrder": [
+    "Tomato___healthy",
+    "Tomato___Early_blight",
+    "Tomato___Late_blight",
+    "Potato___healthy",
+    "Potato___Early_blight",
+    "Potato___Late_blight"
+  ],
+  "contract": {
+    "seed": 20261102,
+    "optimizer": "AdamW",
+    "learningRate": 0.0003,
+    "weightDecay": 0.0001,
+    "batchSize": 64,
+    "epochs": 4,
+    "earlyStoppingPatience": 2,
+    "loss": "unweighted cross-entropy",
+    "imageSize": [128, 128],
+    "resizeMode": "center-crop",
+    "normalizationMean": [0.485, 0.456, 0.406],
+    "normalizationStd": [0.229, 0.224, 0.225],
+    "checkpointMetric": "balancedFieldCropMacroF1",
+    "pretrainedSource": "torchvision DEFAULT ImageNet weights"
+  },
+  "hashes": {
+    "prompt008iDevelopmentManifest": "151b0a1ec7066f3f33bd7eda37e4f4cc987ab61830de222ac685da628059ff71",
+    "samplesCsv": "822f875851a766f95caf1ae03d920888dc2e43d5d731f434dd56fa965721015b",
+    "samplingPolicy": "b81cfb68a295d9495099107410a5316401caac45d77c8f1e727c0b2b09fa25c9",
+    "augmentationPolicy": "bb8c998931da8602f5c88d5090795eab94fb3973802086dea816b47b0724bc2d",
+    "developmentBaselines": "fd4244d514014dc0e34fef86ea45b46c0b2a59ffcff10ac9a3b62482f03bd4a7",
+    "selectionPolicy": "ce362025d234b5d1ddd1ec6b8679d5e4cb083b12e380ea2263899edbdc93fe5e",
+    "resnet18Config": "c8d69bbd8d634ae72da5abc5bd12800f96aa6b8e14671b9afc37f4f803a279bb",
+    "mobilenetV3SmallConfig": "4733140766c6f426a254a12c13f98f513fdb0157dfefb932427b074d7d2e219c",
+    "metricsImplementation": "a423092bd2a8288adae4f55c649ad3c3e7b517f533fcfe30f3743aa9510458ca",
+    "trainingImplementation": "1666bb1783b2335af250d1f236c0944bf32921ba1b8f69dfc1af23ccb8d84816"
+  }
+}
